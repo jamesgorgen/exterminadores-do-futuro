@@ -1,0 +1,192 @@
+{
+ "gerado_bancadas": "2026-11-30T17:54:45Z",
+ "decisoes": {
+  "na_lista_da_triagem": 245,
+  "decisoes_da_equipe": {
+   "fora": 33,
+   "nucleo": 104,
+   "aliado": 108
+  },
+  "decisoes_de_quem_esta_na_lista": {
+   "nucleo": 104,
+   "aliado": 108,
+   "fora": 33
+  },
+  "membros_fora_de_exercicio": 0
+ },
+ "pendentes_de_triagem": 0,
+ "membros_em_exercicio": {
+  "total": 212,
+  "por_casa": {
+   "C": 178,
+   "S": 34
+  },
+  "por_categoria": {
+   "nucleo": 104,
+   "aliado": 108
+  },
+  "por_partido_camara": {
+   "PL": 65,
+   "PP": 19,
+   "UNIAO": 18,
+   "REPUBLICANOS": 16,
+   "PODE": 14,
+   "PSD": 14,
+   "MDB": 9,
+   "PSDB": 6,
+   "PSB": 4,
+   "AVANTE": 4,
+   "NOVO": 3,
+   "PT": 2,
+   "CIDADANIA": 1,
+   "PRD": 1,
+   "PDT": 1,
+   "SOLIDARIEDADE": 1
+  },
+  "por_partido_senado": {
+   "PL": 13,
+   "REPUBLICANOS": 4,
+   "MDB": 3,
+   "PSD": 3,
+   "PP": 3,
+   "PSB": 2,
+   "UNIAO": 2,
+   "AVANTE": 1,
+   "PODE": 1,
+   "PSDB": 1,
+   "PDT": 1
+  },
+  "por_grupo_camara": {
+   "direita": 40,
+   "extrema": 52,
+   "esquerda": 29,
+   "centro": 57
+  }
+ },
+ "alinhados_sem_pertencer": {
+  "total": 204,
+  "por_casa": {
+   "C": 166,
+   "S": 38
+  },
+  "por_categoria": {},
+  "por_partido_camara": {
+   "PL": 30,
+   "PP": 27,
+   "UNIAO": 26,
+   "REPUBLICANOS": 20,
+   "MDB": 19,
+   "PSD": 17,
+   "PODE": 12,
+   "PSDB": 9,
+   "NOVO": 2,
+   "SOLIDARIEDADE": 1,
+   "PRD": 1,
+   "MISSAO": 1,
+   "CIDADANIA": 1
+  },
+  "por_partido_senado": {
+   "PSD": 11,
+   "PP": 5,
+   "PSB": 4,
+   "PT": 4,
+   "PSDB": 3,
+   "MDB": 3,
+   "PL": 2,
+   "PODE": 2,
+   "REPUBLICANOS": 2,
+   "SP": 1,
+   "UNIAO": 1
+  },
+  "por_grupo_camara": {
+   "direita": 48,
+   "centro": 78,
+   "extrema": 15,
+   "esquerda": 25
+  }
+ },
+ "C:1228863-102": {
+  "votacao": "CCJ da Câmara, admissibilidade da PEC 32/2015 (10/06/2026)",
+  "voto_pro_pauta": "sim",
+  "membros": {
+   "não votou ou não é do colegiado": 149,
+   "sim": 27,
+   "não": 2
+  },
+  "alinhados": {
+   "não votou ou não é do colegiado": 151,
+   "sim": 15
+  },
+  "placar_total": {
+   "não": 18,
+   "sim": 44
+  },
+  "votos_pro_pauta_vindos_da_bancada": "27 de 44"
+ },
+ "S:7109": {
+  "votacao": "Senado, requerimento que separou a maioridade da PEC da Segurança (03/11/2026; sim = separar)",
+  "voto_pro_pauta": "não",
+  "membros": {
+   "não": 23,
+   "sim": 7,
+   "abstenção": 1,
+   "presente sem voto": 3
+  },
+  "alinhados": {
+   "não": 13,
+   "sim": 22,
+   "presente sem voto": 3
+  },
+  "placar_total": {
+   "não": 36,
+   "sim": 38,
+   "abstenção": 1,
+   "presente sem voto": 6
+  },
+  "votos_pro_pauta_vindos_da_bancada": "23 de 36"
+ },
+ "C:2579832-62": {
+  "votacao": "Câmara, substitutivo do PL 5582/2025, antifacção (18/11/2025)",
+  "voto_pro_pauta": "sim",
+  "membros": {
+   "não votou ou não é do colegiado": 16,
+   "sim": 153,
+   "não": 8,
+   "abstenção": 1
+  },
+  "alinhados": {
+   "sim": 148,
+   "não votou ou não é do colegiado": 17,
+   "presente sem voto": 1
+  },
+  "placar_total": {
+   "sim": 370,
+   "não": 110,
+   "presente sem voto": 1,
+   "abstenção": 3
+  },
+  "votos_pro_pauta_vindos_da_bancada": "153 de 370"
+ },
+ "C:2332174-59": {
+  "votacao": "Câmara, PL 1969/2022 (24/11/2026; classificado como contrário à pauta)",
+  "voto_pro_pauta": "não",
+  "membros": {
+   "não": 79,
+   "não votou ou não é do colegiado": 29,
+   "sim": 69,
+   "abstenção": 1
+  },
+  "alinhados": {
+   "não": 62,
+   "não votou ou não é do colegiado": 27,
+   "sim": 77
+  },
+  "placar_total": {
+   "sim": 292,
+   "não": 147,
+   "presente sem voto": 1,
+   "abstenção": 2
+  },
+  "votos_pro_pauta_vindos_da_bancada": "79 de 147"
+ }
+}
