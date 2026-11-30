@@ -1,1 +1,1 @@
-bancada_teste_regra.py
+bancada_criterio_nucleo.py
