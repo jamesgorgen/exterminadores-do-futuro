@@ -1,2 +1,2 @@
 bancada_teste_regra.py
-# 2026-11-30 conferência da regra automática
+# 2026-11-30 conferência do modo de sugestão
