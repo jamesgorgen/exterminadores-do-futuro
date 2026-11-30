@@ -1,9 +1,9 @@
 {
- "gerado": "2026-11-30T16:29:22.814Z",
+ "gerado": "2026-11-30T16:31:29.238Z",
  "inicio": "2023-02-01",
  "totais": {
   "proposicoes": 29421,
-  "direita": 2717,
+  "direita": 2718,
   "extrema": 1825,
   "votacoes": 2482,
   "disputadas": 1197,
@@ -39,12 +39,12 @@
    "derrotas": 3
   },
   "punitivismo": {
-   "prop": 1306,
+   "prop": 1307,
    "extrema": 880,
    "prop30": 17,
-   "vot": 67,
-   "vitorias": 51,
-   "derrotas": 4
+   "vot": 80,
+   "vitorias": 63,
+   "derrotas": 5
   },
   "instituicoes": {
    "prop": 246,
@@ -573,7 +573,7 @@
  "blocos": {
   "T": {
    "prop": 27038,
-   "pauta": 2717,
+   "pauta": 2718,
    "pautaExtrema": 1825,
    "vot": 1620,
    "comSit": 27005,
@@ -582,7 +582,7 @@
    "arquivada": 1817,
    "fora": {
     "prop": 365,
-    "pauta": 21,
+    "pauta": 22,
     "comSit": 364,
     "aprovada": 146,
     "lei": 113,
@@ -2580,7 +2580,7 @@
   },
   "C": {
    "prop": 23811,
-   "pauta": 2327,
+   "pauta": 2328,
    "pautaExtrema": 1554,
    "vot": 1422,
    "comSit": 23800,
@@ -2589,7 +2589,7 @@
    "arquivada": 1666,
    "fora": {
     "prop": 291,
-    "pauta": 9,
+    "pauta": 10,
     "comSit": 291,
     "aprovada": 140,
     "lei": 113,
