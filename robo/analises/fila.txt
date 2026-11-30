@@ -1,1 +1,2 @@
-bancada_criterio_nucleo.py
+bancada_teste_regra.py
+# 2026-11-30 conferência da regra automática
