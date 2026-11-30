@@ -64,7 +64,12 @@ def resumo(ks):
             'por_grupo_camara': dict(Counter(grp(k) for k in ks if k[0] == 'C'))}
 
 
-res = {'gerado_bancadas': bj.get('gerado'), 'pendentes_de_triagem': pend,
+dec_b = {kk.split('|')[0]: d.get('d') for kk, d in dec.items() if kk.endswith('|' + BAN)}
+na_lista = [k for k, p in (bj.get('p') or {}).items() if (p.get('b') or {}).get(BAN)]
+res_dec = {'na_lista_da_triagem': len(na_lista), 'decisoes_da_equipe': dict(Counter(dec_b.values())),
+           'decisoes_de_quem_esta_na_lista': dict(Counter(dec_b.get(k, 'sem decisão') for k in na_lista)),
+           'membros_fora_de_exercicio': sum(1 for k, d in dec_b.items() if d in ('nucleo', 'aliado') and k not in EX)}
+res = {'gerado_bancadas': bj.get('gerado'), 'decisoes': res_dec, 'pendentes_de_triagem': pend,
        'membros_em_exercicio': resumo(list(membros)), 'alinhados_sem_pertencer': resumo(al)}
 VOTO = {'S': 'sim', 'N': 'não', 'A': 'abstenção', 'O': 'obstrução', '-': 'presente sem voto'}
 for vid, (rot, pro) in VOTS.items():
