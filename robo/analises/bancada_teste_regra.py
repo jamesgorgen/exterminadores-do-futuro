@@ -19,6 +19,7 @@ vota com a pauta (lista "alinhados"):
     dúvida = sinal forte com votos abaixo de 60% ou sem votos suficientes;
     o resto fica fora.
 - R, regra atual do robô (bancadas.py): categoria e marca de triagem gravadas no enquadramento.
+- S, regra atual com a sugestão: nos casos que vão para a triagem, a sugestão do robô (modo de sugestão) no lugar da dúvida.
 
 Referência: decisões da equipe (núcleo, aliado, fora; "incerto" é contado à parte).
 Variáveis: BANCADAS (lista separada por vírgula; padrão: todas com decisões). Teste local: ARQ_BANCADAS e ARQ_DECISOES.
@@ -98,6 +99,11 @@ def regra_b(s, partido):
     return 'fora'
 
 
+def regra_s(x):
+    if x and x.get('t') and x.get('sug'): return x['sug']
+    return regra_r(x)
+
+
 def regra_r(x):
     if not x: return 'fora'
     if x.get('t'): return 'duvida'
@@ -121,24 +127,24 @@ for bid in alvo:
             s = sinais({'ev': []}); s['voto'], s['nvotos'] = a['pct'] / 100, a.get('v') or 0
             pessoas[a['k']] = (None, s, norm_p(a.get('s')), a.get('c') or a['k'][0])
 
-    reg = {'A': Counter(), 'B': Counter(), 'R': Counter()}
+    reg = {'A': Counter(), 'B': Counter(), 'R': Counter(), 'S': Counter()}
     conf = {r: defaultdict(Counter) for r in reg}
     casa = {r: defaultdict(Counter) for r in reg}
     falta_a = Counter(); casos = []
     sem_voto = 0
     for k, (x, s, partido, c) in pessoas.items():
-        ra, rb, rr = regra_a(s), regra_b(s, partido), regra_r(x)
-        for r, v in (('A', ra), ('B', rb), ('R', rr)):
+        ra, rb, rr, rs = regra_a(s), regra_b(s, partido), regra_r(x), regra_s(x)
+        for r, v in (('A', ra), ('B', rb), ('R', rr), ('S', rs)):
             reg[r][v] += 1; casa[r]['Senado' if k[0] == 'S' else 'Câmara'][v] += 1
         if s['voto'] is None: sem_voto += 1
         d = (dec.get(f'{k}|{bid}') or {}).get('d')
         if d:
-            for r, v in (('A', ra), ('B', rb), ('R', rr)): conf[r][d][v] += 1
+            for r, v in (('A', ra), ('B', rb), ('R', rr), ('S', rs)): conf[r][d][v] += 1
             if d == 'nucleo' and ra != 'nucleo':
                 for crit, ok in (('projeto alinhado', s['autoria']), ('comissão', s['comissao']), ('frente', s['frente']),
                                  ('empresa ou doação', s['emp_propria'] or s['doacoes']), ('votos >= 80%', s['voto'] is not None and s['voto'] >= .8)):
                     if not ok: falta_a[crit] += 1
-        casos.append({'k': k, 'equipe': d, 'A': ra, 'B': rb, 'R': rr, 'voto': s['voto'], 'sinais': {kk: vv for kk, vv in s.items() if vv and kk not in ('voto',)}})
+        casos.append({'k': k, 'equipe': d, 'A': ra, 'B': rb, 'R': rr, 'S': rs, 'voto': s['voto'], 'sinais': {kk: vv for kk, vv in s.items() if vv and kk not in ('voto',)}})
 
     def medir(r):
         cf = conf[r]; tot = sum(sum(c.values()) for c in cf.values())

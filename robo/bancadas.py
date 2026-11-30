@@ -561,9 +561,10 @@ def sinais_auto(s):
         elif dim == 'V' and priv: x['familiares'] += 1
         elif dim == 'V' and tipo.startswith('Empresa'): x['empresa'] += 1
     return x
-def automatico(k, bid, s, p):
-    """Devolve (categoria, motivo) ou None quando o caso vai para a triagem."""
-    na = BID[bid].get('nucleo_automatico')
+def automatico(k, bid, s, p, na=None):
+    """Devolve (categoria, motivo) ou None quando o caso vai para a triagem.
+    Sem na, usa o nucleo_automatico da bancada; com na, calcula a sugestão (modo de sugestão)."""
+    na = na or BID[bid].get('nucleo_automatico')
     if not na: return None
     if norm(p.get('p') or p.get('s')) in AUTO_ESQ: return None
     V, C = s['V'], s['contra']
@@ -582,6 +583,7 @@ saida = {}
 cont_cat = collections.Counter()
 cont_npn = collections.Counter()
 cont_auto = collections.Counter()
+cont_sug = collections.Counter()
 for k, bs in S.items():
     p = EX[k]; reg = {}
     for bid, s in bs.items():
@@ -596,13 +598,19 @@ for k, bs in S.items():
             s['ev'].append(['V', 0, 'Núcleo por nome e votos', f"{NOME_T[(k, bid)].title()}; votou com a pauta em {round(100 * VOTO_SH[(k, bid)])}% dos votos", ''])
             cont_npn[bid] += 1
         if not cat: continue
+        sug = None
         if triar:
             au = automatico(k, bid, s, p)
             if au:
                 cat, triar = au[0], False
                 s['ev'].append(['A', 0, 'Enquadramento automático', au[1], ''])
                 cont_auto[(bid, cat)] += 1
+            elif not BID[bid].get('nucleo_automatico'):
+                # Modo de sugestão: a regra sugere, a equipe decide (decisão do James, 30/11/2026)
+                sug = automatico(k, bid, s, p, BID[bid].get('nucleo_sugerido') or AUTO.get('sugestao_padrao'))
+                if sug: cont_sug[(bid, sug[0])] += 1
         reg[bid] = {'cat': cat, 't': 1 if triar else 0, 'V': s['V'], 'A': s['A'], 'E': s['E'], 'C': s['contra'], 'ev': s['ev']}
+        if sug: reg[bid]['sug'], reg[bid]['sm'] = sug[0], sug[1]
         cont_cat[(bid, cat, triar)] += 1
     if reg: saida[k] = {'n': p.get('n'), 'c': p.get('c'), 's': p.get('s') or p.get('p'), 'uf': p.get('uf'), 'g': p.get('cl'), 'b': reg}
 
@@ -621,6 +629,7 @@ for kk, d in (BC.get('decisoes') or {}).items():
 log('decisões da equipe mantidas sem sinal suficiente da regra:', mantidos)
 log('núcleo por nome e votos:', dict(cont_npn))
 log('enquadramento automático:', dict(cont_auto))
+log('sugestões:', dict(cont_sug))
 
 # links para as matérias das votações candidatas: a matéria votada e os projetos citados na ementa ou na descrição
 IDMAT = {}

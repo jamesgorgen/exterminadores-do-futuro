@@ -860,6 +860,14 @@
     ],
     "contra_sem_vinculo": 2,
     "voto_minimo": 0.35,
-    "vinculo_salva_voto": 4
+    "vinculo_salva_voto": 4,
+    "sugestao_padrao": {
+      "sinais": [
+        "empresa"
+      ],
+      "vinculo_minimo": 3,
+      "familiares_minimo": 2
+    },
+    "_leia_sugestao": "Modo de sugestão (decisão do James, 30/11/2026): nas bancadas sem nucleo_automatico, os casos que vão para a triagem recebem uma sugestão de núcleo ou aliado pelos mesmos filtros e pelos critérios de sugestao_padrao (ou de nucleo_sugerido da bancada, se houver). A sugestão não decide: aparece no cartão da triagem para a equipe aceitar ou não. Quando a equipe tiver decidido uma amostra de cada bancada, a análise bancada_teste_regra.py mede a concordância, e a bancada pode passar para nucleo_automatico."
   }
 }

@@ -57,6 +57,7 @@ header .estado{font-size:13px;color:#c7cbe0}
 .topo .lado{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .selo{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;line-height:1.5;color:#fff}
 .s-nucleo{background:var(--nuc)} .s-aliado{background:var(--ali)} .s-interesse{background:var(--int)} .s-duvida{background:var(--duv)} .s-fora{background:var(--fora)} .s-incerto{background:var(--duv)}
+.s-sug{background:transparent;border:1px dashed currentColor} .s-sug.nucleo{color:var(--nuc)} .s-sug.aliado{color:var(--ali)} .s-sug.diverge{box-shadow:0 0 0 2px var(--pend)}
 .s-salvo{background:var(--ver)} .s-pend{background:var(--pend)} .s-regra{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
 .pontos{font-size:13px;color:var(--ink-2);margin:6px 0 4px}
 .pontos b{color:var(--ink)}
@@ -111,6 +112,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
     <option value="triar">A conferir (dúvidas e discrepâncias)</option>
     <option value="regra">Enquadrados por regra</option>
     <option value="feitos">Já conferidos pela equipe</option>
+    <option value="diverge">Equipe diverge da sugestão</option>
     <option value="todos">Todos com algum sinal</option>
   </select>
   <select id="fCat" aria-label="Situação"><option value="">Todas as situações</option><option value="nucleo">Núcleo</option><option value="aliado">Aliado</option><option value="interesse">Interesse sem atuação</option><option value="duvida">Dúvida</option></select>
@@ -195,6 +197,7 @@ function linhas() {
     if (lista === 'triar') return x.t && !d;
     if (lista === 'regra') return !x.t && !d;
     if (lista === 'feitos') return !!d;
+    if (lista === 'diverge') return !!(d && x.sug && ['nucleo', 'aliado'].includes(d.d) && d.d !== x.sug) || !!(d && x.sug && d.d === 'fora');
     return true;
   }).sort((a, z) => (z[1].b[b].V + z[1].b[b].A) - (a[1].b[b].V + a[1].b[b].A) || a[1].n.localeCompare(z[1].n, 'pt'));
 }
@@ -206,10 +209,13 @@ function cartao([k, p]) {
     `<li><span class="tp ${dim}">${esc(DIM[dim])}</span><span>${e[5] ? '<span class="priv">Indício</span>' : ''}${esc(e[2])}: ${e[4] ? `<a href="${esc(e[4])}" target="_blank" rel="noopener noreferrer">${esc(e[3])}</a>` : esc(e[3])}${e[1] ? `<span class="pt">${e[1] > 0 ? '+' : ''}${e[1]}</span>` : ''}</span></li>`)).join('');
   const estado = (chave(k, b) in pend.decisoes ? '<span class="selo s-pend">Não salva</span> ' : '')
     + (d && d.d ? `<span class="selo s-${esc(d.d)}">${esc(CAT[d.d])}</span> <span class="selo s-salvo" title="${esc(d.por || '')} ${esc(d.data || '')}">Equipe${d.por ? ': ' + esc(d.por.split('@')[0]) : ''}</span>` : `<span class="selo s-${esc(x.cat)}">${esc(CAT[x.cat])}</span>${x.t ? '' : ' <span class="selo s-regra">Por regra</span>'}`);
+  const sugDiv = x.sug && d && d.d && d.d !== x.sug && d.d !== 'incerto';
+  const sug = x.sug ? ` <span class="selo s-sug ${esc(x.sug)}${sugDiv ? ' diverge' : ''}" title="${esc(x.sm || '')}">Sugestão: ${esc(CAT[x.sug])}${sugDiv ? ' (diverge)' : ''}</span>` : '';
   const bt = v => `<button type="button" class="${v}" data-d="${v}" aria-pressed="${d && d.d === v}">${CAT[v]}</button>`;
   return `<div class="cartao ${esc(final)} ${chave(k, b) in pend.decisoes ? 'pendente' : ''}" data-k="${esc(k)}">
-    <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''} · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a></span><span class="lado">${estado}</span></div>
+    <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''} · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a></span><span class="lado">${estado}${sug}</span></div>
     <p class="pontos">Vínculo <b>${x.V}</b> · Atuação <b>${x.A}</b> (específica ${x.E})${x.C ? ` · Contra a pauta <b>${x.C}</b>` : ''}</p>
+    ${x.sug ? `<p class="pontos">Sugestão da regra: <b>${esc(CAT[x.sug])}</b> (${esc(x.sm || '')}). Confirme ou mude abaixo.</p>` : ''}
     <ul class="evs">${evs}</ul>
     <div class="linha"><span class="rot">Decisão</span><div class="seg">${bt('nucleo')}${bt('aliado')}${bt('fora')}${bt('incerto')}</div>${d ? '<button type="button" class="btn" data-limpar>Voltar à regra</button>' : ''}</div>
     <textarea data-nota placeholder="Nota da equipe (opcional)" aria-label="Nota">${esc(d && d.m || '')}</textarea>
