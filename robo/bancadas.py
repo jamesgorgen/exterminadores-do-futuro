@@ -543,9 +543,45 @@ def enquadrar(s, lim):
     triar = not claro or C >= 2
     return cat, triar
 BID = {b['id']: b for b in BAN}
+
+# Enquadramento automático (decisão do James, 30/11/2026), tirado das decisões da equipe (bancada_criterio_nucleo.py):
+# a equipe separa o núcleo pelo vínculo com o setor, não pelos votos, e quase só tira da bancada quem é de partido de
+# esquerda ou atua contra a pauta. Vale nas bancadas com "nucleo_automatico" nas regras.
+AUTO = REG.get('automatico') or {}
+AUTO_ESQ = {norm(x) for x in AUTO.get('excluir_partidos', [])}
+def sinais_auto(s):
+    x = collections.Counter()
+    for e in s['ev']:
+        dim, pts, tipo = e[0], e[1], e[2]
+        if not pts: continue
+        priv = len(e) > 5 and e[5]
+        if tipo in ('Ocupação declarada ao TSE', 'Nome de urna'): x['identidade'] += 1
+        elif tipo == 'Comissões': x['comissao'] += 1
+        elif tipo == 'Doações de campanha de sócios de empresas do setor': x['doacoes'] += 1
+        elif dim == 'V' and priv: x['familiares'] += 1
+        elif dim == 'V' and tipo.startswith('Empresa'): x['empresa'] += 1
+    return x
+def automatico(k, bid, s, p):
+    """Devolve (categoria, motivo) ou None quando o caso vai para a triagem."""
+    na = BID[bid].get('nucleo_automatico')
+    if not na: return None
+    if norm(p.get('p') or p.get('s')) in AUTO_ESQ: return None
+    V, C = s['V'], s['contra']
+    if V <= 0 and C >= AUTO.get('contra_sem_vinculo', 2): return None
+    vs = VOTO_SH.get((k, bid))
+    if vs is not None and vs < AUTO.get('voto_minimo', 0.35) and V < AUTO.get('vinculo_salva_voto', 4): return None
+    x = sinais_auto(s)
+    NOMES_S = {'empresa': 'empresa no setor', 'identidade': 'ocupação ou nome de urna', 'comissao': 'comissão temática'}
+    porque = [NOMES_S.get(t, t) for t in na.get('sinais', []) if x[t]]
+    if na.get('vinculo_minimo') and V >= na['vinculo_minimo']: porque.append(f'vínculo somado {V:g}')
+    if na.get('familiares_minimo') and x['familiares'] >= na['familiares_minimo']: porque.append(f"{x['familiares']} indícios de familiares ou terceiros")
+    if porque: return 'nucleo', 'núcleo por ' + ', '.join(porque)
+    return 'aliado', 'aliado: sinais na bancada sem o vínculo que define o núcleo'
+
 saida = {}
 cont_cat = collections.Counter()
 cont_npn = collections.Counter()
+cont_auto = collections.Counter()
 for k, bs in S.items():
     p = EX[k]; reg = {}
     for bid, s in bs.items():
@@ -560,6 +596,12 @@ for k, bs in S.items():
             s['ev'].append(['V', 0, 'Núcleo por nome e votos', f"{NOME_T[(k, bid)].title()}; votou com a pauta em {round(100 * VOTO_SH[(k, bid)])}% dos votos", ''])
             cont_npn[bid] += 1
         if not cat: continue
+        if triar:
+            au = automatico(k, bid, s, p)
+            if au:
+                cat, triar = au[0], False
+                s['ev'].append(['A', 0, 'Enquadramento automático', au[1], ''])
+                cont_auto[(bid, cat)] += 1
         reg[bid] = {'cat': cat, 't': 1 if triar else 0, 'V': s['V'], 'A': s['A'], 'E': s['E'], 'C': s['contra'], 'ev': s['ev']}
         cont_cat[(bid, cat, triar)] += 1
     if reg: saida[k] = {'n': p.get('n'), 'c': p.get('c'), 's': p.get('s') or p.get('p'), 'uf': p.get('uf'), 'g': p.get('cl'), 'b': reg}
@@ -578,6 +620,7 @@ for kk, d in (BC.get('decisoes') or {}).items():
     mantidos += 1
 log('decisões da equipe mantidas sem sinal suficiente da regra:', mantidos)
 log('núcleo por nome e votos:', dict(cont_npn))
+log('enquadramento automático:', dict(cont_auto))
 
 # links para as matérias das votações candidatas: a matéria votada e os projetos citados na ementa ou na descrição
 IDMAT = {}

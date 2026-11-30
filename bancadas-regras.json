@@ -1,6 +1,6 @@
 {
   "_leia": "Regras do enquadramento dos parlamentares nas bancadas temáticas. O robô robo/bancadas.py lê este arquivo, calcula os sinais e grava dados/bancadas.json; a equipe confere as dúvidas em revisao-bancadas.html, que grava em bancadas-correcoes.json. Os textos de busca (termos, frentes, ocupação, urna, bens, favorecidos) são expressões regulares aplicadas ao texto em maiúsculas e sem acentos. cnae lista prefixos da atividade principal das empresas. pautas são as de pautas.js: votos e projetos classificados nelas contam como atuação alinhada (com termos_pauta, só quando a ementa também tiver um dos termos). Ao salvar este arquivo no GitHub, o robô roda de novo. Bancadas com \"publicar\": true aparecem no site (bancadas.html), só com núcleo e aliados conferidos e evidências públicas do próprio parlamentar. sinais_ignorados: tipos de sinal da Receita/TSE que não valem para a bancada (por exemplo, CNPJ de banco citado nos bens é conta ou aplicação, não interesse no setor). capital_minimo_familiares: capital social mínimo das empresas do setor no cruzamento de familiares e terceiros (robo/analises/bancadas_familiares.py), para não incluir microempresas.",
-  "versao": "2026-11-30",
+  "versao": "2026-11-30b",
   "pesos": {
     "empresa": 3,
     "empresa_max": 6,
@@ -161,7 +161,13 @@
       "comissoes": [
         "AGRICULTURA"
       ],
-      "capital_minimo_familiares": 1000000
+      "capital_minimo_familiares": 1000000,
+      "nucleo_automatico": {
+        "sinais": [
+          "empresa"
+        ],
+        "vinculo_minimo": 5
+      }
     },
     {
       "id": "religiosa",
@@ -222,7 +228,14 @@
         "MINISTERIO (APOSTOLICO|EVANGELICO|CRISTAO)",
         "COMUNIDADE TERAPEUTICA"
       ],
-      "comissoes": []
+      "comissoes": [],
+      "nucleo_automatico": {
+        "sinais": [
+          "identidade",
+          "empresa"
+        ],
+        "vinculo_minimo": 3
+      }
     },
     {
       "id": "seguranca",
@@ -318,7 +331,21 @@
       "nucleo_por_nome": {
         "_leia": "Nome de urna ou parlamentar com posto ou cargo (lista urna) e votos com a pauta a partir de votos_minimo: núcleo sem triagem, exceto partidos em excluir_partidos, que seguem a regra comum. Decisão da equipe na triagem prevalece. Decisão de 30/11/2026.",
         "votos_minimo": 0.8,
-        "excluir_partidos": ["PT", "PSOL", "PCdoB", "PSB", "PDT", "REDE", "PV"]
+        "excluir_partidos": [
+          "PT",
+          "PSOL",
+          "PCdoB",
+          "PSB",
+          "PDT",
+          "REDE",
+          "PV"
+        ]
+      },
+      "nucleo_automatico": {
+        "sinais": [
+          "identidade",
+          "comissao"
+        ]
       }
     },
     {
@@ -381,7 +408,11 @@
       ],
       "comissoes": [
         "COMISSAO DE COMUNICACAO"
-      ]
+      ],
+      "nucleo_automatico": {
+        "familiares_minimo": 2,
+        "vinculo_minimo": 6
+      }
     },
     {
       "id": "mineracao",
@@ -815,5 +846,20 @@
       ],
       "capital_minimo_familiares": 500000
     }
-  ]
+  ],
+  "automatico": {
+    "_leia": "Enquadramento automático (decisão do James, 30/11/2026), tirado das decisões da equipe (robo/analises/bancada_criterio_nucleo.py). Vale só nas bancadas com nucleo_automatico. Quem tem sinal na bancada é membro, exceto: partidos em excluir_partidos; quem tem sinais contrários (C) a partir de contra_sem_vinculo sem nenhum vínculo; quem vota com a pauta abaixo de voto_minimo e tem vínculo abaixo de vinculo_salva_voto. Esses vão para a triagem. Membro é núcleo quando tem um dos sinais da bancada (empresa: empresa do próprio parlamentar no setor; identidade: ocupação ou nome de urna; comissao: titular ou presidente de comissão temática), vínculo somado a partir de vinculo_minimo ou indícios de familiares e terceiros a partir de familiares_minimo; senão, aliado. A decisão da equipe na triagem prevalece.",
+    "excluir_partidos": [
+      "PT",
+      "PSOL",
+      "PCdoB",
+      "PSB",
+      "PDT",
+      "REDE",
+      "PV"
+    ],
+    "contra_sem_vinculo": 2,
+    "voto_minimo": 0.35,
+    "vinculo_salva_voto": 4
+  }
 }
