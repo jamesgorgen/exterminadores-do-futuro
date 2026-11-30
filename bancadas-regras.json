@@ -1,6 +1,6 @@
 {
   "_leia": "Regras do enquadramento dos parlamentares nas bancadas temáticas. O robô robo/bancadas.py lê este arquivo, calcula os sinais e grava dados/bancadas.json; a equipe confere as dúvidas em revisao-bancadas.html, que grava em bancadas-correcoes.json. Os textos de busca (termos, frentes, ocupação, urna, bens, favorecidos) são expressões regulares aplicadas ao texto em maiúsculas e sem acentos. cnae lista prefixos da atividade principal das empresas. pautas são as de pautas.js: votos e projetos classificados nelas contam como atuação alinhada (com termos_pauta, só quando a ementa também tiver um dos termos). Ao salvar este arquivo no GitHub, o robô roda de novo. Bancadas com \"publicar\": true aparecem no site (bancadas.html), só com núcleo e aliados conferidos e evidências públicas do próprio parlamentar. sinais_ignorados: tipos de sinal da Receita/TSE que não valem para a bancada (por exemplo, CNPJ de banco citado nos bens é conta ou aplicação, não interesse no setor). capital_minimo_familiares: capital social mínimo das empresas do setor no cruzamento de familiares e terceiros (robo/analises/bancadas_familiares.py), para não incluir microempresas.",
-  "versao": "2026-11-19c",
+  "versao": "2026-11-30",
   "pesos": {
     "empresa": 3,
     "empresa_max": 6,
@@ -314,7 +314,12 @@
       "comissoes": [
         "SEGURANCA PUBLICA"
       ],
-      "capital_minimo_familiares": 200000
+      "capital_minimo_familiares": 200000,
+      "nucleo_por_nome": {
+        "_leia": "Nome de urna ou parlamentar com posto ou cargo (lista urna) e votos com a pauta a partir de votos_minimo: núcleo sem triagem, exceto partidos em excluir_partidos, que seguem a regra comum. Decisão da equipe na triagem prevalece. Decisão de 30/11/2026.",
+        "votos_minimo": 0.8,
+        "excluir_partidos": ["PT", "PSOL", "PCdoB", "PSB", "PDT", "REDE", "PV"]
+      }
     },
     {
       "id": "midia",

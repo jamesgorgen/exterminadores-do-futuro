@@ -202,6 +202,8 @@ except Exception as e: log('comissões indisponíveis', e)
 def nova(): return {'V': 0, 'A': 0, 'E': 0, 'contra': 0, 'ev': []}
 GENERICOS = {'Votos', 'Emendas', 'Frentes parlamentares'}   # sinais de atuação que acompanham a ideologia ou são assinados em massa e não bastam sozinhos
 S = {k: {b['id']: nova() for b in BAN} for k in EX}
+NOME_T = {}   # (parlamentar, bancada) -> nome com posto ou cargo
+VOTO_SH = {}  # (parlamentar, bancada) -> parcela dos votos com a pauta
 def ev(k, b, dim, pts, tipo, texto, url='', privado=0):
     s = S[k][b]
     if dim == 'contra': s['contra'] += pts
@@ -235,6 +237,9 @@ for k in EX:
         if o: ev(k, bid, 'V', PES['ocupacao'], 'Ocupação declarada ao TSE', o.capitalize(), '')
         u = next((u for u in URNA.get(k, set()) if casa(b['_urna'], u)), None)
         if u: ev(k, bid, 'V', PES['urna'], 'Nome de urna', u.title(), '')
+        # Nome com posto ou cargo (urna do TSE ou nome parlamentar), para o núcleo por nome e votos (nucleo_por_nome)
+        nome_t = u or (norm(EX[k].get('n')) if casa(b['_urna'], norm(EX[k].get('n'))) else None)
+        if nome_t: NOME_T[(k, bid)] = nome_t
 
 # Mídia: sociedade direta do próprio parlamentar em emissoras e jornais do levantamento de mídia (outorgas do MCom e atividade principal
 # ou secundária de rádio e TV), que pega emissoras registradas na Receita com outra atividade principal. Só o próprio parlamentar.
@@ -420,6 +425,7 @@ for vt in VOTS:
 for (k, bid), (a, n) in cont.items():
     if n < PES['votos_minimo']: continue
     sh = a / n
+    VOTO_SH[(k, bid)] = sh
     txt = f"votou com a pauta em {round(100 * sh)}% de {int(n)} votos ponderados"
     if sh >= PES['votos_alto_limite']: ev(k, bid, 'A', PES['votos_alto'], 'Votos', txt)
     elif sh >= PES['votos_medio_limite']: ev(k, bid, 'A', PES['votos_medio'], 'Votos', txt)
@@ -539,10 +545,20 @@ def enquadrar(s, lim):
 BID = {b['id']: b for b in BAN}
 saida = {}
 cont_cat = collections.Counter()
+cont_npn = collections.Counter()
 for k, bs in S.items():
     p = EX[k]; reg = {}
     for bid, s in bs.items():
         cat, triar = enquadrar(s, {**LIM, **(BID[bid].get('limites') or {})})
+        # Núcleo por nome e votos (decisão do James, 30/11/2026, bancada de segurança): nome de urna ou parlamentar com posto
+        # ou cargo (Delegado, Coronel, Sargento...) e votos com a pauta acima do limite entram no núcleo sem triagem, salvo
+        # partidos de esquerda, que seguem a regra comum. Decisão da equipe na triagem continua valendo acima disto.
+        npn = BID[bid].get('nucleo_por_nome')
+        if npn and (k, bid) in NOME_T and VOTO_SH.get((k, bid), 0) >= npn.get('votos_minimo', 0.8) \
+                and norm(p.get('p') or p.get('s')) not in {norm(x) for x in npn.get('excluir_partidos', [])}:
+            cat, triar = 'nucleo', False
+            s['ev'].append(['V', 0, 'Núcleo por nome e votos', f"{NOME_T[(k, bid)].title()}; votou com a pauta em {round(100 * VOTO_SH[(k, bid)])}% dos votos", ''])
+            cont_npn[bid] += 1
         if not cat: continue
         reg[bid] = {'cat': cat, 't': 1 if triar else 0, 'V': s['V'], 'A': s['A'], 'E': s['E'], 'C': s['contra'], 'ev': s['ev']}
         cont_cat[(bid, cat, triar)] += 1
@@ -561,6 +577,7 @@ for kk, d in (BC.get('decisoes') or {}).items():
                 'ev': list(s0['ev']) + [['A', 0, 'Triagem', 'Enquadrado pela equipe; com os dados atuais, a regra não aponta mais sinais suficientes', '']]}
     mantidos += 1
 log('decisões da equipe mantidas sem sinal suficiente da regra:', mantidos)
+log('núcleo por nome e votos:', dict(cont_npn))
 
 # links para as matérias das votações candidatas: a matéria votada e os projetos citados na ementa ou na descrição
 IDMAT = {}
