@@ -1,8 +1,8 @@
 {
- "gerado": "2026-11-29T17:57:43.479Z",
+ "gerado": "2026-11-30T16:29:22.814Z",
  "inicio": "2023-02-01",
  "totais": {
-  "proposicoes": 29409,
+  "proposicoes": 29421,
   "direita": 2717,
   "extrema": 1825,
   "votacoes": 2482,
@@ -41,7 +41,7 @@
   "punitivismo": {
    "prop": 1306,
    "extrema": 880,
-   "prop30": 18,
+   "prop30": 17,
    "vot": 67,
    "vitorias": 51,
    "derrotas": 4
@@ -572,7 +572,7 @@
  },
  "blocos": {
   "T": {
-   "prop": 27026,
+   "prop": 27038,
    "pauta": 2717,
    "pautaExtrema": 1825,
    "vot": 1620,
@@ -615,7 +615,7 @@
      "arquivada": 388
     },
     "direita": {
-     "prop": 6494,
+     "prop": 6495,
      "pauta": 715,
      "membros": 170,
      "emExercicio": 124,
@@ -627,7 +627,7 @@
      "arquivada": 405
     },
     "centro": {
-     "prop": 7538,
+     "prop": 7539,
      "pauta": 442,
      "membros": 216,
      "emExercicio": 178,
@@ -639,7 +639,7 @@
      "arquivada": 476
     },
     "esquerda": {
-     "prop": 7672,
+     "prop": 7682,
      "pauta": 318,
      "membros": 260,
      "emExercicio": 208,
@@ -653,7 +653,7 @@
    },
    "temas": {
     "criancas-adolescentes": {
-     "n": 1525,
+     "n": 1526,
      "ap": 59,
      "g": {
       "centro": [
@@ -667,7 +667,7 @@
        90
       ],
       "esquerda": [
-       443,
+       444,
        15,
        14
       ],
@@ -679,11 +679,11 @@
      }
     },
     "previdencia": {
-     "n": 708,
+     "n": 709,
      "ap": 17,
      "g": {
       "esquerda": [
-       245,
+       246,
        4,
        7
       ],
@@ -757,7 +757,7 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1347,
+     "n": 1349,
      "ap": 58,
      "g": {
       "direita": [
@@ -776,7 +776,7 @@
        29
       ],
       "esquerda": [
-       359,
+       361,
        10,
        14
       ]
@@ -965,11 +965,11 @@
      }
     },
     "jornada-emprego": {
-     "n": 999,
+     "n": 1000,
      "ap": 28,
      "g": {
       "esquerda": [
-       412,
+       413,
        7,
        11
       ],
@@ -1173,7 +1173,7 @@
      }
     },
     "sindicatos-fiscalizacao": {
-     "n": 193,
+     "n": 194,
      "ap": 6,
      "g": {
       "direita": [
@@ -1182,7 +1182,7 @@
        3
       ],
       "esquerda": [
-       76,
+       77,
        5,
        5
       ],
@@ -1225,7 +1225,7 @@
      }
     },
     "educacao-basica": {
-     "n": 859,
+     "n": 861,
      "ap": 31,
      "g": {
       "direita": [
@@ -1234,7 +1234,7 @@
        16
       ],
       "centro": [
-       211,
+       212,
        5,
        12
       ],
@@ -1244,7 +1244,7 @@
        39
       ],
       "esquerda": [
-       288,
+       289,
        10,
        5
       ]
@@ -1329,11 +1329,11 @@
      }
     },
     "protecao-animal": {
-     "n": 566,
+     "n": 568,
      "ap": 9,
      "g": {
       "centro": [
-       236,
+       237,
        5,
        6
       ],
@@ -1343,7 +1343,7 @@
        8
       ],
       "esquerda": [
-       166,
+       167,
        1,
        3
       ],
@@ -1459,7 +1459,7 @@
      }
     },
     "integridade-corrupcao": {
-     "n": 287,
+     "n": 288,
      "ap": 7,
      "g": {
       "centro": [
@@ -1478,7 +1478,7 @@
        9
       ],
       "esquerda": [
-       58,
+       59,
        1,
        4
       ]
@@ -1693,7 +1693,7 @@
      }
     },
     "reforma-politica": {
-     "n": 324,
+     "n": 326,
      "ap": 7,
      "g": {
       "extrema": [
@@ -1702,7 +1702,7 @@
        23
       ],
       "esquerda": [
-       103,
+       105,
        1,
        1
       ],
@@ -1771,7 +1771,7 @@
      }
     },
     "profissionais-seguranca": {
-     "n": 493,
+     "n": 494,
      "ap": 12,
      "g": {
       "direita": [
@@ -1785,7 +1785,7 @@
        27
       ],
       "esquerda": [
-       81,
+       82,
        1,
        8
       ],
@@ -2135,7 +2135,7 @@
      }
     },
     "dados-ciberseguranca": {
-     "n": 316,
+     "n": 317,
      "ap": 5,
      "g": {
       "direita": [
@@ -2149,7 +2149,7 @@
        2
       ],
       "esquerda": [
-       105,
+       106,
        1,
        9
       ],
@@ -2265,7 +2265,7 @@
      }
     },
     "igualdade-racial": {
-     "n": 235,
+     "n": 236,
      "ap": 9,
      "g": {
       "centro": [
@@ -2274,7 +2274,7 @@
        2
       ],
       "esquerda": [
-       104,
+       105,
        5,
        0
       ],
@@ -2579,7 +2579,7 @@
    }
   },
   "C": {
-   "prop": 23800,
+   "prop": 23811,
    "pauta": 2327,
    "pautaExtrema": 1554,
    "vot": 1422,
@@ -2634,7 +2634,7 @@
      "arquivada": 337
     },
     "centro": {
-     "prop": 7097,
+     "prop": 7098,
      "pauta": 412,
      "membros": 200,
      "emExercicio": 164,
@@ -2646,7 +2646,7 @@
      "arquivada": 466
     },
     "esquerda": {
-     "prop": 6956,
+     "prop": 6966,
      "pauta": 267,
      "membros": 236,
      "emExercicio": 191,
@@ -2660,7 +2660,7 @@
    },
    "temas": {
     "criancas-adolescentes": {
-     "n": 1371,
+     "n": 1372,
      "ap": 44,
      "g": {
       "centro": [
@@ -2674,7 +2674,7 @@
        77
       ],
       "esquerda": [
-       407,
+       408,
        13,
        12
       ],
@@ -2686,11 +2686,11 @@
      }
     },
     "previdencia": {
-     "n": 623,
+     "n": 624,
      "ap": 12,
      "g": {
       "esquerda": [
-       216,
+       217,
        3,
        6
       ],
@@ -2764,7 +2764,7 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1221,
+     "n": 1223,
      "ap": 38,
      "g": {
       "direita": [
@@ -2783,7 +2783,7 @@
        25
       ],
       "esquerda": [
-       340,
+       342,
        9,
        11
       ]
@@ -2972,11 +2972,11 @@
      }
     },
     "jornada-emprego": {
-     "n": 838,
+     "n": 839,
      "ap": 17,
      "g": {
       "esquerda": [
-       362,
+       363,
        5,
        8
       ],
@@ -3154,7 +3154,7 @@
      }
     },
     "sindicatos-fiscalizacao": {
-     "n": 167,
+     "n": 168,
      "ap": 4,
      "g": {
       "direita": [
@@ -3163,7 +3163,7 @@
        2
       ],
       "esquerda": [
-       66,
+       67,
        4,
        4
       ],
@@ -3206,7 +3206,7 @@
      }
     },
     "educacao-basica": {
-     "n": 774,
+     "n": 776,
      "ap": 18,
      "g": {
       "direita": [
@@ -3215,7 +3215,7 @@
        13
       ],
       "centro": [
-       203,
+       204,
        4,
        11
       ],
@@ -3225,7 +3225,7 @@
        35
       ],
       "esquerda": [
-       263,
+       264,
        7,
        5
       ]
@@ -3310,11 +3310,11 @@
      }
     },
     "protecao-animal": {
-     "n": 530,
+     "n": 532,
      "ap": 7,
      "g": {
       "centro": [
-       230,
+       231,
        4,
        6
       ],
@@ -3324,7 +3324,7 @@
        8
       ],
       "esquerda": [
-       157,
+       158,
        1,
        3
       ],
@@ -3440,7 +3440,7 @@
      }
     },
     "integridade-corrupcao": {
-     "n": 236,
+     "n": 237,
      "ap": 4,
      "g": {
       "centro": [
@@ -3459,7 +3459,7 @@
        9
       ],
       "esquerda": [
-       55,
+       56,
        1,
        3
       ]
@@ -3700,7 +3700,7 @@
      }
     },
     "reforma-politica": {
-     "n": 256,
+     "n": 258,
      "ap": 6,
      "g": {
       "extrema": [
@@ -3709,7 +3709,7 @@
        16
       ],
       "esquerda": [
-       88,
+       90,
        1,
        0
       ],
@@ -3830,7 +3830,7 @@
      }
     },
     "profissionais-seguranca": {
-     "n": 437,
+     "n": 438,
      "ap": 8,
      "g": {
       "centro": [
@@ -3839,7 +3839,7 @@
        25
       ],
       "esquerda": [
-       72,
+       73,
        0,
        8
       ],
@@ -4064,7 +4064,7 @@
      }
     },
     "dados-ciberseguranca": {
-     "n": 278,
+     "n": 279,
      "ap": 3,
      "g": {
       "direita": [
@@ -4078,7 +4078,7 @@
        2
       ],
       "esquerda": [
-       97,
+       98,
        0,
        7
       ],
@@ -4168,7 +4168,7 @@
      }
     },
     "igualdade-racial": {
-     "n": 207,
+     "n": 208,
      "ap": 5,
      "g": {
       "centro": [
@@ -4177,7 +4177,7 @@
        0
       ],
       "esquerda": [
-       93,
+       94,
        4,
        0
       ],
@@ -4586,7 +4586,7 @@
    }
   },
   "S": {
-   "prop": 3226,
+   "prop": 3227,
    "pauta": 390,
    "pautaExtrema": 271,
    "vot": 198,
@@ -4625,7 +4625,7 @@
      "arquivada": 36
     },
     "direita": {
-     "prop": 1250,
+     "prop": 1251,
      "pauta": 143,
      "membros": 44,
      "emExercicio": 34,
@@ -7626,7 +7626,7 @@
   "fontes": {
    "mpv": 247,
    "orientacaoSenado": 143,
-   "gerado": "2026-11-28T19:12:34.817Z"
+   "gerado": "2026-11-29T19:37:35.748Z"
   }
  },
  "recentes": {
