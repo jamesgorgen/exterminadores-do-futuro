@@ -1,1 +1,1 @@
-bancadas_pesado.py
+bancada_teste_regra.py
