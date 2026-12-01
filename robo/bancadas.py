@@ -223,6 +223,15 @@ def ev(k, b, dim, pts, tipo, texto, url='', privado=0):
         if dim == 'A' and tipo not in GENERICOS: s['E'] += pts
     s['ev'].append([dim, round(pts, 2), tipo, texto, url, privado])
 
+# Cada empresa conta só numa bancada: a que descreve a atividade principal de forma mais específica (prefixo de CNAE
+# mais longo). Ex.: extração de gemas (0893) é garimpo e madeira, não mineração (08); planos de saúde (6550) é saúde,
+# não financeiro (65). Decisão do James, 1/12/2026, depois de achar empresas contadas em duas ou três bancadas.
+def dono_cnae(cn):
+    melhor, tam = None, -1
+    for b in BAN:
+        for pfx in b.get('cnae') or []:
+            if cn.startswith(pfx) and len(pfx) > tam: melhor, tam = b['id'], len(pfx)
+    return melhor
 for k in EX:
     emp = (EMP.get(k) or {}).get('emp', [])
     bens = BENS.get(k, [])
@@ -233,7 +242,7 @@ for k in EX:
         pts = 0
         for e in emp:
             cn = str(e.get('cnae') or '').zfill(7)
-            if any(cn.startswith(p) for p in b['cnae']) and pts < PES['empresa_max']:
+            if dono_cnae(cn) == bid and pts < PES['empresa_max']:
                 ev(k, bid, 'V', PES['empresa'], 'Empresa', f"{e.get('razao')} ({e.get('desc')})", f"https://casadosdados.com.br/solucao/cnpj?q={e.get('b')}")
                 pts += PES['empresa']
         # bens declarados ao TSE
