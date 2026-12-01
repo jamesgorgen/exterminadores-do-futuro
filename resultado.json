@@ -1,0 +1,2566 @@
+{
+ "gerado_enquadramento": "2026-12-01T01:35:46Z",
+ "nucleo_x_aliado": {
+  "agro": {
+   "casos": 270,
+   "contagem": {
+    "nucleo": 159,
+    "outros": 111
+   },
+   "acerto_chutando_a_maioria": 0.589,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 3",
+    "acerto": 0.674
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.607,
+     "arvore": "|--- emp_propria <= 0.5\n|   |--- vinculo_V <= 2.5\n|   |   |--- class: outros\n|   |--- vinculo_V >  2.5\n|   |   |--- class: nucleo\n|--- emp_propria >  0.5\n|   |--- vinculo_V <= 7.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  7.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "emp_propria": 0.653,
+      "vinculo_V": 0.347
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.589,
+     "arvore": "|--- emp_propria <= 0.5\n|   |--- vinculo_V <= 2.5\n|   |   |--- comissao <= 0.5\n|   |   |   |--- class: outros\n|   |   |--- comissao >  0.5\n|   |   |   |--- class: outros\n|   |--- vinculo_V >  2.5\n|   |   |--- contra_C <= 4.5\n|   |   |   |--- class: nucleo\n|   |   |--- contra_C >  4.5\n|   |   |   |--- class: nucleo\n|--- emp_propria >  0.5\n|   |--- vinculo_V <= 7.5\n|   |   |--- voto_pct <= 75.0\n|   |   |   |--- class: outros\n|   |   |--- voto_pct >  75.0\n|   |   |   |--- class: nucleo\n|   |--- vinculo_V >  7.5\n|   |   |--- voto_pct <= 81.5\n|   |   |   |--- class: nucleo\n|   |   |--- voto_pct >  81.5\n|   |   |   |--- class: nucleo\n",
+     "importancia": {
+      "emp_propria": 0.464,
+      "vinculo_V": 0.247,
+      "comissao": 0.119,
+      "contra_C": 0.103,
+      "voto_pct": 0.067
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 6.32,
+     "media_outros": 3.41
+    },
+    "atuacao_A": {
+     "media_nucleo": 4.36,
+     "media_outros": 4.48
+    },
+    "especifica_E": {
+     "media_nucleo": 1.28,
+     "media_outros": 1.55
+    },
+    "contra_C": {
+     "media_nucleo": 1.09,
+     "media_outros": 0.58
+    },
+    "autoria": {
+     "pct_nucleo": 27,
+     "pct_outros": 35
+    },
+    "relatoria": {
+     "pct_nucleo": 10,
+     "pct_outros": 9
+    },
+    "comissao": {
+     "pct_nucleo": 34,
+     "pct_outros": 29
+    },
+    "frente": {
+     "pct_nucleo": 82,
+     "pct_outros": 71
+    },
+    "emp_propria": {
+     "pct_nucleo": 42,
+     "pct_outros": 11
+    },
+    "bens": {
+     "pct_nucleo": 44,
+     "pct_outros": 38
+    },
+    "familiares": {
+     "pct_nucleo": 25,
+     "pct_outros": 12
+    },
+    "doacoes": {
+     "pct_nucleo": 62,
+     "pct_outros": 49
+    },
+    "identidade": {
+     "pct_nucleo": 9,
+     "pct_outros": 7
+    },
+    "emendas": {
+     "pct_nucleo": 8,
+     "pct_outros": 5
+    },
+    "tema_projetos": {
+     "pct_nucleo": 9,
+     "pct_outros": 7
+    },
+    "voto_pct": {
+     "media_nucleo": 78.8,
+     "media_outros": 79.0,
+     "com_dado_nucleo": "157/159",
+     "com_dado_outros": "110/111"
+    },
+    "n_votos": {
+     "media_nucleo": 30.71,
+     "media_outros": 29.49
+    },
+    "chave_pct": {
+     "media_nucleo": 87.5,
+     "media_outros": 81.3,
+     "com_dado_nucleo": "16/159",
+     "com_dado_outros": "21/111"
+    },
+    "senado": {
+     "pct_nucleo": 16,
+     "pct_outros": 26
+    },
+    "extrema": {
+     "pct_nucleo": 22,
+     "pct_outros": 32
+    },
+    "direita": {
+     "pct_nucleo": 31,
+     "pct_outros": 26
+    },
+    "centro": {
+     "pct_nucleo": 36,
+     "pct_outros": 35
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 6,
+     "pct_outros": 6
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 95,
+     "pct_outros": 77
+    }
+   }
+  },
+  "bets": {
+   "casos": 22,
+   "insuficiente": true
+  },
+  "educacao": {
+   "casos": 36,
+   "contagem": {
+    "nucleo": 24,
+    "outros": 12
+   },
+   "acerto_chutando_a_maioria": 0.667,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 4",
+    "acerto": 0.833
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.721,
+     "arvore": "|--- vinculo_V <= 3.5\n|   |--- senado <= 0.5\n|   |   |--- class: outros\n|   |--- senado >  0.5\n|   |   |--- class: outros\n|--- vinculo_V >  3.5\n|   |--- vinculo_V <= 6.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  6.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 1.0
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.721,
+     "arvore": "|--- vinculo_V <= 3.5\n|   |--- senado <= 0.5\n|   |   |--- class: outros\n|   |--- senado >  0.5\n|   |   |--- class: outros\n|--- vinculo_V >  3.5\n|   |--- vinculo_V <= 6.5\n|   |   |--- atuacao_A <= 0.5\n|   |   |   |--- class: nucleo\n|   |   |--- atuacao_A >  0.5\n|   |   |   |--- class: nucleo\n|   |--- vinculo_V >  6.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.961,
+      "atuacao_A": 0.039
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 10.5,
+     "media_outros": 3.67
+    },
+    "atuacao_A": {
+     "media_nucleo": 0.5,
+     "media_outros": 1.0
+    },
+    "especifica_E": {
+     "media_nucleo": 0.5,
+     "media_outros": 1.0
+    },
+    "contra_C": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "autoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 8
+    },
+    "comissao": {
+     "pct_nucleo": 38,
+     "pct_outros": 58
+    },
+    "frente": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emp_propria": {
+     "pct_nucleo": 83,
+     "pct_outros": 42
+    },
+    "bens": {
+     "pct_nucleo": 25,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 42,
+     "pct_outros": 8
+    },
+    "doacoes": {
+     "pct_nucleo": 58,
+     "pct_outros": 75
+    },
+    "identidade": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_nucleo": 12,
+     "pct_outros": 25
+    },
+    "tema_projetos": {
+     "pct_nucleo": 0,
+     "pct_outros": 8
+    },
+    "voto_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/24",
+     "com_dado_outros": "0/12"
+    },
+    "n_votos": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/24",
+     "com_dado_outros": "0/12"
+    },
+    "senado": {
+     "pct_nucleo": 17,
+     "pct_outros": 50
+    },
+    "extrema": {
+     "pct_nucleo": 21,
+     "pct_outros": 25
+    },
+    "direita": {
+     "pct_nucleo": 25,
+     "pct_outros": 25
+    },
+    "centro": {
+     "pct_nucleo": 46,
+     "pct_outros": 42
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 8,
+     "pct_outros": 8
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 100,
+     "pct_outros": 100
+    }
+   }
+  },
+  "financeiro": {
+   "casos": 37,
+   "contagem": {
+    "nucleo": 23,
+    "outros": 14
+   },
+   "acerto_chutando_a_maioria": 0.622,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se atuacao_A < 2",
+    "acerto": 0.757
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.786,
+     "arvore": "|--- frente <= 0.5\n|   |--- vinculo_V <= 3.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  3.5\n|   |   |--- class: nucleo\n|--- frente >  0.5\n|   |--- centro <= 0.5\n|   |   |--- class: outros\n|   |--- centro >  0.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "frente": 0.453,
+      "centro": 0.412,
+      "vinculo_V": 0.135
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.711,
+     "arvore": "|--- frente <= 0.5\n|   |--- vinculo_V <= 3.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  3.5\n|   |   |--- vinculo_V <= 6.5\n|   |   |   |--- class: nucleo\n|   |   |--- vinculo_V >  6.5\n|   |   |   |--- class: nucleo\n|--- frente >  0.5\n|   |--- centro <= 0.5\n|   |   |--- class: outros\n|   |--- centro >  0.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "frente": 0.44,
+      "centro": 0.4,
+      "vinculo_V": 0.159
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 5.17,
+     "media_outros": 3.29
+    },
+    "atuacao_A": {
+     "media_nucleo": 0.74,
+     "media_outros": 1.79
+    },
+    "especifica_E": {
+     "media_nucleo": 0.52,
+     "media_outros": 1.07
+    },
+    "contra_C": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.07
+    },
+    "autoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 21
+    },
+    "relatoria": {
+     "pct_nucleo": 17,
+     "pct_outros": 14
+    },
+    "comissao": {
+     "pct_nucleo": 22,
+     "pct_outros": 29
+    },
+    "frente": {
+     "pct_nucleo": 22,
+     "pct_outros": 71
+    },
+    "emp_propria": {
+     "pct_nucleo": 48,
+     "pct_outros": 21
+    },
+    "bens": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 43,
+     "pct_outros": 21
+    },
+    "doacoes": {
+     "pct_nucleo": 48,
+     "pct_outros": 86
+    },
+    "identidade": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_nucleo": 13,
+     "pct_outros": 36
+    },
+    "voto_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/23",
+     "com_dado_outros": "0/14"
+    },
+    "n_votos": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/23",
+     "com_dado_outros": "0/14"
+    },
+    "senado": {
+     "pct_nucleo": 22,
+     "pct_outros": 14
+    },
+    "extrema": {
+     "pct_nucleo": 13,
+     "pct_outros": 29
+    },
+    "direita": {
+     "pct_nucleo": 22,
+     "pct_outros": 43
+    },
+    "centro": {
+     "pct_nucleo": 61,
+     "pct_outros": 14
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 4,
+     "pct_outros": 14
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 100,
+     "pct_outros": 100
+    }
+   }
+  },
+  "madeira_garimpo": {
+   "casos": 55,
+   "contagem": {
+    "nucleo": 28,
+    "outros": 27
+   },
+   "acerto_chutando_a_maioria": 0.509,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 2",
+    "acerto": 0.909
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.891,
+     "arvore": "|--- vinculo_V <= 1.5\n|   |--- autoria <= 3.5\n|   |   |--- class: outros\n|   |--- autoria >  3.5\n|   |   |--- class: nucleo\n|--- vinculo_V >  1.5\n|   |--- especifica_E <= 0.5\n|   |   |--- class: nucleo\n|   |--- especifica_E >  0.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.854,
+      "autoria": 0.137
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.891,
+     "arvore": "|--- vinculo_V <= 1.5\n|   |--- autoria <= 3.5\n|   |   |--- class: outros\n|   |--- autoria >  3.5\n|   |   |--- class: nucleo\n|--- vinculo_V >  1.5\n|   |--- especifica_E <= 0.5\n|   |   |--- emp_propria <= 0.5\n|   |   |   |--- class: nucleo\n|   |   |--- emp_propria >  0.5\n|   |   |   |--- class: nucleo\n|   |--- especifica_E >  0.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.845,
+      "autoria": 0.136,
+      "emp_propria": 0.01
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 3.5,
+     "media_outros": 0.33
+    },
+    "atuacao_A": {
+     "media_nucleo": 2.14,
+     "media_outros": 3.52
+    },
+    "especifica_E": {
+     "media_nucleo": 1.11,
+     "media_outros": 2.33
+    },
+    "contra_C": {
+     "media_nucleo": 0.43,
+     "media_outros": 0.33
+    },
+    "autoria": {
+     "pct_nucleo": 36,
+     "pct_outros": 70
+    },
+    "relatoria": {
+     "pct_nucleo": 11,
+     "pct_outros": 22
+    },
+    "comissao": {
+     "pct_nucleo": 25,
+     "pct_outros": 56
+    },
+    "frente": {
+     "pct_nucleo": 61,
+     "pct_outros": 63
+    },
+    "emp_propria": {
+     "pct_nucleo": 32,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 14,
+     "pct_outros": 4
+    },
+    "doacoes": {
+     "pct_nucleo": 68,
+     "pct_outros": 15
+    },
+    "identidade": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_nucleo": 4,
+     "pct_outros": 19
+    },
+    "voto_pct": {
+     "media_nucleo": 60.0,
+     "media_outros": 66.7,
+     "com_dado_nucleo": "4/28",
+     "com_dado_outros": "3/27"
+    },
+    "n_votos": {
+     "media_nucleo": 0.71,
+     "media_outros": 0.56
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/28",
+     "com_dado_outros": "0/27"
+    },
+    "senado": {
+     "pct_nucleo": 18,
+     "pct_outros": 19
+    },
+    "extrema": {
+     "pct_nucleo": 29,
+     "pct_outros": 44
+    },
+    "direita": {
+     "pct_nucleo": 39,
+     "pct_outros": 22
+    },
+    "centro": {
+     "pct_nucleo": 32,
+     "pct_outros": 26
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 93,
+     "pct_outros": 19
+    }
+   }
+  },
+  "midia": {
+   "casos": 150,
+   "contagem": {
+    "nucleo": 86,
+    "outros": 64
+   },
+   "acerto_chutando_a_maioria": 0.573,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se familiares >= 2",
+    "acerto": 0.82
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.8,
+     "arvore": "|--- familiares <= 1.5\n|   |--- vinculo_V <= 5.5\n|   |   |--- class: outros\n|   |--- vinculo_V >  5.5\n|   |   |--- class: nucleo\n|--- familiares >  1.5\n|   |--- vinculo_V <= 9.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  9.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "familiares": 0.911,
+      "vinculo_V": 0.089
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.773,
+     "arvore": "|--- familiares <= 1.5\n|   |--- vinculo_V <= 5.5\n|   |   |--- esquerda_partido <= 0.5\n|   |   |   |--- class: outros\n|   |   |--- esquerda_partido >  0.5\n|   |   |   |--- class: outros\n|   |--- vinculo_V >  5.5\n|   |   |--- class: nucleo\n|--- familiares >  1.5\n|   |--- vinculo_V <= 9.5\n|   |   |--- direita <= 0.5\n|   |   |   |--- class: nucleo\n|   |   |--- direita >  0.5\n|   |   |   |--- class: nucleo\n|   |--- vinculo_V >  9.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "familiares": 0.868,
+      "vinculo_V": 0.085,
+      "esquerda_partido": 0.032,
+      "direita": 0.016
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 10.69,
+     "media_outros": 2.27
+    },
+    "atuacao_A": {
+     "media_nucleo": 1.71,
+     "media_outros": 2.02
+    },
+    "especifica_E": {
+     "media_nucleo": 0.99,
+     "media_outros": 1.23
+    },
+    "contra_C": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "autoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_nucleo": 53,
+     "pct_outros": 62
+    },
+    "comissao": {
+     "pct_nucleo": 37,
+     "pct_outros": 48
+    },
+    "frente": {
+     "pct_nucleo": 55,
+     "pct_outros": 56
+    },
+    "emp_propria": {
+     "pct_nucleo": 27,
+     "pct_outros": 12
+    },
+    "bens": {
+     "pct_nucleo": 12,
+     "pct_outros": 3
+    },
+    "familiares": {
+     "pct_nucleo": 87,
+     "pct_outros": 44
+    },
+    "doacoes": {
+     "pct_nucleo": 15,
+     "pct_outros": 20
+    },
+    "identidade": {
+     "pct_nucleo": 6,
+     "pct_outros": 11
+    },
+    "emendas": {
+     "pct_nucleo": 1,
+     "pct_outros": 2
+    },
+    "tema_projetos": {
+     "pct_nucleo": 3,
+     "pct_outros": 8
+    },
+    "voto_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/86",
+     "com_dado_outros": "0/64"
+    },
+    "n_votos": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/86",
+     "com_dado_outros": "0/64"
+    },
+    "senado": {
+     "pct_nucleo": 16,
+     "pct_outros": 19
+    },
+    "extrema": {
+     "pct_nucleo": 12,
+     "pct_outros": 39
+    },
+    "direita": {
+     "pct_nucleo": 31,
+     "pct_outros": 19
+    },
+    "centro": {
+     "pct_nucleo": 41,
+     "pct_outros": 30
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 15,
+     "pct_outros": 12
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 94,
+     "pct_outros": 62
+    }
+   }
+  },
+  "mineracao": {
+   "casos": 46,
+   "contagem": {
+    "nucleo": 28,
+    "outros": 18
+   },
+   "acerto_chutando_a_maioria": 0.609,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 3",
+    "acerto": 0.848
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.847,
+     "arvore": "|--- especifica_E <= 1.5\n|   |--- doacoes <= 0.5\n|   |   |--- class: nucleo\n|   |--- doacoes >  0.5\n|   |   |--- class: nucleo\n|--- especifica_E >  1.5\n|   |--- chave_pct <= 75.0\n|   |   |--- class: outros\n|   |--- chave_pct >  75.0\n|   |   |--- class: outros\n",
+     "importancia": {
+      "especifica_E": 0.885,
+      "doacoes": 0.094,
+      "chave_pct": 0.021
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.802,
+     "arvore": "|--- especifica_E <= 1.5\n|   |--- doacoes <= 0.5\n|   |   |--- class: nucleo\n|   |--- doacoes >  0.5\n|   |   |--- atuacao_A <= 1.5\n|   |   |   |--- class: nucleo\n|   |   |--- atuacao_A >  1.5\n|   |   |   |--- class: nucleo\n|--- especifica_E >  1.5\n|   |--- voto_pct <= 75.0\n|   |   |--- class: outros\n|   |--- voto_pct >  75.0\n|   |   |--- class: outros\n",
+     "importancia": {
+      "especifica_E": 0.8,
+      "atuacao_A": 0.096,
+      "doacoes": 0.085,
+      "voto_pct": 0.019
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 5.57,
+     "media_outros": 1.0
+    },
+    "atuacao_A": {
+     "media_nucleo": 1.21,
+     "media_outros": 3.17
+    },
+    "especifica_E": {
+     "media_nucleo": 0.36,
+     "media_outros": 1.44
+    },
+    "contra_C": {
+     "media_nucleo": 1.14,
+     "media_outros": 0.44
+    },
+    "autoria": {
+     "pct_nucleo": 4,
+     "pct_outros": 22
+    },
+    "relatoria": {
+     "pct_nucleo": 4,
+     "pct_outros": 6
+    },
+    "comissao": {
+     "pct_nucleo": 21,
+     "pct_outros": 17
+    },
+    "frente": {
+     "pct_nucleo": 50,
+     "pct_outros": 56
+    },
+    "emp_propria": {
+     "pct_nucleo": 32,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_nucleo": 25,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 18,
+     "pct_outros": 0
+    },
+    "doacoes": {
+     "pct_nucleo": 57,
+     "pct_outros": 33
+    },
+    "identidade": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_nucleo": 7,
+     "pct_outros": 0
+    },
+    "voto_pct": {
+     "media_nucleo": 19.2,
+     "media_outros": 73.1,
+     "com_dado_nucleo": "13/28",
+     "com_dado_outros": "13/18"
+    },
+    "n_votos": {
+     "media_nucleo": 1.86,
+     "media_outros": 2.89
+    },
+    "chave_pct": {
+     "media_nucleo": 19.2,
+     "media_outros": 73.1,
+     "com_dado_nucleo": "13/28",
+     "com_dado_outros": "13/18"
+    },
+    "senado": {
+     "pct_nucleo": 21,
+     "pct_outros": 6
+    },
+    "extrema": {
+     "pct_nucleo": 36,
+     "pct_outros": 67
+    },
+    "direita": {
+     "pct_nucleo": 32,
+     "pct_outros": 17
+    },
+    "centro": {
+     "pct_nucleo": 32,
+     "pct_outros": 6
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 0,
+     "pct_outros": 11
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 96,
+     "pct_outros": 33
+    }
+   }
+  },
+  "plataformas": {
+   "casos": 156,
+   "contagem": {
+    "nucleo": 52,
+    "outros": 104
+   },
+   "acerto_chutando_a_maioria": 0.667,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 1",
+    "acerto": 0.705
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.647,
+     "arvore": "|--- chave_pct <= 75.0\n|   |--- especifica_E <= 0.5\n|   |   |--- class: nucleo\n|   |--- especifica_E >  0.5\n|   |   |--- class: outros\n|--- chave_pct >  75.0\n|   |--- autoria <= 0.5\n|   |   |--- class: outros\n|   |--- autoria >  0.5\n|   |   |--- class: outros\n",
+     "importancia": {
+      "chave_pct": 0.449,
+      "autoria": 0.388,
+      "especifica_E": 0.163
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.584,
+     "arvore": "|--- chave_pct <= 75.0\n|   |--- especifica_E <= 0.5\n|   |   |--- class: nucleo\n|   |--- especifica_E >  0.5\n|   |   |--- especifica_E <= 1.5\n|   |   |   |--- class: outros\n|   |   |--- especifica_E >  1.5\n|   |   |   |--- class: nucleo\n|--- chave_pct >  75.0\n|   |--- autoria <= 0.5\n|   |   |--- vinculo_V <= 0.5\n|   |   |   |--- class: outros\n|   |   |--- vinculo_V >  0.5\n|   |   |   |--- class: nucleo\n|   |--- autoria >  0.5\n|   |   |--- voto_pct <= 74.0\n|   |   |   |--- class: nucleo\n|   |   |--- voto_pct >  74.0\n|   |   |   |--- class: outros\n",
+     "importancia": {
+      "chave_pct": 0.264,
+      "autoria": 0.228,
+      "vinculo_V": 0.202,
+      "especifica_E": 0.171,
+      "voto_pct": 0.134
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 1.13,
+     "media_outros": 0.37
+    },
+    "atuacao_A": {
+     "media_nucleo": 3.71,
+     "media_outros": 3.88
+    },
+    "especifica_E": {
+     "media_nucleo": 2.33,
+     "media_outros": 2.31
+    },
+    "contra_C": {
+     "media_nucleo": 0.69,
+     "media_outros": 0.33
+    },
+    "autoria": {
+     "pct_nucleo": 37,
+     "pct_outros": 21
+    },
+    "relatoria": {
+     "pct_nucleo": 12,
+     "pct_outros": 3
+    },
+    "comissao": {
+     "pct_nucleo": 29,
+     "pct_outros": 15
+    },
+    "frente": {
+     "pct_nucleo": 63,
+     "pct_outros": 63
+    },
+    "emp_propria": {
+     "pct_nucleo": 19,
+     "pct_outros": 6
+    },
+    "bens": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 10,
+     "pct_outros": 4
+    },
+    "doacoes": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "identidade": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_nucleo": 15,
+     "pct_outros": 8
+    },
+    "voto_pct": {
+     "media_nucleo": 63.7,
+     "media_outros": 67.7,
+     "com_dado_nucleo": "48/52",
+     "com_dado_outros": "97/104"
+    },
+    "n_votos": {
+     "media_nucleo": 8.31,
+     "media_outros": 8.92
+    },
+    "chave_pct": {
+     "media_nucleo": 87.8,
+     "media_outros": 96.2,
+     "com_dado_nucleo": "37/52",
+     "com_dado_outros": "92/104"
+    },
+    "senado": {
+     "pct_nucleo": 8,
+     "pct_outros": 6
+    },
+    "extrema": {
+     "pct_nucleo": 52,
+     "pct_outros": 54
+    },
+    "direita": {
+     "pct_nucleo": 21,
+     "pct_outros": 32
+    },
+    "centro": {
+     "pct_nucleo": 27,
+     "pct_outros": 12
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 0,
+     "pct_outros": 1
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 29,
+     "pct_outros": 9
+    }
+   }
+  },
+  "religiosa": {
+   "casos": 78,
+   "contagem": {
+    "nucleo": 20,
+    "outros": 58
+   },
+   "acerto_chutando_a_maioria": 0.744,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 3",
+    "acerto": 0.885
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.82,
+     "arvore": "|--- vinculo_V <= 2.5\n|   |--- n_votos <= 13.0\n|   |   |--- class: outros\n|   |--- n_votos >  13.0\n|   |   |--- class: outros\n|--- vinculo_V >  2.5\n|   |--- n_votos <= 22.5\n|   |   |--- class: nucleo\n|   |--- n_votos >  22.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.833,
+      "n_votos": 0.167
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.807,
+     "arvore": "|--- vinculo_V <= 2.5\n|   |--- n_votos <= 13.0\n|   |   |--- atuacao_A <= 4.5\n|   |   |   |--- class: outros\n|   |   |--- atuacao_A >  4.5\n|   |   |   |--- class: nucleo\n|   |--- n_votos >  13.0\n|   |   |--- contra_C <= 1.5\n|   |   |   |--- class: outros\n|   |   |--- contra_C >  1.5\n|   |   |   |--- class: outros\n|--- vinculo_V >  2.5\n|   |--- especifica_E <= 1.5\n|   |   |--- class: nucleo\n|   |--- especifica_E >  1.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.652,
+      "atuacao_A": 0.196,
+      "n_votos": 0.119,
+      "contra_C": 0.02,
+      "especifica_E": 0.012
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 2.4,
+     "media_outros": 0.09
+    },
+    "atuacao_A": {
+     "media_nucleo": 4.85,
+     "media_outros": 5.91
+    },
+    "especifica_E": {
+     "media_nucleo": 2.4,
+     "media_outros": 3.21
+    },
+    "contra_C": {
+     "media_nucleo": 0.75,
+     "media_outros": 0.76
+    },
+    "autoria": {
+     "pct_nucleo": 65,
+     "pct_outros": 100
+    },
+    "relatoria": {
+     "pct_nucleo": 10,
+     "pct_outros": 9
+    },
+    "comissao": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "frente": {
+     "pct_nucleo": 85,
+     "pct_outros": 90
+    },
+    "emp_propria": {
+     "pct_nucleo": 20,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "doacoes": {
+     "pct_nucleo": 0,
+     "pct_outros": 2
+    },
+    "identidade": {
+     "pct_nucleo": 45,
+     "pct_outros": 2
+    },
+    "emendas": {
+     "pct_nucleo": 25,
+     "pct_outros": 9
+    },
+    "tema_projetos": {
+     "pct_nucleo": 10,
+     "pct_outros": 7
+    },
+    "voto_pct": {
+     "media_nucleo": 69.7,
+     "media_outros": 68.6,
+     "com_dado_nucleo": "17/20",
+     "com_dado_outros": "55/58"
+    },
+    "n_votos": {
+     "media_nucleo": 16.55,
+     "media_outros": 19.19
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/20",
+     "com_dado_outros": "0/58"
+    },
+    "senado": {
+     "pct_nucleo": 10,
+     "pct_outros": 7
+    },
+    "extrema": {
+     "pct_nucleo": 50,
+     "pct_outros": 67
+    },
+    "direita": {
+     "pct_nucleo": 20,
+     "pct_outros": 19
+    },
+    "centro": {
+     "pct_nucleo": 20,
+     "pct_outros": 9
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 10,
+     "pct_outros": 3
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 60,
+     "pct_outros": 3
+    }
+   }
+  },
+  "saude": {
+   "casos": 38,
+   "contagem": {
+    "nucleo": 29,
+    "outros": 9
+   },
+   "acerto_chutando_a_maioria": 0.763,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 3",
+    "acerto": 0.895
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.814,
+     "arvore": "|--- vinculo_V <= 2.5\n|   |--- class: outros\n|--- vinculo_V >  2.5\n|   |--- vinculo_V <= 6.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  6.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 1.0
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.814,
+     "arvore": "|--- vinculo_V <= 2.5\n|   |--- class: outros\n|--- vinculo_V >  2.5\n|   |--- vinculo_V <= 6.5\n|   |   |--- centro <= 0.5\n|   |   |   |--- class: nucleo\n|   |   |--- centro >  0.5\n|   |   |   |--- class: nucleo\n|   |--- vinculo_V >  6.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.847,
+      "centro": 0.153
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 9.69,
+     "media_outros": 2.67
+    },
+    "atuacao_A": {
+     "media_nucleo": 1.41,
+     "media_outros": 3.33
+    },
+    "especifica_E": {
+     "media_nucleo": 0.83,
+     "media_outros": 2.22
+    },
+    "contra_C": {
+     "media_nucleo": 0.07,
+     "media_outros": 0.0
+    },
+    "autoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_nucleo": 0,
+     "pct_outros": 22
+    },
+    "comissao": {
+     "pct_nucleo": 48,
+     "pct_outros": 67
+    },
+    "frente": {
+     "pct_nucleo": 55,
+     "pct_outros": 89
+    },
+    "emp_propria": {
+     "pct_nucleo": 55,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_nucleo": 21,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 69,
+     "pct_outros": 11
+    },
+    "doacoes": {
+     "pct_nucleo": 52,
+     "pct_outros": 44
+    },
+    "identidade": {
+     "pct_nucleo": 41,
+     "pct_outros": 44
+    },
+    "emendas": {
+     "pct_nucleo": 31,
+     "pct_outros": 44
+    },
+    "tema_projetos": {
+     "pct_nucleo": 3,
+     "pct_outros": 44
+    },
+    "voto_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/29",
+     "com_dado_outros": "0/9"
+    },
+    "n_votos": {
+     "media_nucleo": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/29",
+     "com_dado_outros": "0/9"
+    },
+    "senado": {
+     "pct_nucleo": 14,
+     "pct_outros": 11
+    },
+    "extrema": {
+     "pct_nucleo": 7,
+     "pct_outros": 33
+    },
+    "direita": {
+     "pct_nucleo": 41,
+     "pct_outros": 11
+    },
+    "centro": {
+     "pct_nucleo": 45,
+     "pct_outros": 22
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 7,
+     "pct_outros": 33
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 100,
+     "pct_outros": 78
+    }
+   }
+  },
+  "seguranca": {
+   "casos": 210,
+   "contagem": {
+    "nucleo": 102,
+    "outros": 108
+   },
+   "acerto_chutando_a_maioria": 0.514,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 2",
+    "acerto": 0.705
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.719,
+     "arvore": "|--- identidade <= 0.5\n|   |--- comissao <= 0.5\n|   |   |--- class: outros\n|   |--- comissao >  0.5\n|   |   |--- class: nucleo\n|--- identidade >  0.5\n|   |--- atuacao_A <= 5.5\n|   |   |--- class: nucleo\n|   |--- atuacao_A >  5.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "identidade": 0.744,
+      "comissao": 0.244,
+      "atuacao_A": 0.012
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.7,
+     "arvore": "|--- identidade <= 0.5\n|   |--- comissao <= 0.5\n|   |   |--- vinculo_V <= 1.5\n|   |   |   |--- class: outros\n|   |   |--- vinculo_V >  1.5\n|   |   |   |--- class: nucleo\n|   |--- comissao >  0.5\n|   |   |--- extrema <= 0.5\n|   |   |   |--- class: outros\n|   |   |--- extrema >  0.5\n|   |   |   |--- class: nucleo\n|--- identidade >  0.5\n|   |--- n_votos <= 18.5\n|   |   |--- class: nucleo\n|   |--- n_votos >  18.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "identidade": 0.613,
+      "comissao": 0.201,
+      "extrema": 0.09,
+      "vinculo_V": 0.086
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 2.01,
+     "media_outros": 0.24
+    },
+    "atuacao_A": {
+     "media_nucleo": 8.15,
+     "media_outros": 6.93
+    },
+    "especifica_E": {
+     "media_nucleo": 4.66,
+     "media_outros": 3.56
+    },
+    "contra_C": {
+     "media_nucleo": 1.25,
+     "media_outros": 0.67
+    },
+    "autoria": {
+     "pct_nucleo": 94,
+     "pct_outros": 93
+    },
+    "relatoria": {
+     "pct_nucleo": 51,
+     "pct_outros": 43
+    },
+    "comissao": {
+     "pct_nucleo": 61,
+     "pct_outros": 21
+    },
+    "frente": {
+     "pct_nucleo": 79,
+     "pct_outros": 77
+    },
+    "emp_propria": {
+     "pct_nucleo": 4,
+     "pct_outros": 3
+    },
+    "bens": {
+     "pct_nucleo": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_nucleo": 2,
+     "pct_outros": 2
+    },
+    "doacoes": {
+     "pct_nucleo": 10,
+     "pct_outros": 6
+    },
+    "identidade": {
+     "pct_nucleo": 36,
+     "pct_outros": 1
+    },
+    "emendas": {
+     "pct_nucleo": 6,
+     "pct_outros": 6
+    },
+    "tema_projetos": {
+     "pct_nucleo": 35,
+     "pct_outros": 28
+    },
+    "voto_pct": {
+     "media_nucleo": 88.8,
+     "media_outros": 88.0,
+     "com_dado_nucleo": "102/102",
+     "com_dado_outros": "108/108"
+    },
+    "n_votos": {
+     "media_nucleo": 30.0,
+     "media_outros": 26.92
+    },
+    "chave_pct": {
+     "media_nucleo": null,
+     "media_outros": null,
+     "com_dado_nucleo": "0/102",
+     "com_dado_outros": "0/108"
+    },
+    "senado": {
+     "pct_nucleo": 16,
+     "pct_outros": 18
+    },
+    "extrema": {
+     "pct_nucleo": 53,
+     "pct_outros": 26
+    },
+    "direita": {
+     "pct_nucleo": 21,
+     "pct_outros": 31
+    },
+    "centro": {
+     "pct_nucleo": 20,
+     "pct_outros": 36
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 2,
+     "pct_outros": 6
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 47,
+     "pct_outros": 10
+    }
+   }
+  },
+  "todas": {
+   "casos": 1098,
+   "contagem": {
+    "nucleo": 552,
+    "outros": 546
+   },
+   "acerto_chutando_a_maioria": 0.503,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 2",
+    "acerto": 0.73
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.73,
+     "arvore": "|--- vinculo_V <= 1.5\n|   |--- comissao <= 0.5\n|   |   |--- class: outros\n|   |--- comissao >  0.5\n|   |   |--- class: outros\n|--- vinculo_V >  1.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- class: nucleo\n|   |--- vinculo_V >  4.5\n|   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.95,
+      "comissao": 0.05
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.732,
+     "arvore": "|--- vinculo_V <= 1.5\n|   |--- comissao <= 0.5\n|   |   |--- especifica_E <= 2.5\n|   |   |   |--- class: outros\n|   |   |--- especifica_E >  2.5\n|   |   |   |--- class: outros\n|   |--- comissao >  0.5\n|   |   |--- n_votos <= 4.5\n|   |   |   |--- class: outros\n|   |   |--- n_votos >  4.5\n|   |   |   |--- class: nucleo\n|--- vinculo_V >  1.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- contra_C <= 4.5\n|   |   |   |--- class: nucleo\n|   |   |--- contra_C >  4.5\n|   |   |   |--- class: nucleo\n|   |--- vinculo_V >  4.5\n|   |   |--- vinculo_V <= 7.5\n|   |   |   |--- class: nucleo\n|   |   |--- vinculo_V >  7.5\n|   |   |   |--- class: nucleo\n",
+     "importancia": {
+      "vinculo_V": 0.843,
+      "n_votos": 0.083,
+      "comissao": 0.043,
+      "contra_C": 0.019,
+      "especifica_E": 0.013
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_nucleo": 5.69,
+     "media_outros": 1.35
+    },
+    "atuacao_A": {
+     "media_nucleo": 3.86,
+     "media_outros": 4.5
+    },
+    "especifica_E": {
+     "media_nucleo": 1.86,
+     "media_outros": 2.28
+    },
+    "contra_C": {
+     "media_nucleo": 0.72,
+     "media_outros": 0.42
+    },
+    "autoria": {
+     "pct_nucleo": 33,
+     "pct_outros": 45
+    },
+    "relatoria": {
+     "pct_nucleo": 24,
+     "pct_outros": 22
+    },
+    "comissao": {
+     "pct_nucleo": 37,
+     "pct_outros": 25
+    },
+    "frente": {
+     "pct_nucleo": 65,
+     "pct_outros": 70
+    },
+    "emp_propria": {
+     "pct_nucleo": 31,
+     "pct_outros": 7
+    },
+    "bens": {
+     "pct_nucleo": 18,
+     "pct_outros": 8
+    },
+    "familiares": {
+     "pct_nucleo": 31,
+     "pct_outros": 10
+    },
+    "doacoes": {
+     "pct_nucleo": 36,
+     "pct_outros": 20
+    },
+    "identidade": {
+     "pct_nucleo": 14,
+     "pct_outros": 4
+    },
+    "emendas": {
+     "pct_nucleo": 7,
+     "pct_outros": 5
+    },
+    "tema_projetos": {
+     "pct_nucleo": 13,
+     "pct_outros": 13
+    },
+    "voto_pct": {
+     "media_nucleo": 76.8,
+     "media_outros": 78.1,
+     "com_dado_nucleo": "342/552",
+     "com_dado_outros": "407/546"
+    },
+    "n_votos": {
+     "media_nucleo": 15.91,
+     "media_outros": 15.33
+    },
+    "chave_pct": {
+     "media_nucleo": 74.6,
+     "media_outros": 92.6,
+     "com_dado_nucleo": "67/552",
+     "com_dado_outros": "147/546"
+    },
+    "senado": {
+     "pct_nucleo": 15,
+     "pct_outros": 16
+    },
+    "extrema": {
+     "pct_nucleo": 30,
+     "pct_outros": 40
+    },
+    "direita": {
+     "pct_nucleo": 28,
+     "pct_outros": 26
+    },
+    "centro": {
+     "pct_nucleo": 34,
+     "pct_outros": 27
+    },
+    "esquerda_partido": {
+     "pct_nucleo": 6,
+     "pct_outros": 6
+    },
+    "tem_vinculo": {
+     "pct_nucleo": 79,
+     "pct_outros": 36
+    }
+   }
+  }
+ },
+ "membro_x_fora": {
+  "agro": {
+   "casos": 290,
+   "contagem": {
+    "membro": 270,
+    "outros": 20
+   },
+   "acerto_chutando_a_maioria": 0.931,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se voto_pct >= 29",
+    "acerto": 0.948
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.966,
+     "arvore": "|--- voto_pct <= 34.0\n|   |--- vinculo_V <= 3.5\n|   |   |--- class: outros\n|   |--- vinculo_V >  3.5\n|   |   |--- class: membro\n|--- voto_pct >  34.0\n|   |--- voto_pct <= 58.5\n|   |   |--- class: membro\n|   |--- voto_pct >  58.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "voto_pct": 0.708,
+      "vinculo_V": 0.292
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.966,
+     "arvore": "|--- voto_pct <= 34.0\n|   |--- vinculo_V <= 3.5\n|   |   |--- voto_pct <= 29.5\n|   |   |   |--- class: outros\n|   |   |--- voto_pct >  29.5\n|   |   |   |--- class: outros\n|   |--- vinculo_V >  3.5\n|   |   |--- especifica_E <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- especifica_E >  0.5\n|   |   |   |--- class: membro\n|--- voto_pct >  34.0\n|   |--- voto_pct <= 58.5\n|   |   |--- vinculo_V <= 3.5\n|   |   |   |--- class: membro\n|   |   |--- vinculo_V >  3.5\n|   |   |   |--- class: membro\n|   |--- voto_pct >  58.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "voto_pct": 0.674,
+      "vinculo_V": 0.288,
+      "especifica_E": 0.038
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 5.12,
+     "media_outros": 3.05
+    },
+    "atuacao_A": {
+     "media_membro": 4.41,
+     "media_outros": 1.55
+    },
+    "especifica_E": {
+     "media_membro": 1.39,
+     "media_outros": 0.4
+    },
+    "contra_C": {
+     "media_membro": 0.88,
+     "media_outros": 2.0
+    },
+    "autoria": {
+     "pct_membro": 30,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_membro": 10,
+     "pct_outros": 0
+    },
+    "comissao": {
+     "pct_membro": 32,
+     "pct_outros": 25
+    },
+    "frente": {
+     "pct_membro": 77,
+     "pct_outros": 65
+    },
+    "emp_propria": {
+     "pct_membro": 29,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_membro": 41,
+     "pct_outros": 20
+    },
+    "familiares": {
+     "pct_membro": 20,
+     "pct_outros": 5
+    },
+    "doacoes": {
+     "pct_membro": 57,
+     "pct_outros": 80
+    },
+    "identidade": {
+     "pct_membro": 9,
+     "pct_outros": 20
+    },
+    "emendas": {
+     "pct_membro": 7,
+     "pct_outros": 5
+    },
+    "tema_projetos": {
+     "pct_membro": 8,
+     "pct_outros": 5
+    },
+    "voto_pct": {
+     "media_membro": 78.9,
+     "media_outros": 27.5,
+     "com_dado_membro": "267/270",
+     "com_dado_outros": "18/20"
+    },
+    "n_votos": {
+     "media_membro": 30.21,
+     "media_outros": 26.7
+    },
+    "chave_pct": {
+     "media_membro": 84.0,
+     "media_outros": 11.0,
+     "com_dado_membro": "37/270",
+     "com_dado_outros": "3/20"
+    },
+    "senado": {
+     "pct_membro": 20,
+     "pct_outros": 25
+    },
+    "extrema": {
+     "pct_membro": 26,
+     "pct_outros": 0
+    },
+    "direita": {
+     "pct_membro": 29,
+     "pct_outros": 5
+    },
+    "centro": {
+     "pct_membro": 36,
+     "pct_outros": 10
+    },
+    "esquerda_partido": {
+     "pct_membro": 6,
+     "pct_outros": 85
+    },
+    "tem_vinculo": {
+     "pct_membro": 88,
+     "pct_outros": 100
+    }
+   }
+  },
+  "bets": {
+   "casos": 40,
+   "contagem": {
+    "membro": 22,
+    "outros": 18
+   },
+   "acerto_chutando_a_maioria": 0.55,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.85
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.8,
+     "arvore": "|--- centro <= 0.5\n|   |--- esquerda_partido <= 0.5\n|   |   |--- class: membro\n|   |--- esquerda_partido >  0.5\n|   |   |--- class: outros\n|--- centro >  0.5\n|   |--- class: membro\n",
+     "importancia": {
+      "centro": 0.855,
+      "esquerda_partido": 0.145
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.8,
+     "arvore": "|--- centro <= 0.5\n|   |--- esquerda_partido <= 0.5\n|   |   |--- class: membro\n|   |--- esquerda_partido >  0.5\n|   |   |--- atuacao_A <= 5.5\n|   |   |   |--- class: outros\n|   |   |--- atuacao_A >  5.5\n|   |   |   |--- class: outros\n|--- centro >  0.5\n|   |--- class: membro\n",
+     "importancia": {
+      "centro": 0.84,
+      "esquerda_partido": 0.143,
+      "atuacao_A": 0.017
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 0.14,
+     "media_outros": 0.44
+    },
+    "atuacao_A": {
+     "media_membro": 5.73,
+     "media_outros": 4.94
+    },
+    "especifica_E": {
+     "media_membro": 2.32,
+     "media_outros": 2.22
+    },
+    "contra_C": {
+     "media_membro": 0.0,
+     "media_outros": 0.22
+    },
+    "autoria": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_membro": 14,
+     "pct_outros": 6
+    },
+    "comissao": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "frente": {
+     "pct_membro": 95,
+     "pct_outros": 78
+    },
+    "emp_propria": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_membro": 5,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 0,
+     "pct_outros": 6
+    },
+    "doacoes": {
+     "pct_membro": 5,
+     "pct_outros": 11
+    },
+    "identidade": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_membro": 14,
+     "pct_outros": 39
+    },
+    "voto_pct": {
+     "media_membro": 100.0,
+     "media_outros": 93.8,
+     "com_dado_membro": "22/22",
+     "com_dado_outros": "16/18"
+    },
+    "n_votos": {
+     "media_membro": 4.0,
+     "media_outros": 3.56
+    },
+    "chave_pct": {
+     "media_membro": 100.0,
+     "media_outros": 93.8,
+     "com_dado_membro": "22/22",
+     "com_dado_outros": "16/18"
+    },
+    "senado": {
+     "pct_membro": 0,
+     "pct_outros": 6
+    },
+    "extrema": {
+     "pct_membro": 5,
+     "pct_outros": 17
+    },
+    "direita": {
+     "pct_membro": 14,
+     "pct_outros": 0
+    },
+    "centro": {
+     "pct_membro": 68,
+     "pct_outros": 0
+    },
+    "esquerda_partido": {
+     "pct_membro": 14,
+     "pct_outros": 83
+    },
+    "tem_vinculo": {
+     "pct_membro": 9,
+     "pct_outros": 11
+    }
+   }
+  },
+  "educacao": {
+   "casos": 40,
+   "insuficiente": true
+  },
+  "financeiro": {
+   "casos": 42,
+   "contagem": {
+    "membro": 37,
+    "outros": 5
+   },
+   "acerto_chutando_a_maioria": 0.881,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.929
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.931,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- class: outros\n",
+     "importancia": {
+      "esquerda_partido": 1.0
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.931,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- class: outros\n",
+     "importancia": {
+      "esquerda_partido": 1.0
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 4.46,
+     "media_outros": 3.4
+    },
+    "atuacao_A": {
+     "media_membro": 1.14,
+     "media_outros": 0.8
+    },
+    "especifica_E": {
+     "media_membro": 0.73,
+     "media_outros": 0.8
+    },
+    "contra_C": {
+     "media_membro": 0.03,
+     "media_outros": 0.0
+    },
+    "autoria": {
+     "pct_membro": 8,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_membro": 16,
+     "pct_outros": 20
+    },
+    "comissao": {
+     "pct_membro": 24,
+     "pct_outros": 40
+    },
+    "frente": {
+     "pct_membro": 41,
+     "pct_outros": 0
+    },
+    "emp_propria": {
+     "pct_membro": 38,
+     "pct_outros": 0
+    },
+    "bens": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 35,
+     "pct_outros": 40
+    },
+    "doacoes": {
+     "pct_membro": 62,
+     "pct_outros": 100
+    },
+    "identidade": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_membro": 22,
+     "pct_outros": 20
+    },
+    "voto_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/37",
+     "com_dado_outros": "0/5"
+    },
+    "n_votos": {
+     "media_membro": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/37",
+     "com_dado_outros": "0/5"
+    },
+    "senado": {
+     "pct_membro": 19,
+     "pct_outros": 40
+    },
+    "extrema": {
+     "pct_membro": 19,
+     "pct_outros": 0
+    },
+    "direita": {
+     "pct_membro": 30,
+     "pct_outros": 0
+    },
+    "centro": {
+     "pct_membro": 43,
+     "pct_outros": 0
+    },
+    "esquerda_partido": {
+     "pct_membro": 8,
+     "pct_outros": 100
+    },
+    "tem_vinculo": {
+     "pct_membro": 100,
+     "pct_outros": 100
+    }
+   }
+  },
+  "madeira_garimpo": {
+   "casos": 70,
+   "contagem": {
+    "membro": 55,
+    "outros": 15
+   },
+   "acerto_chutando_a_maioria": 0.786,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.971
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.971,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- centro <= 0.5\n|   |   |--- class: membro\n|   |--- centro >  0.5\n|   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- class: outros\n",
+     "importancia": {
+      "esquerda_partido": 0.985,
+      "centro": 0.015
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.971,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- centro <= 0.5\n|   |   |--- class: membro\n|   |--- centro >  0.5\n|   |   |--- frente <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- frente >  0.5\n|   |   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- class: outros\n",
+     "importancia": {
+      "esquerda_partido": 0.963,
+      "frente": 0.022,
+      "centro": 0.015
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 1.95,
+     "media_outros": 0.6
+    },
+    "atuacao_A": {
+     "media_membro": 2.82,
+     "media_outros": 2.2
+    },
+    "especifica_E": {
+     "media_membro": 1.71,
+     "media_outros": 1.8
+    },
+    "contra_C": {
+     "media_membro": 0.38,
+     "media_outros": 0.33
+    },
+    "autoria": {
+     "pct_membro": 53,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_membro": 16,
+     "pct_outros": 53
+    },
+    "comissao": {
+     "pct_membro": 40,
+     "pct_outros": 80
+    },
+    "frente": {
+     "pct_membro": 62,
+     "pct_outros": 20
+    },
+    "emp_propria": {
+     "pct_membro": 16,
+     "pct_outros": 7
+    },
+    "bens": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 9,
+     "pct_outros": 0
+    },
+    "doacoes": {
+     "pct_membro": 42,
+     "pct_outros": 13
+    },
+    "identidade": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_membro": 11,
+     "pct_outros": 7
+    },
+    "voto_pct": {
+     "media_membro": 62.9,
+     "media_outros": 67.0,
+     "com_dado_membro": "7/55",
+     "com_dado_outros": "1/15"
+    },
+    "n_votos": {
+     "media_membro": 0.64,
+     "media_outros": 0.2
+    },
+    "chave_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/55",
+     "com_dado_outros": "0/15"
+    },
+    "senado": {
+     "pct_membro": 18,
+     "pct_outros": 13
+    },
+    "extrema": {
+     "pct_membro": 36,
+     "pct_outros": 0
+    },
+    "direita": {
+     "pct_membro": 31,
+     "pct_outros": 0
+    },
+    "centro": {
+     "pct_membro": 29,
+     "pct_outros": 13
+    },
+    "esquerda_partido": {
+     "pct_membro": 0,
+     "pct_outros": 87
+    },
+    "tem_vinculo": {
+     "pct_membro": 56,
+     "pct_outros": 20
+    }
+   }
+  },
+  "midia": {
+   "casos": 166,
+   "contagem": {
+    "membro": 150,
+    "outros": 16
+   },
+   "acerto_chutando_a_maioria": 0.904,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se vinculo_V >= 0",
+    "acerto": 0.904
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.879,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- class: membro\n|   |--- vinculo_V >  4.5\n|   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- vinculo_V <= 5.5\n|   |   |--- class: membro\n|   |--- vinculo_V >  5.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.736,
+      "vinculo_V": 0.264
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.898,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- tem_vinculo <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- tem_vinculo >  0.5\n|   |   |   |--- class: membro\n|   |--- vinculo_V >  4.5\n|   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- vinculo_V <= 5.5\n|   |   |--- atuacao_A <= 2.5\n|   |   |   |--- class: outros\n|   |   |--- atuacao_A >  2.5\n|   |   |   |--- class: membro\n|   |--- vinculo_V >  5.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.65,
+      "vinculo_V": 0.234,
+      "atuacao_A": 0.095,
+      "tem_vinculo": 0.021
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 7.09,
+     "media_outros": 1.62
+    },
+    "atuacao_A": {
+     "media_membro": 1.84,
+     "media_outros": 1.69
+    },
+    "especifica_E": {
+     "media_membro": 1.09,
+     "media_outros": 1.31
+    },
+    "contra_C": {
+     "media_membro": 0.0,
+     "media_outros": 0.0
+    },
+    "autoria": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "relatoria": {
+     "pct_membro": 57,
+     "pct_outros": 69
+    },
+    "comissao": {
+     "pct_membro": 42,
+     "pct_outros": 56
+    },
+    "frente": {
+     "pct_membro": 55,
+     "pct_outros": 31
+    },
+    "emp_propria": {
+     "pct_membro": 21,
+     "pct_outros": 6
+    },
+    "bens": {
+     "pct_membro": 8,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 69,
+     "pct_outros": 50
+    },
+    "doacoes": {
+     "pct_membro": 17,
+     "pct_outros": 12
+    },
+    "identidade": {
+     "pct_membro": 8,
+     "pct_outros": 6
+    },
+    "emendas": {
+     "pct_membro": 1,
+     "pct_outros": 6
+    },
+    "tema_projetos": {
+     "pct_membro": 5,
+     "pct_outros": 0
+    },
+    "voto_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/150",
+     "com_dado_outros": "0/16"
+    },
+    "n_votos": {
+     "media_membro": 0.0,
+     "media_outros": 0.0
+    },
+    "chave_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/150",
+     "com_dado_outros": "0/16"
+    },
+    "senado": {
+     "pct_membro": 17,
+     "pct_outros": 25
+    },
+    "extrema": {
+     "pct_membro": 23,
+     "pct_outros": 6
+    },
+    "direita": {
+     "pct_membro": 26,
+     "pct_outros": 6
+    },
+    "centro": {
+     "pct_membro": 36,
+     "pct_outros": 12
+    },
+    "esquerda_partido": {
+     "pct_membro": 14,
+     "pct_outros": 75
+    },
+    "tem_vinculo": {
+     "pct_membro": 81,
+     "pct_outros": 56
+    }
+   }
+  },
+  "mineracao": {
+   "casos": 50,
+   "insuficiente": true
+  },
+  "plataformas": {
+   "casos": 162,
+   "contagem": {
+    "membro": 156,
+    "outros": 6
+   },
+   "acerto_chutando_a_maioria": 0.963,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.975
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.963,
+     "arvore": "|--- voto_pct <= 48.0\n|   |--- contra_C <= 0.5\n|   |   |--- class: membro\n|   |--- contra_C >  0.5\n|   |   |--- class: membro\n|--- voto_pct >  48.0\n|   |--- voto_pct <= 87.0\n|   |   |--- class: membro\n|   |--- voto_pct >  87.0\n|   |   |--- class: membro\n",
+     "importancia": {
+      "voto_pct": 0.581,
+      "contra_C": 0.419
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.957,
+     "arvore": "|--- voto_pct <= 48.0\n|   |--- contra_C <= 0.5\n|   |   |--- class: membro\n|   |--- contra_C >  0.5\n|   |   |--- frente <= 0.5\n|   |   |   |--- class: outros\n|   |   |--- frente >  0.5\n|   |   |   |--- class: membro\n|--- voto_pct >  48.0\n|   |--- voto_pct <= 87.0\n|   |   |--- class: membro\n|   |--- voto_pct >  87.0\n|   |   |--- direita <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- direita >  0.5\n|   |   |   |--- class: membro\n",
+     "importancia": {
+      "frente": 0.428,
+      "voto_pct": 0.332,
+      "contra_C": 0.24
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 0.62,
+     "media_outros": 2.0
+    },
+    "atuacao_A": {
+     "media_membro": 3.83,
+     "media_outros": 2.17
+    },
+    "especifica_E": {
+     "media_membro": 2.31,
+     "media_outros": 1.5
+    },
+    "contra_C": {
+     "media_membro": 0.45,
+     "media_outros": 1.33
+    },
+    "autoria": {
+     "pct_membro": 26,
+     "pct_outros": 33
+    },
+    "relatoria": {
+     "pct_membro": 6,
+     "pct_outros": 17
+    },
+    "comissao": {
+     "pct_membro": 20,
+     "pct_outros": 17
+    },
+    "frente": {
+     "pct_membro": 63,
+     "pct_outros": 0
+    },
+    "emp_propria": {
+     "pct_membro": 10,
+     "pct_outros": 33
+    },
+    "bens": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 6,
+     "pct_outros": 17
+    },
+    "doacoes": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "identidade": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_membro": 10,
+     "pct_outros": 17
+    },
+    "voto_pct": {
+     "media_membro": 66.4,
+     "media_outros": 67.2,
+     "com_dado_membro": "145/156",
+     "com_dado_outros": "4/6"
+    },
+    "n_votos": {
+     "media_membro": 8.72,
+     "media_outros": 7.0
+    },
+    "chave_pct": {
+     "media_membro": 93.8,
+     "media_outros": 33.3,
+     "com_dado_membro": "129/156",
+     "com_dado_outros": "3/6"
+    },
+    "senado": {
+     "pct_membro": 6,
+     "pct_outros": 33
+    },
+    "extrema": {
+     "pct_membro": 53,
+     "pct_outros": 0
+    },
+    "direita": {
+     "pct_membro": 28,
+     "pct_outros": 17
+    },
+    "centro": {
+     "pct_membro": 17,
+     "pct_outros": 33
+    },
+    "esquerda_partido": {
+     "pct_membro": 1,
+     "pct_outros": 50
+    },
+    "tem_vinculo": {
+     "pct_membro": 15,
+     "pct_outros": 50
+    }
+   }
+  },
+  "religiosa": {
+   "casos": 79,
+   "insuficiente": true
+  },
+  "saude": {
+   "casos": 41,
+   "insuficiente": true
+  },
+  "seguranca": {
+   "casos": 245,
+   "contagem": {
+    "membro": 210,
+    "outros": 35
+   },
+   "acerto_chutando_a_maioria": 0.857,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.943
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.939,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- centro <= 0.5\n|   |   |--- class: membro\n|   |--- centro >  0.5\n|   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- voto_pct <= 69.5\n|   |   |--- class: outros\n|   |--- voto_pct >  69.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.882,
+      "voto_pct": 0.099,
+      "centro": 0.019
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.939,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- centro <= 0.5\n|   |   |--- class: membro\n|   |--- centro >  0.5\n|   |   |--- comissao <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- comissao >  0.5\n|   |   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- voto_pct <= 69.5\n|   |   |--- n_votos <= 29.5\n|   |   |   |--- class: outros\n|   |   |--- n_votos >  29.5\n|   |   |   |--- class: outros\n|   |--- voto_pct >  69.5\n|   |   |--- n_votos <= 7.5\n|   |   |   |--- class: outros\n|   |   |--- n_votos >  7.5\n|   |   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.845,
+      "voto_pct": 0.095,
+      "n_votos": 0.031,
+      "centro": 0.018,
+      "comissao": 0.011
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 1.1,
+     "media_outros": 0.91
+    },
+    "atuacao_A": {
+     "media_membro": 7.52,
+     "media_outros": 4.63
+    },
+    "especifica_E": {
+     "media_membro": 4.1,
+     "media_outros": 2.8
+    },
+    "contra_C": {
+     "media_membro": 0.95,
+     "media_outros": 1.46
+    },
+    "autoria": {
+     "pct_membro": 93,
+     "pct_outros": 74
+    },
+    "relatoria": {
+     "pct_membro": 47,
+     "pct_outros": 51
+    },
+    "comissao": {
+     "pct_membro": 40,
+     "pct_outros": 37
+    },
+    "frente": {
+     "pct_membro": 78,
+     "pct_outros": 74
+    },
+    "emp_propria": {
+     "pct_membro": 3,
+     "pct_outros": 3
+    },
+    "bens": {
+     "pct_membro": 0,
+     "pct_outros": 0
+    },
+    "familiares": {
+     "pct_membro": 2,
+     "pct_outros": 6
+    },
+    "doacoes": {
+     "pct_membro": 8,
+     "pct_outros": 0
+    },
+    "identidade": {
+     "pct_membro": 18,
+     "pct_outros": 0
+    },
+    "emendas": {
+     "pct_membro": 6,
+     "pct_outros": 0
+    },
+    "tema_projetos": {
+     "pct_membro": 31,
+     "pct_outros": 29
+    },
+    "voto_pct": {
+     "media_membro": 88.4,
+     "media_outros": 48.3,
+     "com_dado_membro": "210/210",
+     "com_dado_outros": "35/35"
+    },
+    "n_votos": {
+     "media_membro": 28.41,
+     "media_outros": 29.23
+    },
+    "chave_pct": {
+     "media_membro": null,
+     "media_outros": null,
+     "com_dado_membro": "0/210",
+     "com_dado_outros": "0/35"
+    },
+    "senado": {
+     "pct_membro": 17,
+     "pct_outros": 17
+    },
+    "extrema": {
+     "pct_membro": 39,
+     "pct_outros": 0
+    },
+    "direita": {
+     "pct_membro": 26,
+     "pct_outros": 0
+    },
+    "centro": {
+     "pct_membro": 28,
+     "pct_outros": 17
+    },
+    "esquerda_partido": {
+     "pct_membro": 4,
+     "pct_outros": 83
+    },
+    "tem_vinculo": {
+     "pct_membro": 28,
+     "pct_outros": 6
+    }
+   }
+  },
+  "todas": {
+   "casos": 1225,
+   "contagem": {
+    "membro": 1098,
+    "outros": 127
+   },
+   "acerto_chutando_a_maioria": 0.896,
+   "melhor_sinal_unico": {
+    "regra": "é da classe positiva se esquerda_partido < 1",
+    "acerto": 0.923
+   },
+   "arvores": {
+    "profundidade_2": {
+     "acerto_validacao_cruzada": 0.942,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- atuacao_A <= 2.5\n|   |   |--- class: membro\n|   |--- atuacao_A >  2.5\n|   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- class: outros\n|   |--- vinculo_V >  4.5\n|   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.832,
+      "vinculo_V": 0.162
+     }
+    },
+    "profundidade_3": {
+     "acerto_validacao_cruzada": 0.942,
+     "arvore": "|--- esquerda_partido <= 0.5\n|   |--- atuacao_A <= 2.5\n|   |   |--- voto_pct <= 65.5\n|   |   |   |--- class: membro\n|   |   |--- voto_pct >  65.5\n|   |   |   |--- class: membro\n|   |--- atuacao_A >  2.5\n|   |   |--- centro <= 0.5\n|   |   |   |--- class: membro\n|   |   |--- centro >  0.5\n|   |   |   |--- class: membro\n|--- esquerda_partido >  0.5\n|   |--- vinculo_V <= 4.5\n|   |   |--- familiares <= 1.5\n|   |   |   |--- class: outros\n|   |   |--- familiares >  1.5\n|   |   |   |--- class: membro\n|   |--- vinculo_V >  4.5\n|   |   |--- familiares <= 4.0\n|   |   |   |--- class: membro\n|   |   |--- familiares >  4.0\n|   |   |   |--- class: membro\n",
+     "importancia": {
+      "esquerda_partido": 0.803,
+      "vinculo_V": 0.157,
+      "familiares": 0.03
+     }
+    }
+   },
+   "sinais": {
+    "vinculo_V": {
+     "media_membro": 3.53,
+     "media_outros": 1.72
+    },
+    "atuacao_A": {
+     "media_membro": 4.18,
+     "media_outros": 2.93
+    },
+    "especifica_E": {
+     "media_membro": 2.07,
+     "media_outros": 1.7
+    },
+    "contra_C": {
+     "media_membro": 0.57,
+     "media_outros": 0.91
+    },
+    "autoria": {
+     "pct_membro": 39,
+     "pct_outros": 24
+    },
+    "relatoria": {
+     "pct_membro": 23,
+     "pct_outros": 31
+    },
+    "comissao": {
+     "pct_membro": 31,
+     "pct_outros": 36
+    },
+    "frente": {
+     "pct_membro": 68,
+     "pct_outros": 50
+    },
+    "emp_propria": {
+     "pct_membro": 19,
+     "pct_outros": 7
+    },
+    "bens": {
+     "pct_membro": 13,
+     "pct_outros": 4
+    },
+    "familiares": {
+     "pct_membro": 20,
+     "pct_outros": 14
+    },
+    "doacoes": {
+     "pct_membro": 28,
+     "pct_outros": 24
+    },
+    "identidade": {
+     "pct_membro": 9,
+     "pct_outros": 5
+    },
+    "emendas": {
+     "pct_membro": 6,
+     "pct_outros": 2
+    },
+    "tema_projetos": {
+     "pct_membro": 13,
+     "pct_outros": 17
+    },
+    "voto_pct": {
+     "media_membro": 77.5,
+     "media_outros": 53.2,
+     "com_dado_membro": "749/1098",
+     "com_dado_outros": "77/127"
+    },
+    "n_votos": {
+     "media_membro": 15.62,
+     "media_outros": 13.31
+    },
+    "chave_pct": {
+     "media_membro": 87.0,
+     "media_outros": 68.0,
+     "com_dado_membro": "214/1098",
+     "com_dado_outros": "24/127"
+    },
+    "senado": {
+     "pct_membro": 15,
+     "pct_outros": 20
+    },
+    "extrema": {
+     "pct_membro": 35,
+     "pct_outros": 4
+    },
+    "direita": {
+     "pct_membro": 27,
+     "pct_outros": 4
+    },
+    "centro": {
+     "pct_membro": 30,
+     "pct_outros": 13
+    },
+    "esquerda_partido": {
+     "pct_membro": 6,
+     "pct_outros": 78
+    },
+    "tem_vinculo": {
+     "pct_membro": 57,
+     "pct_outros": 43
+    }
+   }
+  }
+ }
+}
