@@ -1,0 +1,16 @@
+{
+ "resumo": {
+  "triagem: núcleo em 4 ou mais": 4,
+  "só na triagem": 3,
+  "fora do agro: bancadas bets, educacao, financeiro, midia, mineracao, plataformas, religiosa, saude, seguranca": 1,
+  "fora do agro: núcleos em educacao, midia, saude, seguranca": 1,
+  "também na página pública": 1
+ },
+ "motivos_da_diferenca": {
+  "núcleo em bancada não publicada: educacao": 2,
+  "núcleo em bancada não publicada: financeiro": 1
+ },
+ "origem_dos_nucleos": {
+  "equipe": 18
+ }
+}
