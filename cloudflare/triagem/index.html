@@ -115,6 +115,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
   <select id="fLista" aria-label="Lista">
     <option value="triar">A conferir (dúvidas e discrepâncias)</option>
     <option value="regra">Enquadrados por regra</option>
+    <option value="retidos">Retidos no site: núcleo pela regra sem vínculo público</option>
     <option value="feitos">Já conferidos pela equipe</option>
     <option value="diverge">Equipe diverge da sugestão</option>
     <option value="multi">Em 4 bancadas ou mais</option>
@@ -210,6 +211,9 @@ function linhas() {
     const d = salvas.decisoes[chave(k, b)];
     if (lista === 'triar') return x.t && !d;
     if (lista === 'regra') return !x.t && !d;
+    // Mesma salvaguarda da página pública (robo/bancadas.py): núcleo pela regra sem evidência pública de vínculo
+    // fica fora do site até a equipe conferir.
+    if (lista === 'retidos') return !x.t && !d && !x.xp && x.cat === 'nucleo' && !x.ev.some(e => e[0] === 'V' && e[1] && !(e.length > 5 && e[5]));
     if (lista === 'feitos') return !!d;
     if (lista === 'multi') return membros(k, p).length >= 4;
     if (lista === 'multinuc') return membros(k, p).filter(([, f]) => f === 'nucleo').length >= 4;
