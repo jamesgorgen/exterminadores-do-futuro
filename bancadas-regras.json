@@ -627,7 +627,14 @@
       "sinais_ignorados": [
         "bem_cnpj"
       ],
-      "capital_minimo_familiares": 500000
+      "capital_minimo_familiares": 500000,
+      "nucleo_sugerido": {
+        "_leia": "Ajustado às 37 decisões da equipe (1/12/2026): os aliados têm sobretudo doações de campanha de sócios do setor e frente parlamentar; o núcleo, empresa própria ou familiares no setor. Doações não contam para o núcleo.",
+        "sinais": [
+          "empresa"
+        ],
+        "familiares_minimo": 1
+      }
     },
     {
       "id": "saude",
@@ -760,7 +767,11 @@
       "comissoes": [
         "COMISSAO DE EDUCACAO"
       ],
-      "capital_minimo_familiares": 500000
+      "capital_minimo_familiares": 500000,
+      "nucleo_sugerido": {
+        "_leia": "Ajustado às 36 decisões da equipe (1/12/2026): o núcleo tem vínculo somado a partir de 4; empresa própria sozinha aparece também entre aliados.",
+        "vinculo_minimo": 4
+      }
     },
     {
       "id": "bets",
