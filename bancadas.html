@@ -265,7 +265,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
     <li><b>Revisão humana.</b> As regras são aplicadas por um robô, sem inteligência artificial, e foram calibradas a partir de cerca de 1.200 decisões da equipe, bancada por bancada. Os casos claros entram pela regra; os casos de dúvida são conferidos um a um pela equipe, e a decisão da equipe prevalece. Cada ficha indica se o enquadramento veio da regra ou da equipe. Casos ainda não conferidos ficam de fora até a conferência.</li>
     <li><b>Recorte.</b> O observatório acompanha a direita no Congresso. Parlamentares do PT e do PSOL não são enquadrados em nenhuma bancada; os de outros partidos de esquerda só entram depois de conferidos pela equipe.</li>
     <li><b>Só fatos do próprio parlamentar.</b> As evidências mostradas são públicas e dizem respeito ao próprio parlamentar. Bens são os declarados ao TSE na última candidatura; empresas são as do quadro de sócios da Receita Federal.</li>
-    <li><b>Limites.</b> Indícios de vínculo por meio de parentes, sócios ou terceiros ajudam a equipe na conferência, mas não aparecem nesta página e não colocam ninguém no núcleo sem conferência humana. Estar numa bancada não indica irregularidade: indica de onde vêm os interesses e a atuação de cada parlamentar.</li>
+    <li><b>Limites.</b> Indícios de vínculo por meio de parentes, sócios ou terceiros ajudam a equipe na conferência e não colocam ninguém no núcleo sem conferência humana. Quando a equipe confirma um vínculo desse tipo, a ficha informa que ele existe, mas os detalhes não são publicados por impedimento legal. Estar numa bancada não indica irregularidade: indica de onde vêm os interesses e a atuação de cada parlamentar.</li>
   </ul>
 </div></section>
 </main>
@@ -325,7 +325,7 @@ function cartao(m) {
   return `<article class="cartao" style="--cor:var(--g-${esc(m.g || 'sp')})">
     <h3 class="nome"><a href="./?parlamentar=${encodeURIComponent(m.k)}">${esc(m.n)}</a></h3>
     <p class="meta">${esc(m.s)}/${esc(m.uf)} · ${CASA[m.c] || ''} <span class="selo ${m.x.cat}">${CAT[m.x.cat]}</span>${m.x.por === 'equipe' ? '<span class="selo regra" title="Enquadramento conferido pela equipe">Conferido pela equipe</span>' : '<span class="selo regra" title="Enquadramento pelas regras, sem dúvida a conferir">Pela regra</span>'}</p>
-    <ul class="evs">${mostra.map(e => `<li><span class="d">${DIM[e[0]] || ''}</span><b>${esc(e[1])}:</b> ${url(e[3]) ? `<a href="${esc(url(e[3]))}" target="_blank" rel="noopener">${esc(e[2])}</a>` : esc(e[2])}</li>`).join('')}</ul>
+    <ul class="evs">${m.x.vi ? '<li><span class="d">Vínculo</span><b>Vínculo indireto conferido pela equipe:</b> ligação com o setor por meio de familiares, sócios ou terceiros. Detalhes não publicados por impedimento legal.</li>' : ''}${mostra.map(e => `<li><span class="d">${DIM[e[0]] || ''}</span><b>${esc(e[1])}:</b> ${url(e[3]) ? `<a href="${esc(url(e[3]))}" target="_blank" rel="noopener">${esc(e[2])}</a>` : esc(e[2])}</li>`).join('')}</ul>
     ${ev.length > 4 ? `<button class="mais-ev" type="button" data-k="${esc(m.k)}">${ab ? 'Mostrar menos' : `Ver todas as ${ev.length} evidências`}</button>` : ''}
   </article>`;
 }

@@ -817,6 +817,10 @@ if pub:
                 pend += 1; sem_publico += 1; continue
             reg = pp.setdefault(k, {kk: p[kk] for kk in ('n', 'c', 's', 'uf', 'g')} | {'b': {}})
             reg['b'][bid] = {'cat': final, 'por': por, 'ev': evs[:10]}
+            # Núcleo conferido pela equipe com vínculo indireto (familiares, sócios ou terceiros): a página avisa que há
+            # vínculo conferido, sem os detalhes, que não são publicados (decisão do James, 1/12/2026).
+            if final == 'nucleo' and por == 'equipe' and any(len(e) > 5 and e[5] and e[1] and e[0] == 'V' and not e[2].startswith('Doações') for e in x['ev']):
+                reg['b'][bid]['vi'] = 1
         resumo[bid] = {'pendentes': pend, 'conferidos': equipe}
         if sem_publico: log(f'versão pública, {bid}: núcleo pela regra sem evidência pública, fora até conferência:', sem_publico)
     publico = {'gerado': out['gerado'], 'bancadas': [{k: b[k] for k in ('id', 'nome', 'descricao')} | resumo[b['id']] for b in pub],

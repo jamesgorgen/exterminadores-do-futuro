@@ -892,7 +892,7 @@
       "capital_minimo_familiares": 500000,
       "sem_sugestao": true,
       "_leia_nucleo": "Núcleo definido pela equipe, sem regra nem sugestão (decisão do James, 30/11/2026): as plataformas são quase todas estrangeiras, então quase não há vínculo societário de parlamentares com elas. O critério está em desenvolvimento pela equipe; no máximo, entram como núcleo parlamentares que vivem do meio digital (influenciadores, criadores de conteúdo).",
-      "publicar": false
+      "publicar": true
     }
   ],
   "automatico": {
