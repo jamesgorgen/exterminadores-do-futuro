@@ -1,2 +1,2 @@
-bancada_teste_regra.py
-# 2026-12-01 financeiro e educação com critério ajustado
+bancada_pendentes.py
+# 2026-12-01
