@@ -6,7 +6,9 @@ name: Dossiês estaduais em PDF
 
 on:
   schedule:
-    - cron: '31 12 1 * *'
+    # Dia 1 e, de reserva, dias 2 e 3: o GitHub às vezes descarta execuções agendadas (em 1/12/2026 não rodou).
+    # Nas reservas, o robô para logo no início se os PDFs do mês já saíram.
+    - cron: '31 12 1,2,3 * *'
   workflow_dispatch:
 
 permissions:
@@ -17,23 +19,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Ver se os PDFs do mês já saíram
+        id: mes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="dossies-$(date -u +%Y-%m)"
+          if [ "${{ github.event_name }}" = "schedule" ] && gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Os dossiês do mês já foram publicados ($TAG); nada a fazer."
+            echo "feito=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Baixar o repositório
+        if: steps.mes.outputs.feito != '1'
         uses: actions/checkout@v4
 
       - name: Preparar o Node
+        if: steps.mes.outputs.feito != '1'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Instalar o navegador
+        if: steps.mes.outputs.feito != '1'
         run: |
           npm install --no-save --no-package-lock playwright@1.49.1
           npx playwright install --with-deps chromium
 
       - name: Gerar os PDFs
+        if: steps.mes.outputs.feito != '1'
         run: node robo/pdfs.mjs pdfs
 
       - name: Publicar a versão do mês
+        if: steps.mes.outputs.feito != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
