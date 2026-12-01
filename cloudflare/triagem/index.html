@@ -435,7 +435,14 @@ async function salvar() {
     if (!r.ok) throw new Error(j.erro || 'o servidor respondeu ' + r.status);
     salvas = { decisoes: j.decisoes || {}, votacoes: j.votacoes || {}, proposicoes: j.proposicoes || {} }; pend = PEND0(); guardarPend(); atualizarBarra(); desenhar();
     $('#msg').textContent = `${n} ${n === 1 ? 'alteração salva' : 'alterações salvas'}. Proposições-chave passam a valer na próxima execução do robô.`;
-  } catch (e) { atualizarBarra(); $('#msg').textContent = 'Não foi possível salvar, porque ' + e.message + '.'; }
+  } catch (e) {
+    atualizarBarra();
+    // "Failed to fetch": o pedido não chegou ao servidor; quase sempre é o login expirado (o Cloudflare Access desvia para a tela de entrada).
+    const rede = e instanceof TypeError;
+    $('#msg').textContent = rede
+      ? 'Não foi possível salvar: a conexão com o servidor falhou, provavelmente porque o login expirou. Suas alterações continuam guardadas neste navegador. Recarregue a página, entre de novo e clique em "Salvar no site".'
+      : 'Não foi possível salvar, porque ' + e.message + '. Suas alterações continuam guardadas neste navegador.';
+  }
 }
 function aba(v) {
   const qual = v === true ? 'V' : v || 'P';
