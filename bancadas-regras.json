@@ -705,7 +705,15 @@
         "COMISSAO DE SAUDE",
         "ASSUNTOS SOCIAIS"
       ],
-      "capital_minimo_familiares": 500000
+      "capital_minimo_familiares": 500000,
+      "nucleo_automatico": {
+        "_leia": "Critério do modo de sugestão, que acertou 91% das 41 decisões da equipe (1/12/2026). Enquadramento automático por decisão do James, 30/11/2026.",
+        "sinais": [
+          "empresa"
+        ],
+        "vinculo_minimo": 3,
+        "familiares_minimo": 2
+      }
     },
     {
       "id": "educacao",
@@ -812,7 +820,15 @@
       "emendas_temas": [],
       "favorecidos": [],
       "comissoes": [],
-      "capital_minimo_familiares": 0
+      "capital_minimo_familiares": 0,
+      "nucleo_automatico": {
+        "_leia": "Critério do modo de sugestão, que acertou 86% das 40 decisões da equipe (1/12/2026). Enquadramento automático por decisão do James, 30/11/2026.",
+        "sinais": [
+          "empresa"
+        ],
+        "vinculo_minimo": 3,
+        "familiares_minimo": 2
+      }
     },
     {
       "id": "plataformas",
