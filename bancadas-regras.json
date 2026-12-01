@@ -788,7 +788,7 @@
         "_leia": "Ajustado às 36 decisões da equipe (1/12/2026): o núcleo tem vínculo somado a partir de 4; empresa própria sozinha aparece também entre aliados.",
         "vinculo_minimo": 4
       },
-      "publicar": false
+      "publicar": true
     },
     {
       "id": "bets",
