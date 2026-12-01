@@ -1059,7 +1059,7 @@ async function desenharPerfil(k){
   el.innerHTML = `<div class="perfil" id="perfil-caixa">
     <div class="perfil-topo"><h3>${esc(p.n)}</h3><button type="button" class="btn" data-fechar-perfil>Fechar</button></div>
     <div class="linha-perfil"><span>${esc(nomePartido(p.p, p.s))}/${esc(p.uf || '')}, ${CASA[p.c] || ''}</span>${seloGrupo(p)}
-      ${p.cv ? `<span>Grupo pelos votos, na posição <a href="posicoes.html">${(p.po >= 0 ? '+' : '') + String(p.po.toFixed(2)).replace('.', ',')}</a> da escala.${p.clp && p.clp !== p.cl ? ` Pelo partido, seria ${CLASSE[p.clp] || p.clp}.` : ''}</span>` : p.c === 'C' ? '<span>Grupo pelo partido, por falta de votos suficientes.</span>' : ''}
+      ${p.cv ? `<span>Grupo pelos votos, na posição <a href="posicoes.html">${(p.po >= 0 ? '+' : '') + String(p.po.toFixed(2)).replace('.', ',')}</a> da escala.${p.pc ? ' Pelos votos, ficaria na esquerda, por votar com frequência ao lado do governo; como o partido é de centro ou de direita, fica na centro-direita.' : p.clp && p.clp !== p.cl ? ` Pelo partido, seria ${CLASSE[p.clp] || p.clp}.` : ''}</span>` : p.c === 'C' ? '<span>Grupo pelo partido, por falta de votos suficientes.</span>' : ''}
       ${p.ie != null || p.id != null ? `<span>Índice com a extrema-direita <b>${indiceTxt(p.ie)}</b>${p.vde ? ` em ${fmt(p.vde)} votações` : ''}; com a direita <b>${indiceTxt(p.id)}</b>${p.vdd ? ` em ${fmt(p.vdd)}` : ''}</span>` : p.i != null ? `<span>Índice de alinhamento <b>${indiceTxt(p.i)}</b>, em ${fmt(p.vd)} votações disputadas</span>` : ''}
       <a class="btn" href="dossie.html?tipo=parlamentar&id=${encodeURIComponent(k)}" style="text-decoration:none">Gerar dossiê</a>
       <button type="button" class="btn" data-seguir-parl="${esc(k)}">Acompanhar</button>

@@ -1591,12 +1591,18 @@ export async function executar() {
     const pv = k[0] === 'C' && cortesC && posC[k] ? posC[k] : null;
     // Deputado de partido de esquerda fica sempre na esquerda. O eixo estimado pelas votações mede, sobretudo, governo
     // contra oposição, e quem vota contra o governo pela esquerda (o PSOL é o caso típico) cai no lado da direita.
-    const classe = pv && classePartido !== 'esquerda' ? grupoPelosVotos(pv[0]) : classePartido;
+    const bruto = pv && classePartido !== 'esquerda' ? grupoPelosVotos(pv[0]) : classePartido;
+    // E, no sentido inverso, deputado de partido de centro-direita, direita ou extrema-direita nunca vai para a esquerda:
+    // o eixo o põe lá por votar com o governo, o que não faz dele um parlamentar de esquerda. Fica na centro-direita
+    // (decisão do James, 1/12/2026; antes, seguia o modelo de votos).
+    const piso = bruto === 'esquerda' && ['extrema', 'direita', 'centro'].includes(classePartido);
+    const classe = piso ? 'centro' : bruto;
+    if (piso) contar('grupo_pelos_votos_piso_centro');
     if (pv && classe !== classePartido) contar('grupo_pelos_votos_diferente');
     const al = classe === 'extrema' || classe === 'direita' ? '' : m >= PAUTAS.indice.alinhado * 100 ? 'alinhado' : m >= PAUTAS.indice.proximo * 100 ? 'proximo' : '';
     if (!c.vd && !pr.n && !p.ex) continue;
     indice[k] = { n: p.n, c: p.c, p: p.p, s: p.s, uf: p.uf, i, vd: c.vd, va: c.va, ie, vde: c.vde, vae: c.vae, id, vdd: c.vdd, vad: c.vad,
-      cl: classe, ...(pv ? { cv: 1, po: Math.round(pv[0] * 100) / 100, clp: classePartido } : {}), al, ex: p.ex ? 1 : 0, np: pr.n, nd: pr.d, nx: pr.x, pp: pr.pp };
+      cl: classe, ...(pv ? { cv: 1, po: Math.round(pv[0] * 100) / 100, clp: classePartido } : {}), ...(piso ? { pc: 1 } : {}), al, ex: p.ex ? 1 : 0, np: pr.n, nd: pr.d, nx: pr.x, pp: pr.pp };
   }
 
   // Gravação. Apaga arquivos de anos anteriores à legislatura, criados por datas erradas da fonte.
