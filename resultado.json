@@ -1,0 +1,50 @@
+{
+ "desde": "2026-12-01T17:30:00",
+ "salvamentos": 3,
+ "gerado_enquadramento": "2026-12-01T18:01:26Z",
+ "bancadas": {
+  "financeiro": {
+   "decisoes_novas": 20,
+   "com_sugestao": 18,
+   "acerto_da_sugestao": 0.889,
+   "matriz_equipe_x_sugestao": {
+    "aliado": {
+     "aliado": 14,
+     "nucleo": 2
+    },
+    "nucleo": {
+     "nucleo": 2
+    }
+   },
+   "sem_sugestao_por_decisao": {
+    "nucleo": 1,
+    "aliado": 1
+   },
+   "pendentes_na_triagem": 70,
+   "pendentes_de_partidos_de_esquerda": 6
+  },
+  "educacao": {
+   "decisoes_novas": 21,
+   "com_sugestao": 19,
+   "acerto_da_sugestao": 0.684,
+   "matriz_equipe_x_sugestao": {
+    "fora": {
+     "aliado": 4
+    },
+    "aliado": {
+     "aliado": 12
+    },
+    "nucleo": {
+     "aliado": 2,
+     "nucleo": 1
+    }
+   },
+   "sem_sugestao_por_decisao": {
+    "aliado": 1,
+    "fora": 1
+   },
+   "pendentes_na_triagem": 25,
+   "pendentes_de_partidos_de_esquerda": 5
+  }
+ }
+}
