@@ -82,6 +82,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 .chip{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 
+.nota-g{font-size:13.5px;color:var(--ink-2);margin:0 0 12px;max-width:80ch}
 .grupos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 22px}
 @media (max-width:980px){.grupos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.grupos{grid-template-columns:1fr}}
@@ -283,7 +284,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
     </div>
     <div class="painel">
       <h3>Peso da extrema-direita</h3>
-      <p class="sub-g">Parcela de parlamentares da extrema-direita em cada bancada. A linha tracejada é a parcela no Congresso como um todo.</p>
+      <p class="sub-g">Parcela de parlamentares da extrema-direita em cada bancada, pelo grupo definido pelos votos. A linha tracejada é a parcela no Congresso como um todo.</p>
       <div class="hb" id="gExtrema"></div>
     </div>
     <div class="painel">
@@ -302,7 +303,8 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
   <p class="desc-b" id="desc"></p>
   <div class="andamento" id="andamento" hidden></div>
   <div class="kpis" id="kpis"></div>
-  <h3 style="margin:22px 0 10px">Por grupo político</h3>
+  <h3 style="margin:22px 0 4px">Por grupo político, pelos votos</h3>
+  <p class="nota-g">O grupo vem de como cada parlamentar vota nas votações nominais, não da sigla do partido. Por isso um parlamentar de partido de centro ou de direita que vota com o governo aparece na esquerda. <a href="#metodo">Entenda</a>.</p>
   <div class="grupos" id="grupos"></div>
 </div></section>
 
@@ -323,7 +325,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
     <input type="search" id="busca" placeholder="Buscar por nome, partido ou estado" aria-label="Buscar parlamentar">
     <select id="fCat" aria-label="Situação"><option value="">Núcleo e aliados</option><option value="nucleo">Só o núcleo</option><option value="aliado">Só os aliados</option></select>
     <select id="fCasa" aria-label="Casa"><option value="">Câmara e Senado</option><option value="C">Câmara</option><option value="S">Senado</option></select>
-    <select id="fGrupo" aria-label="Grupo político"><option value="">Todos os grupos</option><option value="extrema">Extrema-direita</option><option value="direita">Direita</option><option value="centro">Centro</option><option value="esquerda">Esquerda</option></select>
+    <select id="fGrupo" aria-label="Grupo político"><option value="">Todos os grupos (pelos votos)</option><option value="extrema">Extrema-direita</option><option value="direita">Direita</option><option value="centro">Centro</option><option value="esquerda">Esquerda</option></select>
   </div>
   <p class="sub" id="contagem"></p>
   <div class="cartoes" id="lista"><p class="carregando">Carregando…</p></div>
@@ -335,6 +337,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
     <li><b>Duas dimensões.</b> Para cada parlamentar em exercício e cada bancada, o observatório soma sinais de <b>vínculo</b> com o setor (empresas do próprio parlamentar registradas na Receita Federal, bens declarados ao TSE, ocupação declarada e nome de urna) e de <b>atuação</b> (projetos e votos classificados nas pautas da bancada, projetos e relatorias sobre o tema, comissões, frentes parlamentares e emendas a entidades do setor).</li>
     <li><b>Núcleo e aliados.</b> <b>Núcleo</b> é quem tem ligação direta com o setor e atua por ele: empresa ou bens no setor e, conforme a bancada, a identidade profissional (posto policial ou militar na segurança pública, cargo religioso na pauta religiosa) ou a titularidade e a presidência de comissões temáticas (na segurança pública). <b>Aliado</b> é quem atua pela pauta sem essa ligação direta. Votos, frentes parlamentares e a parcela de emendas por área acompanham a ideologia ou são assinados em massa, e por isso não definem sozinhos quem é núcleo.</li>
     <li><b>Revisão humana.</b> As regras são aplicadas por um robô, sem inteligência artificial, e foram calibradas a partir de cerca de 1.200 decisões da equipe, bancada por bancada. Os casos claros entram pela regra; os casos de dúvida são conferidos um a um pela equipe, e a decisão da equipe prevalece. Cada ficha indica se o enquadramento veio da regra ou da equipe. Casos ainda não conferidos ficam de fora até a conferência.</li>
+    <li><b>Grupo político pelos votos.</b> O grupo de cada parlamentar (extrema-direita, direita, centro ou esquerda) não vem da sigla: vem do modelo de votos do observatório, que posiciona cada um pela forma como vota nas votações nominais, em comparação com os demais. Assim, um parlamentar de partido de centro ou de direita que vota com frequência ao lado do governo aparece na esquerda. A única correção é a dos partidos de esquerda (PT, PSOL, PCdoB, PSB, PDT, PV e Rede), cujos parlamentares ficam sempre na esquerda.</li>
     <li><b>Recorte.</b> O observatório acompanha a direita no Congresso. Parlamentares do PT e do PSOL não são enquadrados em nenhuma bancada; os de outros partidos de esquerda só entram depois de conferidos pela equipe.</li>
     <li><b>Só fatos do próprio parlamentar.</b> As evidências mostradas são públicas e dizem respeito ao próprio parlamentar. Bens são os declarados ao TSE na última candidatura; empresas são as do quadro de sócios da Receita Federal.</li>
     <li><b>Limites.</b> Indícios de vínculo por meio de parentes, sócios ou terceiros ajudam a equipe na conferência e não colocam ninguém no núcleo sem conferência humana. Quando a equipe confirma um vínculo desse tipo, a ficha informa que ele existe, mas os detalhes não são publicados por impedimento legal. Estar numa bancada não indica irregularidade: indica de onde vêm os interesses e a atuação de cada parlamentar.</li>
