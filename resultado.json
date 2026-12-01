@@ -1,0 +1,136 @@
+{
+ "gerado": "2026-12-01T02:42:43Z",
+ "bancadas": {
+  "agro": {
+   "na_triagem": 41,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "fora": 18,
+    "aliado": 15,
+    "nucleo": 8
+   },
+   "por_regra_sem_decisao": 1,
+   "motivo_dos_pendentes": {}
+  },
+  "bets": {
+   "na_triagem": 78,
+   "na_triagem_sem_decisao": 60,
+   "na_triagem_ja_decididos": {
+    "fora": 15,
+    "aliado": 2,
+    "nucleo": 1
+   },
+   "por_regra_sem_decisao": 49,
+   "motivo_dos_pendentes": {
+    "partido de esquerda": 60
+   }
+  },
+  "educacao": {
+   "na_triagem": 104,
+   "na_triagem_sem_decisao": 64,
+   "na_triagem_ja_decididos": {
+    "aliado": 12,
+    "nucleo": 24,
+    "fora": 4
+   },
+   "por_regra_sem_decisao": 1,
+   "motivo_dos_pendentes": {
+    "outro (voto baixo ou sem regra automática)": 38,
+    "partido de esquerda": 26
+   }
+  },
+  "financeiro": {
+   "na_triagem": 138,
+   "na_triagem_sem_decisao": 98,
+   "na_triagem_ja_decididos": {
+    "aliado": 13,
+    "nucleo": 22,
+    "fora": 5
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {
+    "outro (voto baixo ou sem regra automática)": 82,
+    "partido de esquerda": 16
+   }
+  },
+  "madeira_garimpo": {
+   "na_triagem": 17,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "fora": 13,
+    "aliado": 1,
+    "nucleo": 2,
+    "incerto": 1
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  },
+  "midia": {
+   "na_triagem": 30,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "nucleo": 11,
+    "fora": 12,
+    "aliado": 7
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  },
+  "mineracao": {
+   "na_triagem": 47,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "aliado": 18,
+    "nucleo": 25,
+    "fora": 4
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  },
+  "plataformas": {
+   "na_triagem": 154,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "aliado": 98,
+    "nucleo": 51,
+    "fora": 5
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  },
+  "religiosa": {
+   "na_triagem": 17,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "nucleo": 5,
+    "aliado": 12
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  },
+  "saude": {
+   "na_triagem": 31,
+   "na_triagem_sem_decisao": 24,
+   "na_triagem_ja_decididos": {
+    "aliado": 3,
+    "fora": 2,
+    "nucleo": 2
+   },
+   "por_regra_sem_decisao": 83,
+   "motivo_dos_pendentes": {
+    "partido de esquerda": 24
+   }
+  },
+  "seguranca": {
+   "na_triagem": 60,
+   "na_triagem_sem_decisao": 0,
+   "na_triagem_ja_decididos": {
+    "aliado": 19,
+    "fora": 27,
+    "nucleo": 14
+   },
+   "por_regra_sem_decisao": 0,
+   "motivo_dos_pendentes": {}
+  }
+ }
+}
