@@ -605,7 +605,7 @@ for k, bs in S.items():
                 cat, triar = au[0], False
                 s['ev'].append(['A', 0, 'Enquadramento automático', au[1], ''])
                 cont_auto[(bid, cat)] += 1
-            elif not BID[bid].get('nucleo_automatico'):
+            elif not BID[bid].get('nucleo_automatico') and not BID[bid].get('sem_sugestao'):
                 # Modo de sugestão: a regra sugere, a equipe decide (decisão do James, 30/11/2026)
                 sug = automatico(k, bid, s, p, BID[bid].get('nucleo_sugerido') or AUTO.get('sugestao_padrao'))
                 if sug: cont_sug[(bid, sug[0])] += 1
