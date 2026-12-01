@@ -1,2 +1,1 @@
-bancada_pendentes.py
-# 2026-12-01
+bancada_multinucleo.py
