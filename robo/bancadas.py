@@ -131,6 +131,17 @@ if S3:
 # Proposições-chave da equipe: bancada -> {projeto: 'S' se o projeto favorece a pauta, 'N' se a contraria}.
 # Todas as votações de plenário do texto e da urgência do projeto contam (as futuras também), com o voto esperado
 # "sim" quando o projeto favorece a pauta. As marcações antigas, por votação, são convertidas no projeto da votação.
+# Partidos que não pertencem a nenhuma bancada (decisão do James, 30/11/2026), acima da regra e da equipe.
+XP_PART = {norm(x) for x in (REG.get('excluir_sempre') or {}).get('partidos', [])}
+XP = {k for k, p in EX.items() if norm(p.get('p') or p.get('s')) in XP_PART}
+xp_ignoradas = collections.Counter()
+for kk in list((BC.get('decisoes') or {}).keys()):
+    k, _, bid = kk.partition('|')
+    d = BC['decisoes'][kk]
+    if k in XP and (d or {}).get('d') in ('nucleo', 'aliado'):
+        xp_ignoradas[f"{bid}|{d['d']}"] += 1
+        del BC['decisoes'][kk]
+log('excluídos por partido:', len(XP), '| decisões de núcleo ou aliado deixadas de lado:', dict(xp_ignoradas))
 CHAVE_P = {b: dict(o) for b, o in (BC.get('proposicoes') or {}).items()}
 CHAVE_V = BC.get('votacoes', {}) or {}      # formato antigo: bancada -> {id da votação: voto esperado}
 
@@ -598,6 +609,11 @@ for k, bs in S.items():
             s['ev'].append(['V', 0, 'Núcleo por nome e votos', f"{NOME_T[(k, bid)].title()}; votou com a pauta em {round(100 * VOTO_SH[(k, bid)])}% dos votos", ''])
             cont_npn[bid] += 1
         if not cat: continue
+        if k in XP:
+            s['ev'].append(['A', 0, 'Não pertence por partido', f"{p.get('p') or p.get('s')}: parlamentares do PT e do PSOL não pertencem às bancadas (decisão de 30/11/2026)", ''])
+            reg[bid] = {'cat': 'fora', 't': 0, 'xp': 1, 'V': s['V'], 'A': s['A'], 'E': s['E'], 'C': s['contra'], 'ev': s['ev']}
+            cont_cat[(bid, 'fora', False)] += 1
+            continue
         sug = None
         if triar:
             au = automatico(k, bid, s, p)
@@ -619,7 +635,7 @@ for k, bs in S.items():
 mantidos = 0
 for kk, d in (BC.get('decisoes') or {}).items():
     k, _, bid = kk.partition('|')
-    if bid not in BID or k not in EX or (saida.get(k) or {}).get('b', {}).get(bid): continue
+    if bid not in BID or k not in EX or k in XP or (saida.get(k) or {}).get('b', {}).get(bid): continue
     s0 = (S.get(k) or {}).get(bid) or {'V': 0, 'A': 0, 'E': 0, 'contra': 0, 'ev': []}
     p = EX[k]
     reg = saida.setdefault(k, {'n': p.get('n'), 'c': p.get('c'), 's': p.get('s') or p.get('p'), 'uf': p.get('uf'), 'g': p.get('cl'), 'b': {}})['b']
@@ -764,7 +780,7 @@ out = {'gerado': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'versao_reg
        'bancadas': [{**{k: b[k] for k in ('id', 'nome', 'descricao')}, 'pautas': b.get('pautas', [])} for b in BAN],
        'fontes': {'empresas_e_bens': 'Receita (quadro de sócios, nov/2026) e TSE, via ramo analises-saida-plp299_tudo', 'frentes': len(FRENTES) > 0, 'ocupacao_r2': bool(os.environ.get('R2_ACCOUNT_ID'))},
        'resumo': {f'{b}|{c}|{"triagem" if t else "regra"}': n for (b, c, t), n in sorted(cont_cat.items())},
-       'votacoes': cands, 'sugestoes': sugestoes, 'proposicoes_chave': {b: {pj: sorted(l, key=lambda v: v['d'] or '') for pj, l in o.items()} for b, o in VOT_CHAVE.items()}, 'alinhados': alinhados, 'p': saida}
+       'votacoes': cands, 'sugestoes': sugestoes, 'proposicoes_chave': {b: {pj: sorted(l, key=lambda v: v['d'] or '') for pj, l in o.items()} for b, o in VOT_CHAVE.items()}, 'alinhados': alinhados, 'excluidos_partido': sorted(XP), 'p': saida}
 corpo = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode()
 if S3:
     S3.put_object(Bucket=BUCKET, Key='bancadas/bancadas.json', Body=corpo, ContentType='application/json')

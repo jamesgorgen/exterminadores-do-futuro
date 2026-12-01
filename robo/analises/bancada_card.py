@@ -27,6 +27,9 @@ def ler(k, padrao=None):
 
 bj = ler('bancadas/bancadas.json', {})
 dec = (ler('bancadas/decisoes.json', {}) or {}).get('decisoes', {}) or {}
+# PT e PSOL não pertencem a nenhuma bancada (decisão do James, 30/11/2026)
+XP = set(bj.get('excluidos_partido') or [])
+dec = {kk: d for kk, d in dec.items() if kk.split('|')[0] not in XP}
 indice = json.load(open('dados/indice.json'))['p']
 voto_de = {}
 import glob

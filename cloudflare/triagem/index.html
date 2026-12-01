@@ -204,10 +204,10 @@ function linhas() {
 function cartao([k, p]) {
   const b = bancada(), x = p.b[b], d = decisao(k, b), id = k.slice(1);
   const oficial = p.c === 'S' ? `https://www25.senado.leg.br/web/senadores/senador/-/perfil/${id}` : `https://www.camara.leg.br/deputados/${id}`;
-  const final = d && d.d ? d.d : x.cat;
+  const final = x.xp ? 'fora' : (d && d.d ? d.d : x.cat);
   const evs = ['V', 'A', 'contra'].flatMap(dim => x.ev.filter(e => e[0] === dim).map(e =>
     `<li><span class="tp ${dim}">${esc(DIM[dim])}</span><span>${e[5] ? '<span class="priv">Indício</span>' : ''}${esc(e[2])}: ${e[4] ? `<a href="${esc(e[4])}" target="_blank" rel="noopener noreferrer">${esc(e[3])}</a>` : esc(e[3])}${e[1] ? `<span class="pt">${e[1] > 0 ? '+' : ''}${e[1]}</span>` : ''}</span></li>`)).join('');
-  const estado = (chave(k, b) in pend.decisoes ? '<span class="selo s-pend">Não salva</span> ' : '')
+  const estado = (x.xp ? '<span class="selo s-fora" title="PT e PSOL não pertencem às bancadas (decisão de 30/11/2026); vale acima da decisão da equipe">Não pertence: PT/PSOL</span> ' : '') + (chave(k, b) in pend.decisoes ? '<span class="selo s-pend">Não salva</span> ' : '')
     + (d && d.d ? `<span class="selo s-${esc(d.d)}">${esc(CAT[d.d])}</span> <span class="selo s-salvo" title="${esc(d.por || '')} ${esc(d.data || '')}">Equipe${d.por ? ': ' + esc(d.por.split('@')[0]) : ''}</span>` : `<span class="selo s-${esc(x.cat)}">${esc(CAT[x.cat])}</span>${x.t ? '' : ' <span class="selo s-regra">Por regra</span>'}`);
   const sugDiv = x.sug && d && d.d && d.d !== x.sug && d.d !== 'incerto';
   const sug = x.sug ? ` <span class="selo s-sug ${esc(x.sug)}${sugDiv ? ' diverge' : ''}" title="${esc(x.sm || '')}">Sugestão: ${esc(CAT[x.sug])}${sugDiv ? ' (diverge)' : ''}</span>` : '';
