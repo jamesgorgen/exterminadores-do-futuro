@@ -167,7 +167,8 @@
           "empresa"
         ],
         "vinculo_minimo": 5
-      }
+      },
+      "publicar": true
     },
     {
       "id": "religiosa",
@@ -235,7 +236,8 @@
           "empresa"
         ],
         "vinculo_minimo": 3
-      }
+      },
+      "publicar": true
     },
     {
       "id": "seguranca",
@@ -346,7 +348,8 @@
           "identidade",
           "comissao"
         ]
-      }
+      },
+      "publicar": true
     },
     {
       "id": "midia",
@@ -412,7 +415,8 @@
       "nucleo_automatico": {
         "familiares_minimo": 2,
         "vinculo_minimo": 6
-      }
+      },
+      "publicar": true
     },
     {
       "id": "mineracao",
@@ -469,7 +473,8 @@
       "comissoes": [
         "MINAS E ENERGIA"
       ],
-      "capital_minimo_familiares": 200000
+      "capital_minimo_familiares": 200000,
+      "publicar": true
     },
     {
       "id": "madeira_garimpo",
@@ -558,7 +563,8 @@
         ],
         "vinculo_minimo": 3,
         "familiares_minimo": 2
-      }
+      },
+      "publicar": true
     },
     {
       "id": "financeiro",
@@ -634,7 +640,8 @@
           "empresa"
         ],
         "familiares_minimo": 1
-      }
+      },
+      "publicar": false
     },
     {
       "id": "saude",
@@ -713,7 +720,8 @@
         ],
         "vinculo_minimo": 3,
         "familiares_minimo": 2
-      }
+      },
+      "publicar": true
     },
     {
       "id": "educacao",
@@ -779,7 +787,8 @@
       "nucleo_sugerido": {
         "_leia": "Ajustado às 36 decisões da equipe (1/12/2026): o núcleo tem vínculo somado a partir de 4; empresa própria sozinha aparece também entre aliados.",
         "vinculo_minimo": 4
-      }
+      },
+      "publicar": false
     },
     {
       "id": "bets",
@@ -828,7 +837,8 @@
         ],
         "vinculo_minimo": 3,
         "familiares_minimo": 2
-      }
+      },
+      "publicar": true
     },
     {
       "id": "plataformas",
@@ -881,7 +891,8 @@
       ],
       "capital_minimo_familiares": 500000,
       "sem_sugestao": true,
-      "_leia_nucleo": "Núcleo definido pela equipe, sem regra nem sugestão (decisão do James, 30/11/2026): as plataformas são quase todas estrangeiras, então quase não há vínculo societário de parlamentares com elas. O critério está em desenvolvimento pela equipe; no máximo, entram como núcleo parlamentares que vivem do meio digital (influenciadores, criadores de conteúdo)."
+      "_leia_nucleo": "Núcleo definido pela equipe, sem regra nem sugestão (decisão do James, 30/11/2026): as plataformas são quase todas estrangeiras, então quase não há vínculo societário de parlamentares com elas. O critério está em desenvolvimento pela equipe; no máximo, entram como núcleo parlamentares que vivem do meio digital (influenciadores, criadores de conteúdo).",
+      "publicar": false
     }
   ],
   "automatico": {

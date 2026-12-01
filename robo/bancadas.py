@@ -800,7 +800,7 @@ pub = [b for b in BAN if b.get('publicar')]
 if pub:
     pp, resumo = {}, {}
     for b in pub:
-        bid = b['id']; pend = 0; equipe = 0
+        bid = b['id']; pend = 0; equipe = 0; sem_publico = 0
         for k, p in saida.items():
             x = p['b'].get(bid)
             if not x: continue
@@ -811,9 +811,14 @@ if pub:
             if final not in ('nucleo', 'aliado'): continue
             evs = [[e[0], e[2], e[3], e[4]] for e in x['ev'] if not (len(e) > 5 and e[5]) and e[1] and e[0] in ('V', 'A')]
             evs.sort(key=lambda e: e[0] != 'V')
+            # Núcleo só pela regra precisa de evidência pública de vínculo: indícios de familiares e terceiros não põem
+            # ninguém no núcleo da página sem conferência humana. Esses casos ficam de fora até a equipe conferir.
+            if por == 'regra' and final == 'nucleo' and not any(e[0] == 'V' for e in evs):
+                pend += 1; sem_publico += 1; continue
             reg = pp.setdefault(k, {kk: p[kk] for kk in ('n', 'c', 's', 'uf', 'g')} | {'b': {}})
             reg['b'][bid] = {'cat': final, 'por': por, 'ev': evs[:10]}
         resumo[bid] = {'pendentes': pend, 'conferidos': equipe}
+        if sem_publico: log(f'versão pública, {bid}: núcleo pela regra sem evidência pública, fora até conferência:', sem_publico)
     publico = {'gerado': out['gerado'], 'bancadas': [{k: b[k] for k in ('id', 'nome', 'descricao')} | resumo[b['id']] for b in pub],
                'em_preparo': [b['nome'] for b in BAN if not b.get('publicar')], 'p': pp}
     json.dump(publico, open(P('dados', 'bancadas.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
