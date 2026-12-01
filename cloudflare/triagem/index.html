@@ -118,7 +118,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
     <option value="feitos">Já conferidos pela equipe</option>
     <option value="diverge">Equipe diverge da sugestão</option>
     <option value="multi">Em 4 bancadas ou mais</option>
-    <option value="multinuc">No núcleo de 3 bancadas ou mais</option>
+    <option value="multinuc">No núcleo de 4 bancadas ou mais</option>
     <option value="todos">Todos com algum sinal</option>
   </select>
   <select id="fCat" aria-label="Situação"><option value="">Todas as situações</option><option value="nucleo">Núcleo</option><option value="aliado">Aliado</option><option value="interesse">Interesse sem atuação</option><option value="duvida">Dúvida</option></select>
@@ -212,7 +212,7 @@ function linhas() {
     if (lista === 'regra') return !x.t && !d;
     if (lista === 'feitos') return !!d;
     if (lista === 'multi') return membros(k, p).length >= 4;
-    if (lista === 'multinuc') return membros(k, p).filter(([, f]) => f === 'nucleo').length >= 3;
+    if (lista === 'multinuc') return membros(k, p).filter(([, f]) => f === 'nucleo').length >= 4;
     if (lista === 'diverge') return !!(d && x.sug && ['nucleo', 'aliado'].includes(d.d) && d.d !== x.sug) || !!(d && x.sug && d.d === 'fora');
     return true;
   }).sort((a, z) => (z[1].b[b].V + z[1].b[b].A) - (a[1].b[b].V + a[1].b[b].A) || a[1].n.localeCompare(z[1].n, 'pt'));
