@@ -45,6 +45,10 @@ header .estado{font-size:13px;color:#c7cbe0}
 .situacao{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0 0;font-size:14px;color:var(--ink-2);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:760px){.situacao{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .situacao b{display:block;font-size:20px;color:var(--ink)}
+.outras{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px;font-size:13px;color:var(--ink-2)}
+.outras span{flex-basis:100%}
+.ir-b{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.ir-b:hover{border-color:var(--ink)} .ir-b.atual{background:var(--ink);color:var(--sheet);border-color:var(--ink);cursor:default}
 .situacao .nota-s{grid-column:1/-1;font-size:13px;color:var(--ink-3)}
 .contagem{font-size:14px;color:var(--ink-2);margin:14px 0 8px}
 .aviso{background:var(--pend-soft);border:1px solid var(--pend);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:14px}
@@ -227,7 +231,7 @@ function cartao([k, p]) {
   return `<div class="cartao ${esc(final)} ${chave(k, b) in pend.decisoes ? 'pendente' : ''}" data-k="${esc(k)}">
     <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''} · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a></span><span class="lado">${estado}${sug}</span></div>
     <p class="pontos">Vínculo <b>${x.V}</b> · Atuação <b>${x.A}</b> (específica ${x.E})${x.C ? ` · Contra a pauta <b>${x.C}</b>` : ''}</p>
-    ${['multi', 'multinuc'].includes($('#fLista').value) ? `<p class="pontos">Está em ${membros(k, p).length} bancadas: ${membros(k, p).map(([bid, f]) => `<b>${esc((dados.bancadas.find(z => z.id === bid) || {}).nome || bid)}</b> (${f === 'nucleo' ? 'núcleo' : 'aliado'})`).join(', ')}.</p>` : ''}
+    ${membros(k, p).length >= 2 ? `<div class="outras"><span>Está em ${membros(k, p).length} bancadas. Para mudar em outra, clique nela:</span> ${membros(k, p).map(([bid, f]) => `<button type="button" class="ir-b${bid === b ? ' atual' : ''}" data-irb="${esc(bid)}" data-k="${esc(k)}" ${bid === b ? 'aria-current="true"' : ''}>${esc((dados.bancadas.find(z => z.id === bid) || {}).nome || bid)} · ${f === 'nucleo' ? 'núcleo' : 'aliado'}</button>`).join(' ')}</div>` : ''}
     ${x.sug ? `<p class="pontos">Sugestão da regra: <b>${esc(CAT[x.sug])}</b> (${esc(x.sm || '')}). Confirme ou mude abaixo.</p>` : ''}
     <ul class="evs">${evs}</ul>
     <div class="linha"><span class="rot">Decisão</span><div class="seg">${bt('nucleo')}${bt('aliado')}${bt('fora')}${bt('incerto')}</div>${d ? '<button type="button" class="btn" data-limpar>Voltar à regra</button>' : ''}</div>
@@ -444,6 +448,15 @@ $('#salvar').addEventListener('click', salvar);
 $('#descartar').addEventListener('click', () => { if (!confirm('Descartar todas as alterações não salvas?')) return; pend = PEND0(); guardarPend(); atualizarBarra(); desenhar(); });
 $('#mais').addEventListener('click', () => { limite += 25; desenhar(); });
 $('#fBancada').addEventListener('change', () => { ls.set('bancadas-ultima', bancada()); limite = 25; desenhar(); });
+// Ir ao cartão do mesmo parlamentar em outra bancada: troca a bancada e mostra só o cartão dele.
+document.addEventListener('click', e => {
+  const bt = e.target.closest('[data-irb]'); if (!bt || bt.classList.contains('atual')) return;
+  const p = dados.p[bt.dataset.k]; if (!p) return;
+  $('#fBancada').value = bt.dataset.irb; ls.set('bancadas-ultima', bt.dataset.irb);
+  $('#fLista').value = 'todos'; $('#fCat').value = ''; $('#fCasa').value = ''; $('#fTipo').value = ''; $('#fBusca').value = p.n;
+  limite = 25; desenhar();
+  const c = document.querySelector(`.cartao[data-k="${CSS.escape(bt.dataset.k)}"]`); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 ['#fLista', '#fCat', '#fCasa', '#fTipo'].forEach(s => $(s).addEventListener('change', () => { limite = 25; desenhar(); }));
 let tB; $('#fBusca').addEventListener('input', () => { clearTimeout(tB); tB = setTimeout(() => { limite = 25; desenhar(); }, 250); });
 window.addEventListener('beforeunload', e => { if (nPend()) { e.preventDefault(); e.returnValue = ''; } });
