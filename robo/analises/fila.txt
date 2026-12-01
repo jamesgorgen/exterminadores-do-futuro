@@ -1,2 +1,2 @@
-bancada_multinucleo.py
-# 3
+bancada_teste_regra.py
+# 2026-12-01 tarde
