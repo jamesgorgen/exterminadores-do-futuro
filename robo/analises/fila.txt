@@ -1,1 +1,2 @@
-bancada_pendentes.py
+bancada_teste_regra.py
+# 2026-12-01 conferência das bancadas restantes
