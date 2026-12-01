@@ -113,6 +113,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
     <option value="regra">Enquadrados por regra</option>
     <option value="feitos">Já conferidos pela equipe</option>
     <option value="diverge">Equipe diverge da sugestão</option>
+    <option value="multi">Em 4 bancadas ou mais</option>
+    <option value="multinuc">No núcleo de 3 bancadas ou mais</option>
     <option value="todos">Todos com algum sinal</option>
   </select>
   <select id="fCat" aria-label="Situação"><option value="">Todas as situações</option><option value="nucleo">Núcleo</option><option value="aliado">Aliado</option><option value="interesse">Interesse sem atuação</option><option value="duvida">Dúvida</option></select>
@@ -185,6 +187,14 @@ async function carregar() {
 const bancada = () => $('#fBancada').value;
 const chave = (k, b) => `${k}|${b}`;
 const decisao = (k, b) => { const c = chave(k, b); return c in pend.decisoes ? pend.decisoes[c] : salvas.decisoes[c]; };
+// Bancadas em que o parlamentar está hoje (decisão da equipe ou regra sem dúvida), para conferir quem está em muitas.
+function membros(k, p) {
+  return dados.bancadas.map(b => b.id).filter(bid => p.b[bid]).map(bid => {
+    const x = p.b[bid], d = salvas.decisoes[chave(k, bid)];
+    const f = x.xp ? 'fora' : d && d.d ? d.d : (x.t ? null : x.cat);
+    return [bid, f];
+  }).filter(([, f]) => f === 'nucleo' || f === 'aliado');
+}
 function linhas() {
   const b = bancada(), lista = $('#fLista').value, cat = $('#fCat').value, casa = $('#fCasa').value, q = norm($('#fBusca').value), tipo = $('#fTipo').value;
   return Object.entries(dados.p).filter(([k, p]) => {
@@ -197,6 +207,8 @@ function linhas() {
     if (lista === 'triar') return x.t && !d;
     if (lista === 'regra') return !x.t && !d;
     if (lista === 'feitos') return !!d;
+    if (lista === 'multi') return membros(k, p).length >= 4;
+    if (lista === 'multinuc') return membros(k, p).filter(([, f]) => f === 'nucleo').length >= 3;
     if (lista === 'diverge') return !!(d && x.sug && ['nucleo', 'aliado'].includes(d.d) && d.d !== x.sug) || !!(d && x.sug && d.d === 'fora');
     return true;
   }).sort((a, z) => (z[1].b[b].V + z[1].b[b].A) - (a[1].b[b].V + a[1].b[b].A) || a[1].n.localeCompare(z[1].n, 'pt'));
@@ -215,6 +227,7 @@ function cartao([k, p]) {
   return `<div class="cartao ${esc(final)} ${chave(k, b) in pend.decisoes ? 'pendente' : ''}" data-k="${esc(k)}">
     <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''} · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a></span><span class="lado">${estado}${sug}</span></div>
     <p class="pontos">Vínculo <b>${x.V}</b> · Atuação <b>${x.A}</b> (específica ${x.E})${x.C ? ` · Contra a pauta <b>${x.C}</b>` : ''}</p>
+    ${['multi', 'multinuc'].includes($('#fLista').value) ? `<p class="pontos">Está em ${membros(k, p).length} bancadas: ${membros(k, p).map(([bid, f]) => `<b>${esc((dados.bancadas.find(z => z.id === bid) || {}).nome || bid)}</b> (${f === 'nucleo' ? 'núcleo' : 'aliado'})`).join(', ')}.</p>` : ''}
     ${x.sug ? `<p class="pontos">Sugestão da regra: <b>${esc(CAT[x.sug])}</b> (${esc(x.sm || '')}). Confirme ou mude abaixo.</p>` : ''}
     <ul class="evs">${evs}</ul>
     <div class="linha"><span class="rot">Decisão</span><div class="seg">${bt('nucleo')}${bt('aliado')}${bt('fora')}${bt('incerto')}</div>${d ? '<button type="button" class="btn" data-limpar>Voltar à regra</button>' : ''}</div>
