@@ -634,14 +634,14 @@
         "bem_cnpj"
       ],
       "capital_minimo_familiares": 500000,
-      "nucleo_sugerido": {
-        "_leia": "Ajustado às 37 decisões da equipe (1/12/2026): os aliados têm sobretudo doações de campanha de sócios do setor e frente parlamentar; o núcleo, empresa própria ou familiares no setor. Doações não contam para o núcleo.",
+      "publicar": true,
+      "nucleo_automatico": {
+        "_leia": "Critério ajustado às decisões da equipe (empresa própria ou familiares no setor; doações não contam para o núcleo). Confirmado em 20 decisões novas, com 89% de acerto (1/12/2026). Enquadramento automático e publicação por decisão do James.",
         "sinais": [
           "empresa"
         ],
         "familiares_minimo": 1
-      },
-      "publicar": false
+      }
     },
     {
       "id": "saude",
