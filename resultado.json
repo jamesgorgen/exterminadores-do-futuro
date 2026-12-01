@@ -1,0 +1,1890 @@
+{
+ "gerado_enquadramento": "2026-12-01T12:48:27Z",
+ "bancadas": {
+  "agro": {
+   "universo": 393,
+   "sem_votos_suficientes": 5,
+   "decisoes_da_equipe": {
+    "nucleo": 158,
+    "aliado": 112,
+    "fora": 19,
+    "sem decisão": 104
+   },
+   "resultado_por_regra": {
+    "A": {
+     "aliado": 175,
+     "nucleo": 15,
+     "fora": 203
+    },
+    "B": {
+     "aliado": 230,
+     "nucleo": 114,
+     "duvida": 48,
+     "fora": 1
+    },
+    "R": {
+     "aliado": 102,
+     "nucleo": 148,
+     "fora": 121,
+     "duvida": 22
+    },
+    "S": {
+     "aliado": 102,
+     "nucleo": 148,
+     "fora": 121,
+     "duvida": 22
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "aliado": 175,
+      "nucleo": 15,
+      "fora": 141
+     },
+     "Senado": {
+      "fora": 62
+     }
+    },
+    "B": {
+     "Câmara": {
+      "aliado": 208,
+      "nucleo": 89,
+      "duvida": 34
+     },
+     "Senado": {
+      "nucleo": 25,
+      "duvida": 14,
+      "aliado": 22,
+      "fora": 1
+     }
+    },
+    "R": {
+     "Câmara": {
+      "aliado": 82,
+      "nucleo": 122,
+      "fora": 115,
+      "duvida": 12
+     },
+     "Senado": {
+      "aliado": 20,
+      "duvida": 10,
+      "nucleo": 26,
+      "fora": 6
+     }
+    },
+    "S": {
+     "Câmara": {
+      "aliado": 82,
+      "nucleo": 122,
+      "fora": 115,
+      "duvida": 12
+     },
+     "Senado": {
+      "aliado": 20,
+      "duvida": 10,
+      "nucleo": 26,
+      "fora": 6
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 289,
+     "decididos_pela_regra_sem_duvida": 289,
+     "acerto_exato_entre_decididos": 0.336,
+     "membros_da_equipe_reconhecidos_como_membros": "189 de 270",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 106,
+       "fora": 42,
+       "nucleo": 10
+      },
+      "aliado": {
+       "aliado": 68,
+       "nucleo": 5,
+       "fora": 39
+      },
+      "fora": {
+       "fora": 19
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 289,
+     "decididos_pela_regra_sem_duvida": 241,
+     "acerto_exato_entre_decididos": 0.606,
+     "membros_da_equipe_reconhecidos_como_membros": "240 de 270",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 60,
+       "nucleo": 80,
+       "duvida": 18
+      },
+      "aliado": {
+       "aliado": 66,
+       "nucleo": 34,
+       "duvida": 11,
+       "fora": 1
+      },
+      "fora": {
+       "duvida": 19
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 289,
+     "decididos_pela_regra_sem_duvida": 267,
+     "acerto_exato_entre_decididos": 0.689,
+     "membros_da_equipe_reconhecidos_como_membros": "247 de 270",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 39,
+       "nucleo": 111,
+       "duvida": 6,
+       "fora": 2
+      },
+      "aliado": {
+       "aliado": 60,
+       "nucleo": 37,
+       "duvida": 12,
+       "fora": 3
+      },
+      "fora": {
+       "fora": 13,
+       "aliado": 2,
+       "duvida": 4
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 289,
+     "decididos_pela_regra_sem_duvida": 267,
+     "acerto_exato_entre_decididos": 0.689,
+     "membros_da_equipe_reconhecidos_como_membros": "247 de 270",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 39,
+       "nucleo": 111,
+       "duvida": 6,
+       "fora": 2
+      },
+      "aliado": {
+       "aliado": 60,
+       "nucleo": 37,
+       "duvida": 12,
+       "fora": 3
+      },
+      "fora": {
+       "fora": 13,
+       "aliado": 2,
+       "duvida": 4
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 115,
+    "comissão": 104,
+    "votos >= 80%": 62,
+    "empresa ou doação": 29,
+    "frente": 29
+   }
+  },
+  "religiosa": {
+   "universo": 222,
+   "sem_votos_suficientes": 6,
+   "decisoes_da_equipe": {
+    "aliado": 58,
+    "nucleo": 20,
+    "fora": 1,
+    "sem decisão": 143
+   },
+   "resultado_por_regra": {
+    "A": {
+     "aliado": 47,
+     "fora": 175
+    },
+    "B": {
+     "aliado": 192,
+     "duvida": 28,
+     "nucleo": 2
+    },
+    "R": {
+     "aliado": 50,
+     "duvida": 15,
+     "nucleo": 12,
+     "fora": 145
+    },
+    "S": {
+     "aliado": 50,
+     "duvida": 15,
+     "nucleo": 12,
+     "fora": 145
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "aliado": 47,
+      "fora": 166
+     },
+     "Senado": {
+      "fora": 9
+     }
+    },
+    "B": {
+     "Câmara": {
+      "aliado": 188,
+      "duvida": 23,
+      "nucleo": 2
+     },
+     "Senado": {
+      "duvida": 5,
+      "aliado": 4
+     }
+    },
+    "R": {
+     "Câmara": {
+      "aliado": 46,
+      "duvida": 13,
+      "nucleo": 12,
+      "fora": 142
+     },
+     "Senado": {
+      "aliado": 4,
+      "duvida": 2,
+      "fora": 3
+     }
+    },
+    "S": {
+     "Câmara": {
+      "aliado": 46,
+      "duvida": 13,
+      "nucleo": 12,
+      "fora": 142
+     },
+     "Senado": {
+      "aliado": 4,
+      "duvida": 2,
+      "fora": 3
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 79,
+     "decididos_pela_regra_sem_duvida": 79,
+     "acerto_exato_entre_decididos": 0.494,
+     "membros_da_equipe_reconhecidos_como_membros": "47 de 78",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 38,
+       "fora": 20
+      },
+      "nucleo": {
+       "aliado": 9,
+       "fora": 11
+      },
+      "fora": {
+       "fora": 1
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 79,
+     "decididos_pela_regra_sem_duvida": 51,
+     "acerto_exato_entre_decididos": 0.843,
+     "membros_da_equipe_reconhecidos_como_membros": "50 de 78",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 41,
+       "duvida": 17
+      },
+      "nucleo": {
+       "aliado": 7,
+       "duvida": 11,
+       "nucleo": 2
+      },
+      "fora": {
+       "aliado": 1
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 79,
+     "decididos_pela_regra_sem_duvida": 64,
+     "acerto_exato_entre_decididos": 0.844,
+     "membros_da_equipe_reconhecidos_como_membros": "61 de 78",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 44,
+       "duvida": 12,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 3,
+       "aliado": 5,
+       "nucleo": 10,
+       "fora": 2
+      },
+      "fora": {
+       "aliado": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 79,
+     "decididos_pela_regra_sem_duvida": 64,
+     "acerto_exato_entre_decididos": 0.844,
+     "membros_da_equipe_reconhecidos_como_membros": "61 de 78",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 44,
+       "duvida": 12,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 3,
+       "aliado": 5,
+       "nucleo": 10,
+       "fora": 2
+      },
+      "fora": {
+       "aliado": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "comissão": 20,
+    "empresa ou doação": 16,
+    "votos >= 80%": 14,
+    "projeto alinhado": 7,
+    "frente": 3
+   }
+  },
+  "seguranca": {
+   "universo": 430,
+   "sem_votos_suficientes": 0,
+   "decisoes_da_equipe": {
+    "nucleo": 99,
+    "aliado": 111,
+    "fora": 25,
+    "sem decisão": 195
+   },
+   "resultado_por_regra": {
+    "A": {
+     "aliado": 161,
+     "fora": 266,
+     "nucleo": 3
+    },
+    "B": {
+     "aliado": 313,
+     "nucleo": 94,
+     "duvida": 23
+    },
+    "R": {
+     "aliado": 113,
+     "duvida": 40,
+     "nucleo": 71,
+     "fora": 206
+    },
+    "S": {
+     "aliado": 113,
+     "duvida": 40,
+     "nucleo": 71,
+     "fora": 206
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "aliado": 161,
+      "fora": 192,
+      "nucleo": 3
+     },
+     "Senado": {
+      "fora": 74
+     }
+    },
+    "B": {
+     "Câmara": {
+      "aliado": 264,
+      "nucleo": 73,
+      "duvida": 19
+     },
+     "Senado": {
+      "nucleo": 21,
+      "duvida": 4,
+      "aliado": 49
+     }
+    },
+    "R": {
+     "Câmara": {
+      "aliado": 103,
+      "duvida": 29,
+      "nucleo": 55,
+      "fora": 169
+     },
+     "Senado": {
+      "nucleo": 16,
+      "duvida": 11,
+      "aliado": 10,
+      "fora": 37
+     }
+    },
+    "S": {
+     "Câmara": {
+      "aliado": 103,
+      "duvida": 29,
+      "nucleo": 55,
+      "fora": 169
+     },
+     "Senado": {
+      "nucleo": 16,
+      "duvida": 11,
+      "aliado": 10,
+      "fora": 37
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 235,
+     "decididos_pela_regra_sem_duvida": 235,
+     "acerto_exato_entre_decididos": 0.447,
+     "membros_da_equipe_reconhecidos_como_membros": "158 de 210",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 72,
+       "fora": 24,
+       "nucleo": 3
+      },
+      "aliado": {
+       "aliado": 83,
+       "fora": 28
+      },
+      "fora": {
+       "fora": 19,
+       "aliado": 6
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 235,
+     "decididos_pela_regra_sem_duvida": 212,
+     "acerto_exato_entre_decididos": 0.731,
+     "membros_da_equipe_reconhecidos_como_membros": "201 de 210",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 24,
+       "nucleo": 72,
+       "duvida": 3
+      },
+      "aliado": {
+       "aliado": 83,
+       "nucleo": 22,
+       "duvida": 6
+      },
+      "fora": {
+       "duvida": 14,
+       "aliado": 11
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 235,
+     "decididos_pela_regra_sem_duvida": 195,
+     "acerto_exato_entre_decididos": 0.759,
+     "membros_da_equipe_reconhecidos_como_membros": "177 de 210",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 26,
+       "nucleo": 59,
+       "fora": 2,
+       "duvida": 12
+      },
+      "aliado": {
+       "duvida": 19,
+       "aliado": 80,
+       "nucleo": 12
+      },
+      "fora": {
+       "fora": 9,
+       "duvida": 9,
+       "aliado": 7
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 235,
+     "decididos_pela_regra_sem_duvida": 195,
+     "acerto_exato_entre_decididos": 0.759,
+     "membros_da_equipe_reconhecidos_como_membros": "177 de 210",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "aliado": 26,
+       "nucleo": 59,
+       "fora": 2,
+       "duvida": 12
+      },
+      "aliado": {
+       "duvida": 19,
+       "aliado": 80,
+       "nucleo": 12
+      },
+      "fora": {
+       "fora": 9,
+       "duvida": 9,
+       "aliado": 7
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "empresa ou doação": 86,
+    "comissão": 37,
+    "frente": 21,
+    "votos >= 80%": 7,
+    "projeto alinhado": 6
+   }
+  },
+  "midia": {
+   "universo": 166,
+   "sem_votos_suficientes": 166,
+   "decisoes_da_equipe": {
+    "nucleo": 84,
+    "aliado": 65,
+    "fora": 17
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 166
+    },
+    "B": {
+     "duvida": 165,
+     "fora": 1
+    },
+    "R": {
+     "nucleo": 80,
+     "duvida": 13,
+     "aliado": 55,
+     "fora": 18
+    },
+    "S": {
+     "nucleo": 80,
+     "duvida": 13,
+     "aliado": 55,
+     "fora": 18
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 136
+     },
+     "Senado": {
+      "fora": 30
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 135,
+      "fora": 1
+     },
+     "Senado": {
+      "duvida": 30
+     }
+    },
+    "R": {
+     "Câmara": {
+      "nucleo": 68,
+      "duvida": 8,
+      "aliado": 43,
+      "fora": 17
+     },
+     "Senado": {
+      "aliado": 12,
+      "duvida": 5,
+      "nucleo": 12,
+      "fora": 1
+     }
+    },
+    "S": {
+     "Câmara": {
+      "nucleo": 68,
+      "duvida": 8,
+      "aliado": 43,
+      "fora": 17
+     },
+     "Senado": {
+      "aliado": 12,
+      "duvida": 5,
+      "nucleo": 12,
+      "fora": 1
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 166,
+     "decididos_pela_regra_sem_duvida": 166,
+     "acerto_exato_entre_decididos": 0.102,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 149",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "fora": 84
+      },
+      "aliado": {
+       "fora": 65
+      },
+      "fora": {
+       "fora": 17
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 166,
+     "decididos_pela_regra_sem_duvida": 1,
+     "acerto_exato_entre_decididos": 0.0,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 149",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "duvida": 84
+      },
+      "aliado": {
+       "duvida": 64,
+       "fora": 1
+      },
+      "fora": {
+       "duvida": 17
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 166,
+     "decididos_pela_regra_sem_duvida": 153,
+     "acerto_exato_entre_decididos": 0.778,
+     "membros_da_equipe_reconhecidos_como_membros": "130 de 149",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "nucleo": 66,
+       "duvida": 6,
+       "fora": 5,
+       "aliado": 7
+      },
+      "aliado": {
+       "aliado": 45,
+       "nucleo": 12,
+       "fora": 5,
+       "duvida": 3
+      },
+      "fora": {
+       "duvida": 4,
+       "fora": 8,
+       "nucleo": 2,
+       "aliado": 3
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 166,
+     "decididos_pela_regra_sem_duvida": 153,
+     "acerto_exato_entre_decididos": 0.778,
+     "membros_da_equipe_reconhecidos_como_membros": "130 de 149",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "nucleo": 66,
+       "duvida": 6,
+       "fora": 5,
+       "aliado": 7
+      },
+      "aliado": {
+       "aliado": 45,
+       "nucleo": 12,
+       "fora": 5,
+       "duvida": 3
+      },
+      "fora": {
+       "duvida": 4,
+       "fora": 8,
+       "nucleo": 2,
+       "aliado": 3
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 84,
+    "votos >= 80%": 84,
+    "empresa ou doação": 53,
+    "comissão": 52,
+    "frente": 38
+   }
+  },
+  "mineracao": {
+   "universo": 50,
+   "sem_votos_suficientes": 22,
+   "decisoes_da_equipe": {
+    "aliado": 21,
+    "nucleo": 24,
+    "fora": 5
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 44,
+     "aliado": 6
+    },
+    "B": {
+     "duvida": 42,
+     "aliado": 8
+    },
+    "R": {
+     "duvida": 45,
+     "nucleo": 3,
+     "fora": 2
+    },
+    "S": {
+     "nucleo": 27,
+     "duvida": 8,
+     "aliado": 13,
+     "fora": 2
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 36,
+      "aliado": 6
+     },
+     "Senado": {
+      "fora": 8
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 34,
+      "aliado": 8
+     },
+     "Senado": {
+      "duvida": 8
+     }
+    },
+    "R": {
+     "Câmara": {
+      "duvida": 38,
+      "nucleo": 3,
+      "fora": 1
+     },
+     "Senado": {
+      "fora": 1,
+      "duvida": 7
+     }
+    },
+    "S": {
+     "Câmara": {
+      "nucleo": 20,
+      "duvida": 8,
+      "aliado": 13,
+      "fora": 1
+     },
+     "Senado": {
+      "fora": 1,
+      "nucleo": 7
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 50,
+     "decididos_pela_regra_sem_duvida": 50,
+     "acerto_exato_entre_decididos": 0.22,
+     "membros_da_equipe_reconhecidos_como_membros": "6 de 45",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "fora": 15,
+       "aliado": 6
+      },
+      "nucleo": {
+       "fora": 24
+      },
+      "fora": {
+       "fora": 5
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 50,
+     "decididos_pela_regra_sem_duvida": 8,
+     "acerto_exato_entre_decididos": 1.0,
+     "membros_da_equipe_reconhecidos_como_membros": "8 de 45",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 13,
+       "aliado": 8
+      },
+      "nucleo": {
+       "duvida": 24
+      },
+      "fora": {
+       "duvida": 5
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 50,
+     "decididos_pela_regra_sem_duvida": 5,
+     "acerto_exato_entre_decididos": 0.8,
+     "membros_da_equipe_reconhecidos_como_membros": "3 de 45",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 20,
+       "fora": 1
+      },
+      "nucleo": {
+       "duvida": 21,
+       "nucleo": 3
+      },
+      "fora": {
+       "duvida": 4,
+       "fora": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 50,
+     "decididos_pela_regra_sem_duvida": 42,
+     "acerto_exato_entre_decididos": 0.762,
+     "membros_da_equipe_reconhecidos_como_membros": "37 de 45",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "nucleo": 5,
+       "duvida": 3,
+       "aliado": 12,
+       "fora": 1
+      },
+      "nucleo": {
+       "nucleo": 19,
+       "duvida": 4,
+       "aliado": 1
+      },
+      "fora": {
+       "nucleo": 3,
+       "duvida": 1,
+       "fora": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "votos >= 80%": 24,
+    "projeto alinhado": 23,
+    "comissão": 18,
+    "frente": 14,
+    "empresa ou doação": 5
+   }
+  },
+  "madeira_garimpo": {
+   "universo": 75,
+   "sem_votos_suficientes": 63,
+   "decisoes_da_equipe": {
+    "fora": 16,
+    "nucleo": 21,
+    "aliado": 33,
+    "incerto": 1,
+    "sem decisão": 4
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 75
+    },
+    "B": {
+     "duvida": 63,
+     "aliado": 12
+    },
+    "R": {
+     "fora": 17,
+     "nucleo": 28,
+     "duvida": 4,
+     "aliado": 26
+    },
+    "S": {
+     "fora": 17,
+     "nucleo": 28,
+     "duvida": 4,
+     "aliado": 26
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 58
+     },
+     "Senado": {
+      "fora": 17
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 58
+     },
+     "Senado": {
+      "duvida": 5,
+      "aliado": 12
+     }
+    },
+    "R": {
+     "Câmara": {
+      "fora": 12,
+      "nucleo": 22,
+      "duvida": 2,
+      "aliado": 22
+     },
+     "Senado": {
+      "fora": 5,
+      "nucleo": 6,
+      "aliado": 4,
+      "duvida": 2
+     }
+    },
+    "S": {
+     "Câmara": {
+      "fora": 12,
+      "nucleo": 22,
+      "duvida": 2,
+      "aliado": 22
+     },
+     "Senado": {
+      "fora": 5,
+      "nucleo": 6,
+      "aliado": 4,
+      "duvida": 2
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 71,
+     "decididos_pela_regra_sem_duvida": 70,
+     "acerto_exato_entre_decididos": 0.229,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 54",
+     "matriz_equipe_x_regra": {
+      "fora": {
+       "fora": 16
+      },
+      "nucleo": {
+       "fora": 21
+      },
+      "aliado": {
+       "fora": 33
+      },
+      "incerto": {
+       "fora": 1
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 71,
+     "decididos_pela_regra_sem_duvida": 8,
+     "acerto_exato_entre_decididos": 0.375,
+     "membros_da_equipe_reconhecidos_como_membros": "7 de 54",
+     "matriz_equipe_x_regra": {
+      "fora": {
+       "duvida": 15,
+       "aliado": 1
+      },
+      "nucleo": {
+       "duvida": 17,
+       "aliado": 4
+      },
+      "aliado": {
+       "duvida": 30,
+       "aliado": 3
+      },
+      "incerto": {
+       "duvida": 1
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 71,
+     "decididos_pela_regra_sem_duvida": 67,
+     "acerto_exato_entre_decididos": 0.821,
+     "membros_da_equipe_reconhecidos_como_membros": "51 de 54",
+     "matriz_equipe_x_regra": {
+      "fora": {
+       "fora": 13,
+       "nucleo": 2,
+       "aliado": 1
+      },
+      "nucleo": {
+       "nucleo": 18,
+       "aliado": 1,
+       "duvida": 2
+      },
+      "aliado": {
+       "duvida": 1,
+       "aliado": 24,
+       "nucleo": 8
+      },
+      "incerto": {
+       "duvida": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 71,
+     "decididos_pela_regra_sem_duvida": 67,
+     "acerto_exato_entre_decididos": 0.821,
+     "membros_da_equipe_reconhecidos_como_membros": "51 de 54",
+     "matriz_equipe_x_regra": {
+      "fora": {
+       "fora": 13,
+       "nucleo": 2,
+       "aliado": 1
+      },
+      "nucleo": {
+       "nucleo": 18,
+       "aliado": 1,
+       "duvida": 2
+      },
+      "aliado": {
+       "duvida": 1,
+       "aliado": 24,
+       "nucleo": 8
+      },
+      "incerto": {
+       "duvida": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "votos >= 80%": 21,
+    "comissão": 15,
+    "projeto alinhado": 12,
+    "frente": 10,
+    "empresa ou doação": 3
+   }
+  },
+  "financeiro": {
+   "universo": 140,
+   "sem_votos_suficientes": 140,
+   "decisoes_da_equipe": {
+    "sem decisão": 98,
+    "aliado": 15,
+    "nucleo": 22,
+    "fora": 5
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 140
+    },
+    "B": {
+     "duvida": 134,
+     "fora": 6
+    },
+    "R": {
+     "duvida": 125,
+     "fora": 13,
+     "nucleo": 2
+    },
+    "S": {
+     "aliado": 80,
+     "duvida": 11,
+     "nucleo": 36,
+     "fora": 13
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 110
+     },
+     "Senado": {
+      "fora": 30
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 104,
+      "fora": 6
+     },
+     "Senado": {
+      "duvida": 30
+     }
+    },
+    "R": {
+     "Câmara": {
+      "duvida": 97,
+      "fora": 11,
+      "nucleo": 2
+     },
+     "Senado": {
+      "duvida": 28,
+      "fora": 2
+     }
+    },
+    "S": {
+     "Câmara": {
+      "aliado": 63,
+      "duvida": 8,
+      "nucleo": 28,
+      "fora": 11
+     },
+     "Senado": {
+      "aliado": 17,
+      "fora": 2,
+      "duvida": 3,
+      "nucleo": 8
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 42,
+     "decididos_pela_regra_sem_duvida": 42,
+     "acerto_exato_entre_decididos": 0.119,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 37",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "fora": 15
+      },
+      "nucleo": {
+       "fora": 22
+      },
+      "fora": {
+       "fora": 5
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 42,
+     "decididos_pela_regra_sem_duvida": 0,
+     "acerto_exato_entre_decididos": null,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 37",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 15
+      },
+      "nucleo": {
+       "duvida": 22
+      },
+      "fora": {
+       "duvida": 5
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 42,
+     "decididos_pela_regra_sem_duvida": 7,
+     "acerto_exato_entre_decididos": 0.857,
+     "membros_da_equipe_reconhecidos_como_membros": "2 de 37",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 14,
+       "nucleo": 1
+      },
+      "nucleo": {
+       "duvida": 21,
+       "nucleo": 1
+      },
+      "fora": {
+       "fora": 5
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 42,
+     "decididos_pela_regra_sem_duvida": 39,
+     "acerto_exato_entre_decididos": 0.821,
+     "membros_da_equipe_reconhecidos_como_membros": "34 de 37",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 9,
+       "nucleo": 4,
+       "duvida": 2
+      },
+      "nucleo": {
+       "duvida": 1,
+       "nucleo": 18,
+       "aliado": 3
+      },
+      "fora": {
+       "fora": 5
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 22,
+    "votos >= 80%": 22,
+    "frente": 18,
+    "comissão": 17,
+    "empresa ou doação": 5
+   }
+  },
+  "saude": {
+   "universo": 148,
+   "sem_votos_suficientes": 148,
+   "decisoes_da_equipe": {
+    "sem decisão": 84,
+    "nucleo": 31,
+    "fora": 11,
+    "aliado": 22
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 148
+    },
+    "B": {
+     "duvida": 142,
+     "fora": 6
+    },
+    "R": {
+     "nucleo": 79,
+     "duvida": 17,
+     "aliado": 35,
+     "fora": 17
+    },
+    "S": {
+     "nucleo": 79,
+     "duvida": 17,
+     "aliado": 35,
+     "fora": 17
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 128
+     },
+     "Senado": {
+      "fora": 20
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 122,
+      "fora": 6
+     },
+     "Senado": {
+      "duvida": 20
+     }
+    },
+    "R": {
+     "Câmara": {
+      "nucleo": 67,
+      "duvida": 16,
+      "aliado": 30,
+      "fora": 15
+     },
+     "Senado": {
+      "nucleo": 12,
+      "duvida": 1,
+      "aliado": 5,
+      "fora": 2
+     }
+    },
+    "S": {
+     "Câmara": {
+      "nucleo": 67,
+      "duvida": 16,
+      "aliado": 30,
+      "fora": 15
+     },
+     "Senado": {
+      "nucleo": 12,
+      "duvida": 1,
+      "aliado": 5,
+      "fora": 2
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 64,
+     "decididos_pela_regra_sem_duvida": 64,
+     "acerto_exato_entre_decididos": 0.172,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 53",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "fora": 31
+      },
+      "fora": {
+       "fora": 11
+      },
+      "aliado": {
+       "fora": 22
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 64,
+     "decididos_pela_regra_sem_duvida": 1,
+     "acerto_exato_entre_decididos": 0.0,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 53",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "duvida": 31
+      },
+      "fora": {
+       "duvida": 11
+      },
+      "aliado": {
+       "duvida": 21,
+       "fora": 1
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 64,
+     "decididos_pela_regra_sem_duvida": 47,
+     "acerto_exato_entre_decididos": 0.702,
+     "membros_da_equipe_reconhecidos_como_membros": "43 de 53",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "nucleo": 28,
+       "fora": 1,
+       "duvida": 2
+      },
+      "fora": {
+       "duvida": 9,
+       "fora": 1,
+       "nucleo": 1
+      },
+      "aliado": {
+       "nucleo": 11,
+       "aliado": 4,
+       "duvida": 6,
+       "fora": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 64,
+     "decididos_pela_regra_sem_duvida": 47,
+     "acerto_exato_entre_decididos": 0.702,
+     "membros_da_equipe_reconhecidos_como_membros": "43 de 53",
+     "matriz_equipe_x_regra": {
+      "nucleo": {
+       "nucleo": 28,
+       "fora": 1,
+       "duvida": 2
+      },
+      "fora": {
+       "duvida": 9,
+       "fora": 1,
+       "nucleo": 1
+      },
+      "aliado": {
+       "nucleo": 11,
+       "aliado": 4,
+       "duvida": 6,
+       "fora": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 31,
+    "votos >= 80%": 31,
+    "comissão": 17,
+    "frente": 13,
+    "empresa ou doação": 8
+   }
+  },
+  "educacao": {
+   "universo": 105,
+   "sem_votos_suficientes": 105,
+   "decisoes_da_equipe": {
+    "sem decisão": 62,
+    "aliado": 13,
+    "nucleo": 23,
+    "fora": 7
+   },
+   "resultado_por_regra": {
+    "A": {
+     "fora": 105
+    },
+    "B": {
+     "duvida": 105
+    },
+    "R": {
+     "nucleo": 1,
+     "duvida": 87,
+     "fora": 17
+    },
+    "S": {
+     "nucleo": 29,
+     "aliado": 46,
+     "duvida": 13,
+     "fora": 17
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "fora": 83
+     },
+     "Senado": {
+      "fora": 22
+     }
+    },
+    "B": {
+     "Câmara": {
+      "duvida": 83
+     },
+     "Senado": {
+      "duvida": 22
+     }
+    },
+    "R": {
+     "Câmara": {
+      "nucleo": 1,
+      "duvida": 66,
+      "fora": 16
+     },
+     "Senado": {
+      "duvida": 21,
+      "fora": 1
+     }
+    },
+    "S": {
+     "Câmara": {
+      "nucleo": 23,
+      "aliado": 34,
+      "duvida": 10,
+      "fora": 16
+     },
+     "Senado": {
+      "aliado": 12,
+      "nucleo": 6,
+      "duvida": 3,
+      "fora": 1
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 43,
+     "decididos_pela_regra_sem_duvida": 43,
+     "acerto_exato_entre_decididos": 0.163,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 36",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "fora": 13
+      },
+      "nucleo": {
+       "fora": 23
+      },
+      "fora": {
+       "fora": 7
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 43,
+     "decididos_pela_regra_sem_duvida": 0,
+     "acerto_exato_entre_decididos": null,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 36",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 13
+      },
+      "nucleo": {
+       "duvida": 23
+      },
+      "fora": {
+       "duvida": 7
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 43,
+     "decididos_pela_regra_sem_duvida": 1,
+     "acerto_exato_entre_decididos": 1.0,
+     "membros_da_equipe_reconhecidos_como_membros": "0 de 36",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 13
+      },
+      "nucleo": {
+       "duvida": 23
+      },
+      "fora": {
+       "duvida": 6,
+       "fora": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 43,
+     "decididos_pela_regra_sem_duvida": 37,
+     "acerto_exato_entre_decididos": 0.757,
+     "membros_da_equipe_reconhecidos_como_membros": "31 de 36",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 7,
+       "nucleo": 3,
+       "duvida": 3
+      },
+      "nucleo": {
+       "nucleo": 20,
+       "duvida": 2,
+       "aliado": 1
+      },
+      "fora": {
+       "nucleo": 5,
+       "fora": 1,
+       "duvida": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 23,
+    "frente": 23,
+    "votos >= 80%": 23,
+    "comissão": 14,
+    "empresa ou doação": 1
+   }
+  },
+  "bets": {
+   "universo": 149,
+   "sem_votos_suficientes": 3,
+   "decisoes_da_equipe": {
+    "aliado": 21,
+    "sem decisão": 95,
+    "fora": 32,
+    "nucleo": 1
+   },
+   "resultado_por_regra": {
+    "A": {
+     "aliado": 75,
+     "fora": 74
+    },
+    "B": {
+     "aliado": 144,
+     "fora": 3,
+     "duvida": 2
+    },
+    "R": {
+     "aliado": 69,
+     "fora": 58,
+     "duvida": 20,
+     "nucleo": 2
+    },
+    "S": {
+     "aliado": 69,
+     "fora": 58,
+     "duvida": 20,
+     "nucleo": 2
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "aliado": 75,
+      "fora": 73
+     },
+     "Senado": {
+      "fora": 1
+     }
+    },
+    "B": {
+     "Câmara": {
+      "aliado": 144,
+      "fora": 2,
+      "duvida": 2
+     },
+     "Senado": {
+      "fora": 1
+     }
+    },
+    "R": {
+     "Câmara": {
+      "aliado": 69,
+      "fora": 58,
+      "duvida": 19,
+      "nucleo": 2
+     },
+     "Senado": {
+      "duvida": 1
+     }
+    },
+    "S": {
+     "Câmara": {
+      "aliado": 69,
+      "fora": 58,
+      "duvida": 19,
+      "nucleo": 2
+     },
+     "Senado": {
+      "duvida": 1
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 54,
+     "decididos_pela_regra_sem_duvida": 54,
+     "acerto_exato_entre_decididos": 0.648,
+     "membros_da_equipe_reconhecidos_como_membros": "21 de 22",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 20,
+       "fora": 1
+      },
+      "fora": {
+       "fora": 15,
+       "aliado": 17
+      },
+      "nucleo": {
+       "aliado": 1
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 54,
+     "decididos_pela_regra_sem_duvida": 52,
+     "acerto_exato_entre_decididos": 0.442,
+     "membros_da_equipe_reconhecidos_como_membros": "22 de 22",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 21
+      },
+      "fora": {
+       "aliado": 28,
+       "duvida": 2,
+       "fora": 2
+      },
+      "nucleo": {
+       "aliado": 1
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 54,
+     "decididos_pela_regra_sem_duvida": 34,
+     "acerto_exato_entre_decididos": 0.882,
+     "membros_da_equipe_reconhecidos_como_membros": "19 de 22",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 19,
+       "duvida": 2
+      },
+      "fora": {
+       "fora": 11,
+       "duvida": 17,
+       "aliado": 2,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 54,
+     "decididos_pela_regra_sem_duvida": 34,
+     "acerto_exato_entre_decididos": 0.882,
+     "membros_da_equipe_reconhecidos_como_membros": "19 de 22",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 19,
+       "duvida": 2
+      },
+      "fora": {
+       "fora": 11,
+       "duvida": 17,
+       "aliado": 2,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "projeto alinhado": 1,
+    "comissão": 1,
+    "empresa ou doação": 1
+   }
+  },
+  "plataformas": {
+   "universo": 174,
+   "sem_votos_suficientes": 13,
+   "decisoes_da_equipe": {
+    "aliado": 105,
+    "nucleo": 51,
+    "fora": 5,
+    "sem decisão": 13
+   },
+   "resultado_por_regra": {
+    "A": {
+     "aliado": 67,
+     "fora": 107
+    },
+    "B": {
+     "aliado": 110,
+     "fora": 27,
+     "duvida": 35,
+     "nucleo": 2
+    },
+    "R": {
+     "duvida": 153,
+     "aliado": 4,
+     "nucleo": 4,
+     "fora": 13
+    },
+    "S": {
+     "duvida": 153,
+     "aliado": 4,
+     "nucleo": 4,
+     "fora": 13
+    }
+   },
+   "por_casa": {
+    "A": {
+     "Câmara": {
+      "aliado": 67,
+      "fora": 95
+     },
+     "Senado": {
+      "fora": 12
+     }
+    },
+    "B": {
+     "Câmara": {
+      "aliado": 110,
+      "fora": 27,
+      "duvida": 23,
+      "nucleo": 2
+     },
+     "Senado": {
+      "duvida": 12
+     }
+    },
+    "R": {
+     "Câmara": {
+      "duvida": 141,
+      "aliado": 4,
+      "nucleo": 4,
+      "fora": 13
+     },
+     "Senado": {
+      "duvida": 12
+     }
+    },
+    "S": {
+     "Câmara": {
+      "duvida": 141,
+      "aliado": 4,
+      "nucleo": 4,
+      "fora": 13
+     },
+     "Senado": {
+      "duvida": 12
+     }
+    }
+   },
+   "comparacao_com_a_equipe": {
+    "A": {
+     "casos_com_decisao": 161,
+     "decididos_pela_regra_sem_duvida": 161,
+     "acerto_exato_entre_decididos": 0.329,
+     "membros_da_equipe_reconhecidos_como_membros": "67 de 156",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 48,
+       "fora": 57
+      },
+      "nucleo": {
+       "aliado": 19,
+       "fora": 32
+      },
+      "fora": {
+       "fora": 5
+      }
+     }
+    },
+    "B": {
+     "casos_com_decisao": 161,
+     "decididos_pela_regra_sem_duvida": 126,
+     "acerto_exato_entre_decididos": 0.54,
+     "membros_da_equipe_reconhecidos_como_membros": "97 de 156",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "aliado": 67,
+       "duvida": 14,
+       "fora": 23,
+       "nucleo": 1
+      },
+      "nucleo": {
+       "aliado": 28,
+       "fora": 4,
+       "duvida": 18,
+       "nucleo": 1
+      },
+      "fora": {
+       "aliado": 2,
+       "duvida": 3
+      }
+     }
+    },
+    "R": {
+     "casos_com_decisao": 161,
+     "decididos_pela_regra_sem_duvida": 8,
+     "acerto_exato_entre_decididos": 0.625,
+     "membros_da_equipe_reconhecidos_como_membros": "7 de 156",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 99,
+       "aliado": 4,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 50,
+       "nucleo": 1
+      },
+      "fora": {
+       "duvida": 4,
+       "nucleo": 1
+      }
+     }
+    },
+    "S": {
+     "casos_com_decisao": 161,
+     "decididos_pela_regra_sem_duvida": 8,
+     "acerto_exato_entre_decididos": 0.625,
+     "membros_da_equipe_reconhecidos_como_membros": "7 de 156",
+     "matriz_equipe_x_regra": {
+      "aliado": {
+       "duvida": 99,
+       "aliado": 4,
+       "nucleo": 2
+      },
+      "nucleo": {
+       "duvida": 50,
+       "nucleo": 1
+      },
+      "fora": {
+       "duvida": 4,
+       "nucleo": 1
+      }
+     }
+    }
+   },
+   "nucleo_da_equipe_que_a_regra_A_perde_por_criterio": {
+    "votos >= 80%": 42,
+    "empresa ou doação": 41,
+    "comissão": 37,
+    "projeto alinhado": 32,
+    "frente": 19
+   }
+  }
+ }
+}
