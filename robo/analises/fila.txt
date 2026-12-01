@@ -1,2 +1,2 @@
 bancada_teste_regra.py
-# 2026-11-30 conferência do modo de sugestão
+# 2026-12-01 conferência após novas decisões da triagem
