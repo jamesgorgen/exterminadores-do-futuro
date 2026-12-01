@@ -29,6 +29,9 @@ for k, p in bj['p'].items():
         for b_ in fora_pub: por_bancada['núcleo em bancada não publicada: ' + b_] += 1
         for b_ in segurado: por_bancada['núcleo retido na página (regra sem vínculo público): ' + b_] += 1
     for bid, o in nuc: origem[o] += 1
+    if not any(bid == 'agro' for bid in p['b'] if (dec.get(f'{k}|agro') or {}).get('d') != 'fora'):
+        res['fora do agro: bancadas ' + ', '.join(sorted(p['b']))] += 1
+        res['fora do agro: núcleos em ' + ', '.join(sorted(b_ for b_, _ in nuc))] += 1
 out = {'resumo': dict(res), 'motivos_da_diferenca': dict(por_bancada.most_common()), 'origem_dos_nucleos': dict(origem)}
 txt = json.dumps(out, ensure_ascii=False, indent=1); print(txt)
 os.makedirs('saida', exist_ok=True); open('saida/resultado.json', 'w').write(txt + '\n')
