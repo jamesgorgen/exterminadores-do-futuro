@@ -358,6 +358,12 @@ footer p{max-width:90ch;margin:0 0 6px}
 footer a{color:#fff}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .bal-linha.bal-fora{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+/* Bancadas na ficha do parlamentar (1/12/2026) */
+.banc-perfil{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.banc-perfil a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--sheet)}
+.banc-perfil a:hover{border-color:var(--ink)}
+.banc-perfil a small{font-weight:500;color:var(--ink-3)}
+.banc-perfil .ico-b{width:1.15em;height:1.15em;flex:none}
 </style>
 </head>
 <body>
@@ -408,6 +414,7 @@ footer a{color:#fff}
 
 <script src="pautas.js?v=20261031"></script>
 <script src="avisos.js?v=4"></script>
+<script src="bancadas-icones.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -1035,6 +1042,16 @@ function desenharParlamentares(){
   $('#fa-ordem').addEventListener('change', e => { est.parl.ordem = e.target.value || 'ie'; desenharParlamentares(); });
   if (f.sel && !$('#perfil-dlg').open) desenharPerfil(f.sel);
 }
+// Bancadas temáticas de que o parlamentar faz parte (dados/bancadas.json, só as publicadas), com o ícone de cada uma.
+let bancadasPub = null;
+async function desenharBancadasPerfil(k){
+  if (!bancadasPub) bancadasPub = lerJson('bancadas.json');
+  const d = await bancadasPub, el = $('#perfil-banc'); if (!el || !d) return;
+  const x = (d.p || {})[k]; if (!x) { el.innerHTML = ''; return; }
+  const l = (d.bancadas || []).filter(b => x.b[b.id]);
+  if (!l.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h4>Bancadas</h4><div class="banc-perfil">${l.map(b => `<a href="bancadas.html?bancada=${encodeURIComponent(b.id)}#parlamentares" title="${esc(b.descricao || '')}">${typeof iconeBancada === 'function' ? iconeBancada(b.id) : ''}${esc(b.nome)} <small>${x.b[b.id].cat === 'nucleo' ? 'núcleo' : 'aliado'}</small></a>`).join('')}</div>`;
+}
 async function desenharPerfil(k){
   const p = D.indice[k]; const el = $('#perfil'); if (!p || !el) return;
   const props = D.prop.filter(it => (it.a || []).includes(k));
@@ -1048,6 +1065,7 @@ async function desenharPerfil(k){
       <button type="button" class="btn" data-seguir-parl="${esc(k)}">Acompanhar</button>
 </div>
     <div id="perfil-bio"></div>
+    <div id="perfil-banc"></div>
     <div class="topo">${pautas.map(([id, n]) => `<span class="selo s-pauta">${esc(PAUTA[id] ? PAUTA[id].nome : id)} ${n}</span>`).join(' ')}</div>
     <h4>Projetos com pauta da direita (${fmt(props.length)})</h4>
     ${props.length ? `<div class="grade">${props.slice(0, 6).map(cartaoProp).join('')}</div>${props.length > 6 ? `<p><button type="button" class="btn" data-ver-props="${esc(k)}">Ver todos os ${props.length}</button></p>` : ''}` : '<p class="meta">Nenhum projeto com pauta da direita.</p>'}
@@ -1057,6 +1075,7 @@ async function desenharPerfil(k){
   </div>`;
   desenharRelatorias(k, p);
   desenharBio(k, p);
+  desenharBancadasPerfil(k);
   const dlg = $('#perfil-dlg'); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
   const recentes = D.vot.filter(v => v.disp && v.k === p.c).slice(0, 60);
   const anos = [...new Set(recentes.map(v => String(v.d).slice(0, 4)))];

@@ -192,8 +192,8 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 .carregando{padding:30px 0;color:var(--ink-2)}
 @media (prefers-reduced-motion: no-preference){.barras .b{transition:width .3s ease}}
 
-.cat-nucleo{--cor:var(--night)} .cat-aliado{--cor:var(--g-centro)}
-.selo.nucleo{background:var(--night)} .selo.aliado{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+
+.selo.aliado{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
 .selo.regra{background:transparent;color:var(--ink-3);border:1px solid var(--line);font-weight:600}
 .cartoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:860px){.cartoes{grid-template-columns:1fr}}
@@ -210,6 +210,52 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 .andamento{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink-2);margin:0 0 18px;max-width:80ch}
 .gt .partidos,.gt .grande{display:block}
 .desc-b{font-size:16px;color:var(--ink-2);max-width:75ch;margin:0 0 16px}
+/* Ícones das bancadas e panorama (1/12/2026). Núcleo e aliados: dois tons do verde-azulado da marca, validados nos dois modos. */
+:root{--c-nuc:#0B6E73;--c-ali:#8FC2C4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-nuc:#7CC4C9;--c-ali:#33777B}}
+:root[data-theme="dark"]{--c-nuc:#7CC4C9;--c-ali:#33777B}
+.ico-b{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px}
+#titulo .ico-b{width:.85em;height:.85em;vertical-align:-.08em;margin-right:.18em;color:var(--red)}
+.icos{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
+.icos a{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:6px;color:var(--ink-2);text-decoration:none}
+.icos a.atual{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.icos a:hover{border-color:var(--ink)}
+.panorama{padding-block:30px 8px}
+.panorama .intro{max-width:75ch;color:var(--ink-2)}
+.pgraf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
+@media (max-width:900px){.pgraf{grid-template-columns:1fr}}
+.pgraf .painel.largo{grid-column:1/-1}
+.pgraf h3{font-size:17px;margin:0 0 4px}
+.pgraf .sub-g{font-size:13px;color:var(--ink-3);margin:0 0 12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(5.5em,auto);gap:7px 10px;align-items:center;font-size:13.5px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:13px}.hb .r{grid-column:1/-1;margin-top:6px}.hb>span:empty{display:none}}
+.kpi b{overflow-wrap:anywhere}
+.hb .r{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600}
+.hb a.r:hover{text-decoration:underline}
+.hb .t{position:relative;display:flex;gap:2px;height:18px}
+.hb .s{height:100%;min-width:2px;background:var(--cor)}
+.hb .t .s:last-child{border-radius:0 4px 4px 0}
+.hb .t .s:first-child{border-radius:0}
+.hb .t .s:only-child{border-radius:0 4px 4px 0}
+.hb .v{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;white-space:nowrap}
+.hb .v b{color:var(--ink)}
+.hb .ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink-3);pointer-events:none}
+.cols{display:flex;align-items:flex-end;gap:14px;height:170px;padding:0 4px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.cols .c b{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.cols .c span.s{width:100%;max-width:64px;background:var(--c-nuc);border-radius:4px 4px 0 0;min-height:2px}
+.cols-x{display:flex;gap:14px;padding:6px 4px 0;font-size:12.5px;color:var(--ink-3)}
+.cols-x span{flex:1;text-align:center}
+#dica{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--sheet);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:280px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.tabela-p{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tabela-p th,.tabela-p td{border-top:1px solid var(--line);padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.tabela-p th:first-child,.tabela-p td:first-child{text-align:left}
+details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:pointer;color:var(--red);font-weight:600}
+.cat-nucleo{--cor:var(--c-nuc)} .cat-aliado{--cor:var(--c-ali)}
+.selo.nucleo{background:var(--c-nuc);color:var(--sheet)}
 </style>
 </head>
 <body>
@@ -220,10 +266,35 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
   <p class="lede">Quem defende cada setor no Congresso. Deputados e senadores em exercício que têm interesse econômico no setor e atuam por ele, ou que atuam por ele de forma constante mesmo sem esse interesse.</p>
 </div></header>
 <nav class="secoes" aria-label="Seções"><div class="wrap">
-  <a class="inicio" href="./"><span aria-hidden="true">←</span> Início</a><a href="#composicao">Composição</a><a href="#partidos">Partidos e estados</a><a href="#parlamentares">Parlamentares</a><a href="#metodo">Como foi feito</a>
+  <a class="inicio" href="./"><span aria-hidden="true">←</span> Início</a><a href="#panorama">Panorama</a><a href="#composicao">Composição</a><a href="#partidos">Partidos e estados</a><a href="#parlamentares">Parlamentares</a><a href="#metodo">Como foi feito</a>
 </div></nav>
 
 <main>
+<section id="panorama" class="panorama"><div class="wrap">
+  <h2>Panorama</h2>
+  <p class="intro">As bancadas lado a lado: quantos parlamentares cada uma reúne, quanto pesa a extrema-direita em cada uma e quantos parlamentares estão em mais de uma. O Congresso tem 594 parlamentares em exercício, 513 deputados e 81 senadores.</p>
+  <div class="kpis" id="pkpis"></div>
+  <div class="pgraf">
+    <div class="painel largo">
+      <h3>Tamanho de cada bancada</h3>
+      <p class="sub-g">Parlamentares em exercício no núcleo e entre os aliados. À direita, o total e a parcela dos 594 parlamentares.</p>
+      <div class="leg"><span><i style="background:var(--c-nuc)"></i>Núcleo</span><span><i style="background:var(--c-ali)"></i>Aliados</span></div>
+      <div class="hb" id="gTamanho"></div>
+    </div>
+    <div class="painel">
+      <h3>Peso da extrema-direita</h3>
+      <p class="sub-g">Parcela de parlamentares da extrema-direita em cada bancada. A linha tracejada é a parcela no Congresso como um todo.</p>
+      <div class="hb" id="gExtrema"></div>
+    </div>
+    <div class="painel">
+      <h3>Em quantas bancadas cada parlamentar está</h3>
+      <p class="sub-g">Parlamentares que estão em pelo menos uma bancada, pelo número de bancadas de que fazem parte.</p>
+      <div class="cols" id="gSobre"></div><div class="cols-x" id="gSobreX"></div>
+    </div>
+  </div>
+  <details class="ver-tab"><summary>Ver os números em tabela</summary><div id="tabPan"></div></details>
+</div></section>
+
 <section id="composicao"><div class="wrap">
   <div class="chips" id="chips" role="group" aria-label="Bancada"></div>
   <p class="preparo" id="preparo"></p>
@@ -237,7 +308,8 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 
 <section id="partidos"><div class="wrap">
   <h2>Partidos e estados</h2>
-  <p class="intro">Quantos parlamentares de cada partido e de cada estado estão na bancada. A barra escura é o núcleo; a clara, os aliados.</p>
+  <p class="intro">Quantos parlamentares de cada partido e de cada estado estão na bancada.</p>
+  <div class="leg"><span><i style="background:var(--c-nuc)"></i>Núcleo</span><span><i style="background:var(--c-ali)"></i>Aliados</span></div>
   <div class="blocos">
     <div class="painel"><h4 class="rot" style="margin:0 0 10px">Por partido</h4><div class="barras" id="porPartido"></div></div>
     <div class="painel"><h4 class="rot" style="margin:0 0 10px">Por estado</h4><div class="barras" id="porUf"></div></div>
@@ -276,6 +348,8 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
   <p><a href="./">← Voltar à página inicial</a></p>
 </div></footer>
 
+<div id="dica" role="tooltip" hidden></div>
+<script src="bancadas-icones.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -294,9 +368,9 @@ let D = null, sel = null; const abertos = new Set();
 function membros() { return Object.entries(D.p).filter(([k, p]) => p.b[sel]).map(([k, p]) => ({ k, ...p, x: p.b[sel] })); }
 function desenharTopo() {
   const b = D.bancadas.find(x => x.id === sel), ms = membros();
-  $('#chips').innerHTML = D.bancadas.map(x => `<button class="chip" type="button" data-b="${esc(x.id)}" aria-pressed="${x.id === sel}">${esc(x.nome)}</button>`).join('');
+  $('#chips').innerHTML = D.bancadas.map(x => `<button class="chip" type="button" data-b="${esc(x.id)}" aria-pressed="${x.id === sel}">${iconeBancada(x.id)}${esc(x.nome)}</button>`).join('');
   $('#preparo').textContent = D.em_preparo && D.em_preparo.length ? 'Em preparação: ' + D.em_preparo.join(', ') + '.' : '';
-  $('#titulo').textContent = 'Bancada ' + (TITULO[b.id] || b.nome.toLowerCase());
+  $('#titulo').innerHTML = iconeBancada(b.id) + esc('Bancada ' + (TITULO[b.id] || b.nome.toLowerCase()));
   $('#desc').textContent = b.descricao;
   $('#andamento').hidden = !b.pendentes;
   $('#andamento').textContent = b.pendentes ? `Conferência em andamento: ${fmt(b.pendentes)} casos de dúvida ainda estão sendo examinados pela equipe e não aparecem aqui.` : '';
@@ -324,6 +398,7 @@ function cartao(m) {
   const url = u => /^https:\/\//.test(u || '') ? u : '';
   return `<article class="cartao" style="--cor:var(--g-${esc(m.g || 'sp')})">
     <h3 class="nome"><a href="./?parlamentar=${encodeURIComponent(m.k)}">${esc(m.n)}</a></h3>
+    <div class="icos" aria-label="Bancadas de que faz parte">${D.bancadas.filter(b => m.b[b.id]).map(b => `<a href="?bancada=${esc(b.id)}#parlamentares" data-b="${esc(b.id)}" class="${b.id === sel ? 'atual' : ''}" title="${esc(b.nome)}: ${esc(CAT[m.b[b.id].cat])}" aria-label="${esc(b.nome)}: ${esc(CAT[m.b[b.id].cat])}">${iconeBancada(b.id)}</a>`).join('')}</div>
     <p class="meta">${esc(m.s)}/${esc(m.uf)} · ${CASA[m.c] || ''} <span class="selo ${m.x.cat}">${CAT[m.x.cat]}</span>${m.x.por === 'equipe' ? '<span class="selo regra" title="Enquadramento conferido pela equipe">Conferido pela equipe</span>' : '<span class="selo regra" title="Enquadramento pelas regras, sem dúvida a conferir">Pela regra</span>'}</p>
     <ul class="evs">${m.x.vi ? '<li><span class="d">Vínculo</span><b>Vínculo indireto conferido pela equipe:</b> ligação com o setor por meio de familiares, sócios ou terceiros. Detalhes não publicados por impedimento legal.</li>' : ''}${mostra.map(e => `<li><span class="d">${DIM[e[0]] || ''}</span><b>${esc(e[1])}:</b> ${url(e[3]) ? `<a href="${esc(url(e[3]))}" target="_blank" rel="noopener">${esc(e[2])}</a>` : esc(e[2])}</li>`).join('')}</ul>
     ${ev.length > 4 ? `<button class="mais-ev" type="button" data-k="${esc(m.k)}">${ab ? 'Mostrar menos' : `Ver todas as ${ev.length} evidências`}</button>` : ''}
@@ -336,15 +411,60 @@ function desenharLista() {
   $('#contagem').textContent = `${fmt(l.length)} ${l.length === 1 ? 'parlamentar' : 'parlamentares'}.`;
   $('#lista').innerHTML = l.map(cartao).join('') || '<p class="carregando">Nenhum parlamentar com esses filtros.</p>';
 }
+// ---------------------------------------------------------------- panorama
+const TOTAL = 594;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+function panorama(ind) {
+  const ex = ind ? Object.values(ind.p).filter(p => p.ex) : [];
+  const extremaCong = ex.length ? ex.filter(p => p.cl === 'extrema').length / ex.length : null;
+  const L = D.bancadas.map(b => {
+    const ms = Object.values(D.p).filter(p => p.b[b.id]);
+    const n = ms.filter(p => p.b[b.id].cat === 'nucleo').length, a = ms.length - n;
+    const g = {}; ms.forEach(p => g[p.g || 'sp'] = (g[p.g || 'sp'] || 0) + 1);
+    return { b, n, a, t: ms.length, g, c: ms.filter(p => p.c === 'C').length, s: ms.filter(p => p.c === 'S').length };
+  });
+  const rot = x => `<a class="r" href="?bancada=${esc(x.b.id)}#composicao" data-b="${esc(x.b.id)}">${iconeBancada(x.b.id)}<span>${esc(x.b.nome)}</span></a>`;
+  // tamanho
+  const porT = [...L].sort((p, q) => q.t - p.t), max = Math.max(1, ...L.map(x => x.t));
+  $('#gTamanho').innerHTML = porT.map(x => `${rot(x)}<span class="t">${x.n ? `<span class="s cat-nucleo" style="width:${100 * x.n / max}%" tabindex="0" data-tip="${esc(x.b.nome)}: ${x.n} no núcleo (${pct(x.n, x.t)}% da bancada)"></span>` : ''}${x.a ? `<span class="s cat-aliado" style="width:${100 * x.a / max}%" tabindex="0" data-tip="${esc(x.b.nome)}: ${x.a} aliados (${pct(x.a, x.t)}% da bancada)"></span>` : ''}</span><span class="v"><b>${fmt(x.t)}</b> · ${pct(x.t, TOTAL)}%</span>`).join('');
+  // extrema-direita
+  const porE = [...L].map(x => ({ ...x, e: x.t ? (x.g.extrema || 0) / x.t : 0 })).sort((p, q) => q.e - p.e);
+  const NG = { extrema: 'extrema-direita', direita: 'direita', centro: 'centro', esquerda: 'esquerda', sp: 'sem partido' };
+  const ref = extremaCong != null ? `<span class="ref" style="left:${100 * extremaCong}%" aria-hidden="true"></span>` : '';
+  $('#gExtrema').innerHTML = porE.map(x => `${rot(x)}<span class="t"><span class="s" style="--cor:var(--g-extrema);width:${100 * x.e}%" tabindex="0" data-tip="${esc(x.b.nome)}: ${Object.entries(x.g).sort((p, q) => q[1] - p[1]).map(([g, q]) => `${q} da ${NG[g] || g}`).join(', ')}"></span>${ref}</span><span class="v"><b>${Math.round(100 * x.e)}%</b></span>`).join('')
+    + (extremaCong != null ? `<span></span><span class="v" style="text-align:left;font-size:12.5px">Linha tracejada: ${Math.round(100 * extremaCong)}% no Congresso</span><span></span>` : '');
+  // sobreposição
+  const quantas = Object.values(D.p).map(p => D.bancadas.filter(b => p.b[b.id]).length).filter(n => n > 0);
+  const faixas = [1, 2, 3, 4].map(n => ({ n, rot: n === 4 ? '4 ou mais' : String(n), q: quantas.filter(x => n === 4 ? x >= 4 : x === n).length }));
+  const maxS = Math.max(1, ...faixas.map(f => f.q));
+  $('#gSobre').innerHTML = faixas.map(f => `<div class="c"><b>${fmt(f.q)}</b><span class="s" style="height:${100 * f.q / maxS}%" tabindex="0" data-tip="${fmt(f.q)} parlamentares em ${f.rot} ${f.n === 1 ? 'bancada' : 'bancadas'} (${pct(f.q, quantas.length)}%)"></span></div>`).join('');
+  $('#gSobreX').innerHTML = faixas.map(f => `<span>${f.rot}</span>`).join('');
+  // indicadores
+  const maior = porT[0], dep = Object.values(D.p).filter(p => p.c === 'C' && Object.keys(p.b).length).length, sen = Object.values(D.p).filter(p => p.c === 'S' && Object.keys(p.b).length).length;
+  $('#pkpis').innerHTML = [[fmt(quantas.length), `parlamentares em pelo menos uma bancada (${pct(quantas.length, TOTAL)}% do Congresso)`],
+    [`${pct(dep, 513)}% | ${pct(sen, 81)}%`, 'dos deputados | dos senadores'],
+    [fmt(quantas.filter(x => x >= 2).length), 'estão em duas bancadas ou mais'],
+    [esc(maior.b.nome), `a maior bancada, com ${fmt(maior.t)} parlamentares`]].map(([v, r]) => `<div class="kpi"><b>${v}</b><span>${r}</span></div>`).join('');
+  // tabela
+  $('#tabPan').innerHTML = `<table class="tabela-p"><thead><tr><th>Bancada</th><th>Núcleo</th><th>Aliados</th><th>Total</th><th>% do Congresso</th><th>Deputados</th><th>Senadores</th><th>Extrema-direita</th></tr></thead><tbody>${porT.map(x => `<tr><td>${esc(x.b.nome)}</td><td>${x.n}</td><td>${x.a}</td><td>${x.t}</td><td>${pct(x.t, TOTAL)}%</td><td>${x.c}</td><td>${x.s}</td><td>${pct(x.g.extrema || 0, x.t)}%</td></tr>`).join('')}</tbody></table>`;
+}
+// dica ao passar o mouse ou focar uma barra
+const dica = $('#dica');
+function mostrarDica(el, x, y) { dica.textContent = el.dataset.tip; dica.hidden = false; const w = dica.offsetWidth, h = dica.offsetHeight; dica.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 12)) + 'px'; dica.style.top = Math.max(8, y - h - 12) + 'px'; }
+document.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); if (el) mostrarDica(el, e.clientX, e.clientY); else dica.hidden = true; });
+document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); mostrarDica(el, r.left + r.width / 2, r.top); } });
+document.addEventListener('focusout', () => { dica.hidden = true; });
+
 function escolher(b) { sel = b; abertos.clear(); history.replaceState(null, '', '?bancada=' + encodeURIComponent(b)); desenharTopo(); desenharLista(); }
 document.addEventListener('click', e => {
-  const c = e.target.closest('[data-b]'); if (c) escolher(c.dataset.b);
+  const c = e.target.closest('[data-b]');
+  if (c) { if (c.tagName === 'A') e.preventDefault(); escolher(c.dataset.b); if (c.closest('#panorama, .cartao')) document.getElementById(c.closest('.cartao') ? 'parlamentares' : 'composicao').scrollIntoView({ behavior: 'smooth' }); }
   const m = e.target.closest('.mais-ev'); if (m) { abertos.has(m.dataset.k) ? abertos.delete(m.dataset.k) : abertos.add(m.dataset.k); desenharLista(); }
 });
 let t; $('#busca').addEventListener('input', () => { clearTimeout(t); t = setTimeout(desenharLista, 200); });
 ['#fCat', '#fCasa', '#fGrupo'].forEach(s => $(s).addEventListener('change', desenharLista));
-fetch('dados/bancadas.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
-  D = d; const q = new URLSearchParams(location.search).get('bancada');
+Promise.all([fetch('dados/bancadas.json', { cache: 'no-cache' }).then(r => r.json()), fetch('dados/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ind]) => {
+  D = d; panorama(ind); const q = new URLSearchParams(location.search).get('bancada');
   escolher(D.bancadas.some(b => b.id === q) ? q : D.bancadas[0].id);
 }).catch(() => { $('#lista').innerHTML = '<p class="carregando">Não foi possível carregar os dados.</p>'; });
 </script>
