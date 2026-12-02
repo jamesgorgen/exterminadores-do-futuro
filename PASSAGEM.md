@@ -68,7 +68,7 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 ## Revisão geral de 1/12
 - Corrigidos: aba Balanço e topo da página inicial transbordavam no celular; mapa de emendas passou a carregar só perto da seção; semana do Senado sem votação (API responde 400) virou aviso em `diagnostico.json` (`avisos`), não erro; texto da página de posições; cache do Python fora do repositório (`.gitignore`).
 - Dossiês estaduais: o agendamento de 1/12 não rodou (o GitHub descartou). Rodados à mão em 1/12; o workflow ganhou reservas nos dias 2 e 3, que só geram os PDFs se os do mês não tiverem saído. Rodar à mão: Actions > "Dossiês estaduais em PDF" > Run workflow.
-- Sugestões ainda sem decisão: plano para a nova legislatura (fev/2027); poucas proposições-chave (6); cruzamento das bancadas com as emendas.
+- Sugestões ainda sem decisão: poucas proposições-chave (6); cruzamento das bancadas com as emendas.
 
 ## Entregas da noite de 1/12 (pedidas pelo James)
 - **Nome:** "Observatório da Direita no Congresso" em todas as páginas, e-mails, manifesto, imagens de compartilhamento e marca. Slogan: "O que a direita faz no Legislativo, todos os dias" (trocado de "Congresso" para não repetir o título). Domínio, repositório e Workers mantêm o nome antigo.
@@ -105,6 +105,19 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 - Etapa 1 no ar: `conta.html`, `privacidade.html`, rotas `/api/conta/*` no Worker do comparador; comparação nova só com cadastro (uma por semana por conta). Decisões do James: login só por link no e-mail; IA só para cadastrados; push e e-mail desde o início; cadastro aberto.
 - Pendente do James: habilitar o envio de e-mail do domínio no painel da Cloudflare (Email Service > Email Sending > exterminadores.com.br) e conferir o texto da política de privacidade (encarregado, operadores, transferência internacional).
 - Etapas 2 e 3 no ar em 25/11: acompanhamento de projetos (push e resumo por e-mail, tarefa agendada horária no Worker) e dossiê sob medida de projetos. Sessão renovada a cada uso. Detalhes no LEIA-ME.
+
+## Nova legislatura (plano aprovado em 2/12)
+Decisões do James (2/12): (1) **seletor de legislatura em todas as abas**, abrindo na 58ª, com a 57ª consultável; (2) **reeleitos herdam o enquadramento nas bancadas** (revisão só quando a regra discordar); (3) a página de bancadas mostra **a 58ª desde 1/2/2027**, mesmo incompleta, com aviso; (4) o trabalho de código começa **em dezembro**, escalonado ao longo do mês.
+
+Princípio: uma base só, com a legislatura como dimensão. O que é da pessoa (identificadores, biografia, empresas, vínculos) continua; produção, votos, alinhamento, grupo, bancadas, frentes e relatorias passam a ser contados por legislatura. A 57ª é congelada em 31/1/2027 (marca no repositório e cópia em `dados/leg57/`).
+
+Proposições: pertencem ao autor e à data de protocolo, não à legislatura; as classificações continuam valendo. O robô não codifica os regimentos (art. 105 do RICD, art. 332 do RISF): lê a situação de cada projeto e o põe em um de três estados (segue tramitando; arquivado no fim da legislatura, pode voltar; arquivado definitivamente). Produção da 58ª = protocolados desde 1/2/2027; "em tramitação" = tudo vivo, com a etiqueta "vem da 57ª". Votação de projeto antigo em 2027 conta na 58ª. Avisos da área do usuário para arquivamento, desarquivamento e fim de mandato. Comparador passa a buscar também os projetos vivos da 57ª. Balanço do governo federal por mandato presidencial. Grupos da Câmara pelo partido até o modelo de votos ter votações suficientes na 58ª; ancorar o modelo em direita × esquerda, não em governo × oposição.
+
+Calendário: **dezembro**: configuração central, lista dos eleitos, enquadramento automático dos novatos, marcação de legislatura nos dados, seletor no site, ensaio da cópia fixa. **Janeiro**: triagem dos novatos, biografias, textos de método, ensaio da virada num ramo. **31/1 e 1/2**: congelar a 57ª e ligar a 58ª. **Fevereiro a abril**: desarquivamentos, frentes novas. **Maio em diante**: modelo de votos e critérios com votos de volta.
+
+Feito em 2/12:
+- `legislaturas.json` (raiz) é a fonte única das legislaturas; `robo/legislatura.py` lê dele (`atual()`, `de_data()`, `anterior()`; variável `LEGISLATURA` força um número para ensaios). `robo/frentes_coordenacao.py` e `robo/bancadas.py` deixaram de ter o 57 fixo: usam a legislatura atual e, enquanto a nova tiver menos de 100 frentes registradas, continuam com as da anterior (`provisorio` em `frentes-coordenacao.json`, mostrado na ficha).
+- Análise avulsa `robo/analises/eleitos_2026.py`: eleitos de 2026 (deputados federais, senadores e suplentes) pela consulta de candidatos do TSE no R2, ligados à base pelo CPF ou pelo nome e UF; categorias reeleito, troca de Casa, volta e novato. Saída pública sem CPF no ramo `analises-saida-eleitos_2026`; cópia com CPF no R2 (`legislatura/eleitos_2026.json`) para o enquadramento dos novatos.
 
 ## Pendências do James
 - Critério escrito do núcleo de plataformas, para o método da página de bancadas.

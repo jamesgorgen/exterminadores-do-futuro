@@ -156,14 +156,23 @@ def da_bancada(b, pautas, texto):
 FRENTES = collections.defaultdict(list)   # parlamentar -> [(id, título)]
 def frentes():
     api = 'https://dadosabertos.camara.leg.br/api/v2'
-    lista, pag = [], 1
-    while True:
-        r = requests.get(f'{api}/frentes', params={'idLegislatura': 57, 'itens': 100, 'pagina': pag}, headers={**UA, 'accept': 'application/json'}, timeout=60)
-        r.raise_for_status(); d = r.json().get('dados', [])
-        lista += d
-        if len(d) < 100: break
-        pag += 1
-    log('frentes', len(lista))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import legislatura as LEG
+    def listar(n):
+        lista, pag = [], 1
+        while True:
+            r = requests.get(f'{api}/frentes', params={'idLegislatura': n, 'itens': 100, 'pagina': pag}, headers={**UA, 'accept': 'application/json'}, timeout=60)
+            r.raise_for_status(); d = r.json().get('dados', [])
+            lista += d
+            if len(d) < 100: break
+            pag += 1
+        return lista
+    leg = LEG.atual()
+    lista = listar(leg['n'])
+    # Na virada, as frentes são registradas de novo; até lá valem as da legislatura anterior.
+    if len(lista) < LEG.MINIMO_FRENTES and LEG.anterior(leg):
+        leg = LEG.anterior(leg); lista = listar(leg['n'])
+    log('frentes', len(lista), 'da legislatura', leg['n'])
     alvo = [f for f in lista if any(casa(b['_frentes'], norm(f.get('titulo'))) for b in BAN)]
     for f in alvo:
         for t in range(3):

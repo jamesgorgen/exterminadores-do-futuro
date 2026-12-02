@@ -1069,7 +1069,7 @@ async function desenharFrentesPerfil(k){
   if (!l || !l.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<h4>Coordena ${l.length === 1 ? 'uma frente parlamentar' : fmt(l.length) + ' frentes parlamentares'}</h4>
     <ul class="frentes-perfil">${l.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul>
-    <p class="fonte-frentes">Registro da Câmara dos Deputados, ${esc(String(d.legislatura || 57))}ª legislatura. A ficha mostra só a coordenação, porque quase todo deputado assina dezenas ou centenas de frentes.</p>`;
+    <p class="fonte-frentes">Registro da Câmara dos Deputados, ${esc(String(d.legislatura || 57))}ª legislatura${d.provisorio ? ', enquanto as frentes da legislatura nova são registradas' : ''}. A ficha mostra só a coordenação, porque quase todo deputado assina dezenas ou centenas de frentes.</p>`;
 }
 async function desenharPerfil(k){
   const p = D.indice[k]; const el = $('#perfil'); if (!p || !el) return;

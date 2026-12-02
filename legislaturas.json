@@ -1,0 +1,8 @@
+{
+  "_nota": "Fonte única das legislaturas da plataforma. Robôs (robo/legislatura.py e robo/motor.js) e páginas leem daqui. A legislatura atual é a que contém a data de hoje; a virada para a 58ª é em 1/2/2027. 'minimo_frentes': abaixo disso, as frentes da legislatura nova ainda não foram registradas e vale a anterior.",
+  "legislaturas": [
+    {"n": 57, "inicio": "2023-02-01", "fim": "2027-01-31", "rotulo": "57ª legislatura (2023–2027)", "eleicao": 2022},
+    {"n": 58, "inicio": "2027-02-01", "fim": "2031-01-31", "rotulo": "58ª legislatura (2027–2031)", "eleicao": 2026}
+  ],
+  "minimo_frentes": 100
+}
