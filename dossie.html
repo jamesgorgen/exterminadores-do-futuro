@@ -131,6 +131,7 @@ td .pilha{margin:0;height:10px;min-width:90px}
   th.d{white-space:normal}
 }
 .atualizado{font-size:13px;opacity:.8}
+.icob .ico-b{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:6px;color:var(--ink-2, #3d4a47)}
 </style>
 </head>
 <body>
@@ -145,6 +146,7 @@ td .pilha{margin:0;height:10px;min-width:90px}
 <script src="lib/d3.min.js?v=7.9.0"></script>
 <script src="lib/topojson.min.js?v=3.0.2"></script>
 <script src="atualizado.js?v=1"></script>
+<script src="bancadas-icones.js?v=1"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -184,13 +186,60 @@ const barras = (linhas, fmtv, cor) => { const m = Math.max(...linhas.map(l => l[
 
 const METODO = `<h2>Notas de método</h2><dl class="metodo">
   <dt>Fontes</dt><dd>Dados abertos da Câmara dos Deputados e do Senado Federal (proposições e votações nominais de plenário e comissões, desde fevereiro de 2023), Portal da Transparência (emendas parlamentares individuais de 2023 a 2026) e IBGE (Censo 2022).</dd>
-  <dt>Grupos</dt><dd>Extrema-direita: PL, Novo e Missão. Direita: PP, União Brasil, Republicanos, Podemos e PSD. Centro-direita: Cidadania, Avante, Solidariedade, MDB, PRD, PSDB e DC. Esquerda: PT, PSOL, PCdoB, PSB, PDT, Rede e PV. Essa divisão por partido vale no Senado. Na Câmara, o grupo de cada deputado vem da posição dele nas votações nominais desde 2023, estimada por um modelo estatístico que coloca na mesma escala quem vota parecido. Deputados com menos de 25 votos ficam no grupo do partido. Nas votações, a posição de cada bloco segue os partidos da época.</dd>
+  <dt>Grupos</dt><dd>Extrema-direita: PL, Novo e Missão. Direita: PP, União Brasil, Republicanos, Podemos e PSD. Centro-direita: Cidadania, Avante, Solidariedade, MDB, PRD, PSDB e DC. Esquerda: PT, PSOL, PCdoB, PSB, PDT, Rede e PV. Essa divisão por partido vale no Senado. Na Câmara, o grupo de cada deputado vem da posição dele nas votações nominais desde 2023, estimada por um modelo estatístico que coloca na mesma escala quem vota parecido. Deputados com menos de 25 votos ficam no grupo do partido. Como essa escala mede sobretudo governo contra oposição, deputados de partidos de esquerda ficam sempre na esquerda, e os de partidos de centro ou de direita nunca vão para ela. Nas votações, a posição de cada bloco segue os partidos da época.</dd>
+  <dt>Bancadas temáticas</dt><dd>Parlamentares em exercício ligados a onze setores (agronegócio, segurança e armas, mídia, setor financeiro, saúde privada, educação privada, pauta religiosa, mineração, garimpo e madeira, bets e plataformas digitais). Núcleo é quem tem vínculo direto com o setor (empresas, bens declarados, ocupação ou cargo) e atua por ele; aliado é quem atua pela pauta sem esse vínculo. O enquadramento combina regras automáticas e a conferência da equipe. Parlamentares do PT e do PSOL não são enquadrados. Detalhes em exterminadores.com.br/bancadas.html.</dd>
   <dt>Votações disputadas e índices de alinhamento</dt><dd>A posição de cada bloco numa votação é a da maioria dos seus parlamentares, quando ao menos 60% deles votam no mesmo sentido. A referência do campo do governo é a esquerda, pela mesma regra. Disputadas são as votações em que o bloco e a esquerda se opõem. Cada parlamentar tem dois índices, a porcentagem das votações disputadas pela extrema-direita em que votou como ela e a das disputadas pela direita em que votou como ela, calculados a partir de 10 votações. Parlamentares da centro-direita, da esquerda ou sem partido votam com a direita quando o maior dos dois índices chega a 80% e votam próximo da direita de 60% a 80%.</dd>
   <dt>Pautas e grau</dt><dd>Cada proposição é classificada, a partir da ementa, nas 16 pautas acompanhadas, com o sentido (faz avançar ou vai contra a pauta da direita) e o grau (direita ou extrema-direita). A classificação inicial é feita por inteligência artificial e serve como triagem. Os itens marcados como conferidos foram revisados pela equipe. O grau se refere à proposição, não à pessoa.</dd>
   <dt>Emendas</dt><dd>Valores empenhados em emendas individuais, salvo indicação de valor pago ou recebido. Transferências especiais (Pix) são repassadas a estados e municípios sem finalidade definida. Nas emendas valem os mesmos grupos.</dd>
 </dl>`;
 
 // --------------------------------------------------------------- dossiê do parlamentar
+// Bancadas temáticas publicadas (dados/bancadas.json), para os dossiês.
+let BANC = null;
+const bancadas = () => BANC || (BANC = json('dados/bancadas.json').catch(() => null));
+const CATB = { nucleo: 'Núcleo', aliado: 'Aliado' };
+function secaoBancadasParl(B, k) {
+  const x = B && B.p && B.p[k];
+  const l = x ? (B.bancadas || []).filter(b => x.b[b.id]) : [];
+  if (!l.length) return '';
+  return `<section><h2>Bancadas temáticas</h2>
+    <p class="leve">Setores em que o parlamentar está no núcleo (vínculo direto com o setor e atuação por ele) ou entre os aliados (atuação pela pauta sem esse vínculo). Evidências públicas do próprio parlamentar.</p>
+    <div class="tabela"><table><thead><tr><th>Bancada</th><th>Posição</th><th>Principais evidências</th></tr></thead><tbody>
+    ${l.map(b => { const y = x.b[b.id]; const ev = (y.ev || []).slice(0, 3).map(e => esc(e[1] + (e[2] ? ': ' + e[2] : ''))); if (y.vi) ev.unshift('Vínculo indireto conferido pela equipe (detalhes não publicados por impedimento legal)');
+      return `<tr><td><span class="icob">${typeof iconeBancada === 'function' ? iconeBancada(b.id) : ''}</span>${esc(b.nome)}</td><td>${CATB[y.cat] || ''}${y.por === 'equipe' ? '<br><span class="peq">conferido pela equipe</span>' : ''}</td><td class="peq">${ev.join('<br>') || '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+  </section>`;
+}
+function secaoBancadasUf(B, chaves) {
+  if (!B || !B.p) return '';
+  const linhas = (B.bancadas || []).map(b => {
+    const ms = [...chaves].filter(k => B.p[k] && B.p[k].b[b.id]).map(k => ({ n: B.p[k].n, s: B.p[k].s, cat: B.p[k].b[b.id].cat }));
+    return { b, nuc: ms.filter(m => m.cat === 'nucleo'), ali: ms.filter(m => m.cat === 'aliado') };
+  }).filter(x => x.nuc.length || x.ali.length).sort((a, c) => (c.nuc.length + c.ali.length) - (a.nuc.length + a.ali.length));
+  if (!linhas.length) return '';
+  const nomes = l => l.map(m => `${esc(m.n)} (${esc(m.s || '')})`).join(', ') || '—';
+  const membros = new Set([...chaves].filter(k => B.p[k] && Object.keys(B.p[k].b).length));
+  return `<section class="quebra"><h2>Bancadas temáticas</h2>
+    <p class="leve">${fmt(membros.size)} dos ${fmt(chaves.size)} parlamentares do estado estão em ao menos uma bancada temática. Núcleo: vínculo direto com o setor e atuação por ele; aliados: atuação pela pauta sem esse vínculo.</p>
+    <div class="tabela"><table><thead><tr><th>Bancada</th><th class="d">Núcleo</th><th class="d">Aliados</th><th>Quem está no núcleo</th></tr></thead><tbody>
+    ${linhas.map(x => `<tr><td><span class="icob">${typeof iconeBancada === 'function' ? iconeBancada(x.b.id) : ''}</span>${esc(x.b.nome)}</td><td class="d num">${fmt(x.nuc.length)}</td><td class="d num">${fmt(x.ali.length)}</td><td class="peq">${nomes(x.nuc)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </section>`;
+}
+function secaoBancadasCongresso(B, casa) {
+  if (!B || !B.p) return '';
+  const ok = p => casa === 'T' || p.c === casa;
+  const l = (B.bancadas || []).map(b => { const ms = Object.values(B.p).filter(p => ok(p) && p.b[b.id]); return { b, n: ms.filter(p => p.b[b.id].cat === 'nucleo').length, a: ms.filter(p => p.b[b.id].cat === 'aliado').length, e: ms.filter(p => p.g === 'extrema').length, t: ms.length }; })
+    .filter(x => x.t).sort((a, c) => c.t - a.t);
+  if (!l.length) return '';
+  return `<section class="quebra"><h2>Bancadas temáticas</h2>
+    <p class="leve">Parlamentares em exercício em cada bancada setorial. Núcleo: vínculo direto com o setor e atuação por ele; aliados: atuação pela pauta sem esse vínculo. A última coluna é a parte da extrema-direita, pelo grupo definido pelos votos.</p>
+    <div class="tabela"><table><thead><tr><th>Bancada</th><th class="d">Núcleo</th><th class="d">Aliados</th><th class="d">Total</th><th class="d">Extrema-direita</th></tr></thead><tbody>
+    ${l.map(x => `<tr><td><span class="icob">${typeof iconeBancada === 'function' ? iconeBancada(x.b.id) : ''}</span>${esc(x.b.nome)}</td><td class="d num">${fmt(x.n)}</td><td class="d num">${fmt(x.a)}</td><td class="d num">${fmt(x.t)}</td><td class="d num">${pct(x.e / x.t)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </section>`;
+}
+
 async function dossieParlamentar(k) {
   const [ind, prop, vr, em] = await Promise.all([json('dados/indice.json'), json('dados/proposicoes-direita.json'), json('dados/votacoes-resumo.json'), json('dados/emendas.json').catch(() => null)]);
   const p = ind.p[k]; if (!p) throw new Error('parlamentar não encontrado');
@@ -228,7 +277,7 @@ async function dossieParlamentar(k) {
     <p class="sub">${CARGO[casa]} · ${esc(partido(p))}/${esc(p.uf || '')} · ${CASA[casa]}</p>
     <div class="meta">Gerado em ${hoje}. Período coberto de fevereiro de 2023 a ${hoje.replace(/^\d+ de /, '')}.</div></header>
   <section><h2>Resumo</h2>
-    <p class="leve">Grupo do partido: <b>${CLASSE[p.cl] || 'Sem partido'}</b>.${p.al ? ` Pelos votos, ${p.al === 'alinhado' ? 'vota com a direita (índice de 80% ou mais)' : 'vota próximo da direita (índice de 60% a 80%)'}.` : ''}</p>
+    <p class="leve">Grupo político: <b>${CLASSE[p.cl] || 'Sem partido'}</b>${p.cv ? ', pelos votos' : ', pelo partido'}.${p.al ? ` Nas votações disputadas, ${p.al === 'alinhado' ? 'vota com a direita (índice de 80% ou mais)' : 'vota próximo da direita (índice de 60% a 80%)'}.` : ''}</p>
     <div class="kpis num">
       <div class="kpi"><b>${indTxt(p.ie ?? p.i)}</b><span>índice de alinhamento com a extrema-direita${p.vde ? `, em ${fmt(p.vde)} votações` : ''}</span></div>
       <div class="kpi"><b>${indTxt(p.id)}</b><span>índice de alinhamento com a direita${p.vdd ? `, em ${fmt(p.vdd)} votações` : ''}</span></div>
@@ -242,6 +291,7 @@ async function dossieParlamentar(k) {
       <div class="kpi"><b>${fmt(e.nmun || 0)}</b><span>municípios beneficiados</span></div></div>` : ''}
   </section>`;
 
+  h += secaoBancadasParl(await bancadas(), k);
   h += `<section><h2>Proposições com pauta da direita</h2>
     ${meus.length ? `<p class="leve">Das ${fmt(meus.length)} proposições de autoria ou coautoria classificadas como pauta da direita, ${fmt(ext)} têm grau extrema-direita. A lista mostra até 20, começando pelas de extrema-direita.</p>
     <div class="duas"><div><h3>Pautas mais frequentes</h3>${barras(pp.slice(0, 8).map(([id, n]) => [PAUTA[id] || id, n]), fmt)}</div>
@@ -369,6 +419,8 @@ async function dossieEstado(uf) {
     </tbody></table></div>
   </section>`;
 
+  h += secaoBancadasUf(await bancadas(), chaves);
+
   h += `<section><h2>Proposições com pauta da direita</h2>
     ${props.length ? `<div class="duas"><div><h3>Pautas mais frequentes</h3>${barras(Object.entries(pp).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => [PAUTA[id] || id, n]), fmt)}</div>
       <div><h3>Quem mais apresentou</h3>${barras(ordem.filter(p => p.nd).sort((a, b) => b.nd - a.nd).slice(0, 8).map(p => [p.n, p.nd]), fmt)}</div></div>
@@ -463,6 +515,8 @@ async function dossieBalanco(casa) {
     </div>
     <p class="leve">A média por parlamentar divide os projetos do grupo por todos que passaram por ele desde fevereiro de 2023, inclusive suplentes e quem deixou o mandato. ${temSit ? `A taxa de aprovação considera ${fmt(b.comSit)} projetos com situação conhecida, a maior parte ainda em tramitação, e tende a crescer com o tempo.` : ''} Nas votações, entram ${fmt(b.vot)} votações nominais com resultado de aprovação ou rejeição.</p>
   </section>`;
+
+  h += secaoBancadasCongresso(await bancadas(), casa);
 
   if (temas.length) {
     h += `<section class="quebra"><h2>Os blocos em cada tema</h2>
