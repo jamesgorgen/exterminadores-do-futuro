@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-02T01:18:29.343Z",
+ "gerado": "2026-12-02T01:36:44.011Z",
  "inicio": "2023-02-01",
  "totais": {
   "proposicoes": 29456,
-  "direita": 2720,
-  "extrema": 1823,
+  "direita": 2723,
+  "extrema": 1824,
   "votacoes": 2482,
   "disputadas": 1197,
   "vitorias": 511,
@@ -55,9 +55,9 @@
    "derrotas": 4
   },
   "costumes": {
-   "prop": 301,
-   "extrema": 284,
-   "prop30": 3,
+   "prop": 302,
+   "extrema": 285,
+   "prop30": 4,
    "vot": 37,
    "vitorias": 13,
    "derrotas": 16
@@ -111,17 +111,17 @@
    "derrotas": 4
   },
   "estado": {
-   "prop": 126,
+   "prop": 127,
    "extrema": 62,
-   "prop30": 2,
+   "prop30": 3,
    "vot": 35,
    "vitorias": 10,
    "derrotas": 17
   },
   "privilegios": {
-   "prop": 324,
+   "prop": 325,
    "extrema": 63,
-   "prop30": 3,
+   "prop30": 4,
    "vot": 36,
    "vitorias": 20,
    "derrotas": 5
@@ -573,8 +573,8 @@
  "blocos": {
   "T": {
    "prop": 27073,
-   "pauta": 2720,
-   "pautaExtrema": 1823,
+   "pauta": 2723,
+   "pautaExtrema": 1824,
    "vot": 1620,
    "comSit": 27022,
    "aprovada": 1221,
@@ -604,7 +604,7 @@
    "grupos": {
     "extrema": {
      "prop": 6332,
-     "pauta": 1478,
+     "pauta": 1479,
      "membros": 143,
      "emExercicio": 116,
      "vot": 1594,
@@ -616,7 +616,7 @@
     },
     "direita": {
      "prop": 6465,
-     "pauta": 586,
+     "pauta": 587,
      "membros": 186,
      "emExercicio": 137,
      "vot": 1560,
@@ -628,7 +628,7 @@
     },
     "centro": {
      "prop": 7986,
-     "pauta": 437,
+     "pauta": 438,
      "membros": 249,
      "emExercicio": 198,
      "vot": 1554,
@@ -773,7 +773,7 @@
       "extrema": [
        297,
        15,
-       39
+       40
       ],
       "esquerda": [
        239,
@@ -794,7 +794,7 @@
       "centro": [
        432,
        15,
-       138
+       139
       ],
       "direita": [
        447,
@@ -893,7 +893,7 @@
       "centro": [
        404,
        27,
-       13
+       14
       ],
       "extrema": [
        182,
@@ -2089,7 +2089,7 @@
       "direita": [
        144,
        2,
-       6
+       7
       ],
       "centro": [
        161,
@@ -2580,8 +2580,8 @@
   },
   "C": {
    "prop": 23841,
-   "pauta": 2328,
-   "pautaExtrema": 1553,
+   "pauta": 2331,
+   "pautaExtrema": 1554,
    "vot": 1422,
    "comSit": 23816,
    "aprovada": 867,
@@ -2611,7 +2611,7 @@
    "grupos": {
     "extrema": {
      "prop": 5653,
-     "pauta": 1327,
+     "pauta": 1328,
      "membros": 122,
      "emExercicio": 101,
      "vot": 1396,
@@ -2623,7 +2623,7 @@
     },
     "direita": {
      "prop": 5212,
-     "pauta": 443,
+     "pauta": 444,
      "membros": 142,
      "emExercicio": 103,
      "vot": 1362,
@@ -2635,7 +2635,7 @@
     },
     "centro": {
      "prop": 7545,
-     "pauta": 406,
+     "pauta": 407,
      "membros": 233,
      "emExercicio": 184,
      "vot": 1358,
@@ -2780,7 +2780,7 @@
       "extrema": [
        272,
        10,
-       35
+       36
       ],
       "esquerda": [
        220,
@@ -2801,7 +2801,7 @@
       "centro": [
        391,
        14,
-       126
+       127
       ],
       "esquerda": [
        240,
@@ -2900,7 +2900,7 @@
       "centro": [
        390,
        26,
-       13
+       14
       ],
       "extrema": [
        160,
@@ -3940,7 +3940,7 @@
       "direita": [
        122,
        1,
-       6
+       7
       ],
       "centro": [
        157,
@@ -7630,7 +7630,7 @@
   }
  },
  "recentes": {
-  "proposicoes": 7,
+  "proposicoes": 10,
   "votacoes": 9
  }
 }
