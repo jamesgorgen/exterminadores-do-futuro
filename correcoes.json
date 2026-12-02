@@ -9825,8 +9825,31 @@
       "g": "extrema",
       "m": ""
     },
+    "PL 6027/2026": {
+      "s": "barra",
+      "p": [
+        "plataformas"
+      ],
+      "m": ""
+    },
+    "PL 6028/2026": {
+      "s": "avanca",
+      "p": [
+        "privilegios"
+      ],
+      "g": "direita",
+      "m": ""
+    },
     "PL 6029/2026": {
       "s": ""
+    },
+    "PL 6032/2026": {
+      "s": "avanca",
+      "p": [
+        "costumes"
+      ],
+      "g": "extrema",
+      "m": ""
     },
     "PL 6033/2025": {
       "s": "avanca",
@@ -9834,6 +9857,25 @@
         "armas"
       ],
       "g": "extrema"
+    },
+    "PL 6033/2026": {
+      "s": "barra",
+      "p": [
+        "punitivismo",
+        "costumes"
+      ],
+      "m": ""
+    },
+    "PL 6035/2026": {
+      "s": "avanca",
+      "p": [
+        "estado"
+      ],
+      "g": "direita",
+      "m": ""
+    },
+    "PL 6037/2026": {
+      "s": ""
     },
     "PL 6039/2025": {
       "s": "barra",
