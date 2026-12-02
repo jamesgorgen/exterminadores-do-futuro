@@ -57,6 +57,10 @@ jobs:
           RECLASSIFICAR: ${{ inputs.reclassificar && 'sim' || '' }}
           NODE_OPTIONS: --max-old-space-size=6144
 
+      - name: Gerar os dados abertos (planilhas CSV em dados/abertos)
+        if: always()
+        run: python3 robo/dados_abertos.py || echo "Falhou a geração dos dados abertos; os demais dados seguem."
+
       - name: Gravar os dados no repositório
         if: always()
         run: |

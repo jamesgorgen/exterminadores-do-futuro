@@ -31,6 +31,11 @@ A página (`index.html`) só lê os arquivos da pasta `dados`. Não depende de s
 
 As regras ficam em `pautas.js` (campo `indice`). Mudanças nelas valem a partir da execução seguinte. Mudanças nos grupos exigem uma execução completa, porque a posição do bloco é gravada em cada votação na hora da coleta.
 
+
+## Dados abertos (1/12/2026)
+
+Página `dados-abertos.html` (link "Dados abertos" na página inicial), pedida pelo James. `robo/dados_abertos.py` gera, a partir dos JSON públicos de `dados/`, as planilhas `dados/abertos/parlamentares.csv`, `bancadas.csv`, `proposicoes.csv`, `votacoes.csv` e `emendas.csv`, mais `sobre.json` (data de geração e número de linhas). Roda no workflow "Atualizar dados", depois da coleta; só esse workflow grava a pasta. Nada privado entra: sem R2, sem familiares (só a marca `vinculo_indireto_conferido`). Uso livre com citação da fonte. O dicionário das colunas está na própria página (`ARQ`); ao mudar uma coluna no script, mude também lá.
+
 ## Pautas e grau
 
 São 16 pautas, listadas em `pautas.js` com a descrição do que entra e do que caracteriza a extrema-direita. Para cada projeto e votação, a IA indica
