@@ -118,6 +118,9 @@ Calendário: **dezembro**: configuração central, lista dos eleitos, enquadrame
 Feito em 2/12:
 - `legislaturas.json` (raiz) é a fonte única das legislaturas; `robo/legislatura.py` lê dele (`atual()`, `de_data()`, `anterior()`; variável `LEGISLATURA` força um número para ensaios). `robo/frentes_coordenacao.py` e `robo/bancadas.py` deixaram de ter o 57 fixo: usam a legislatura atual e, enquanto a nova tiver menos de 100 frentes registradas, continuam com as da anterior (`provisorio` em `frentes-coordenacao.json`, mostrado na ficha).
 - Análise avulsa `robo/analises/eleitos_2026.py`: eleitos de 2026 (deputados federais, senadores e suplentes) pela consulta de candidatos do TSE no R2, ligados à base pelo CPF ou pelo nome e UF; categorias reeleito, troca de Casa, volta e novato. Saída pública sem CPF no ramo `analises-saida-eleitos_2026`; cópia com CPF no R2 (`legislatura/eleitos_2026.json`) para o enquadramento dos novatos.
+- Resultado de 2/12 (run 46996689598): 505 deputados e 54 senadores eleitos. Deputados: 298 reeleitos, 198 novatos, 8 que voltam e 1 senador que vai para a Câmara. Senado: 14 senadores reeleitos, 18 deputados que sobem, 1 que volta e 21 novatos. A ligação pelo CPF resolveu quase tudo (só 1 suplente por nome). **Faltam os 8 deputados do Amapá**: na cópia do TSE no R2, as 91 candidaturas do AP estão sem situação (#NULO). Refazer depois do espelho de 18/12 (ou baixar o arquivo de novo); se o TSE continuar sem o AP, buscar na votação por zona.
+
+Etapas seguintes (agendadas): (a) marcar a legislatura nos dados do `coletar.mjs` e no índice e montar o seletor no site; (b) enquadramento automático dos novatos nas bancadas com a Receita e o TSE 2026; (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
 
 ## Pendências do James
 - Critério escrito do núcleo de plataformas, para o método da página de bancadas.
