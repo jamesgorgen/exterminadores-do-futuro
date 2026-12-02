@@ -47,8 +47,8 @@
         "privilegios",
         "soberania"
       ],
-      "g": "extrema",
-      "m": ""
+      "g": "direita",
+      "m": "Derruba a prorrogação do imposto sobre exportação de petróleo bruto"
     },
     "PDL 1005/2026": {
       "s": "avanca",
@@ -180,10 +180,11 @@
     "PDL 1024/2026": {
       "s": "avanca",
       "p": [
+        "instituicoes",
         "religiao"
       ],
-      "g": "direita",
-      "m": ""
+      "g": "extrema",
+      "m": "Derruba a classificação indicativa de desenho bíblico para impor critério religioso à regulação de conteúdo"
     },
     "PDL 1027/2026": {
       "s": "avanca",
@@ -440,8 +441,12 @@
       "m": ""
     },
     "PDL 267/2026": {
-      "s": "",
-      "m": ""
+      "s": "avanca",
+      "m": "Derruba a ficha digital de hóspedes e o compartilhamento de dados com o poder público",
+      "g": "direita",
+      "p": [
+        "estado"
+      ]
     },
     "PDL 269/2026": {
       "s": "barra",
@@ -554,8 +559,12 @@
       "g": "extrema"
     },
     "PDL 352/2026": {
-      "s": "",
-      "m": ""
+      "s": "avanca",
+      "m": "Derruba a proteção ao tambaqui como espécie vulnerável e libera sua captura",
+      "g": "extrema",
+      "p": [
+        "ambiente"
+      ]
     },
     "PDL 355/2026": {
       "s": "",
@@ -612,11 +621,12 @@
       "g": "direita"
     },
     "PDL 389/2026": {
-      "s": "barra",
+      "s": "avanca",
       "p": [
         "privilegios"
       ],
-      "m": ""
+      "m": "Derruba regras do Regime de Tributação Simplificada para importações",
+      "g": "direita"
     },
     "PDL 390/2026": {
       "s": "avanca",
@@ -890,12 +900,13 @@
       "m": ""
     },
     "PDL 845/2025": {
-      "s": "barra",
+      "s": "avanca",
       "p": [
         "educacao",
         "igualdade"
       ],
-      "m": ""
+      "m": "Derruba a Política Nacional de Educação Especial Inclusiva",
+      "g": "extrema"
     },
     "PDL 848/2026": {
       "s": "avanca",
@@ -979,10 +990,11 @@
     "PDL 931/2025": {
       "s": "avanca",
       "p": [
-        "educacao"
+        "educacao",
+        "igualdade"
       ],
-      "g": "direita",
-      "m": ""
+      "g": "extrema",
+      "m": "Derruba a Política Nacional de Educação Especial Inclusiva"
     },
     "PDL 932/2025": {
       "s": "",
@@ -2897,12 +2909,13 @@
       "g": "extrema"
     },
     "PL 1954/2026": {
-      "s": "barra",
+      "s": "avanca",
       "p": [
         "ambiente",
         "privilegios"
       ],
-      "m": ""
+      "m": "Cria regime de garimpo familiar de subsistência na permissão de lavra garimpeira",
+      "g": "direita"
     },
     "PL 196/2026": {
       "s": "avanca",
@@ -4262,9 +4275,10 @@
       "s": "avanca",
       "p": [
         "ambiente",
-        "soberania"
+        "privilegios"
       ],
-      "g": "extrema"
+      "g": "direita",
+      "m": "Cria títulos digitais lastreados em biodiversidade para compensação ambiental e quitação de dívidas"
     },
     "PL 269/2026": {
       "s": "barra",
