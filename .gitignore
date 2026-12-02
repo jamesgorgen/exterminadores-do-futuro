@@ -1,0 +1,3 @@
+# Arquivos de cache do Python, gerados ao rodar os robôs (não vão para o repositório)
+__pycache__/
+*.pyc

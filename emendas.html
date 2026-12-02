@@ -478,10 +478,19 @@ function desenharAnosMapa() {
   const anos = [['todos', '2023 a 2026'], ...(MUN.anos || []).map(a => [a, a === '2026' ? '2026 (parcial)' : a])];
   $('#anosMapa').innerHTML = anos.map(([v, t]) => `<button type="button" class="chip" data-ano-mapa="${v}" aria-pressed="${v === anoMapa}">${t}</button>`).join('');
 }
+function quandoPerto(sel) {
+  return new Promise(ok => {
+    const el = document.querySelector(sel);
+    if (!el || !('IntersectionObserver' in window)) return ok();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: '900px 0px' });
+    io.observe(el);
+  });
+}
 function iniciarMapa() {
   $('#listaUf').innerHTML = '<button type="button" data-escolher-uf="">Brasil</button>' + Object.entries(D.estados).sort((a, b) => a[1].nome.localeCompare(b[1].nome)).map(([uf, x]) => `<button type="button" data-escolher-uf="${uf}">${esc(x.nome)}</button>`).join('');
   desenharEstado(ufAtual);
-  Promise.all([fetch('dados/municipios.topo.json').then(r => r.json()), fetch('dados/emendas-municipios.json', { cache: 'no-cache' }).then(r => r.json())]).then(([t, m]) => {
+  // O mapa dos municípios (cerca de 0,75 MB comprimidos) só é baixado quando o leitor se aproxima da seção.
+  quandoPerto('#estados').then(() => Promise.all([fetch('dados/municipios.topo.json').then(r => r.json()), fetch('dados/emendas-municipios.json', { cache: 'no-cache' }).then(r => r.json())])).then(([t, m]) => {
     TOPO = t; MUN = m; MUN.campos.forEach((c, i) => IX[c] = i);
     FEAT = topojson.feature(TOPO, TOPO.objects[Object.keys(TOPO.objects)[0]]).features;
     // O d3 espera os anéis no sentido horário; polígonos no sentido inverso cobririam o globo inteiro.

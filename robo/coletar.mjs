@@ -884,7 +884,12 @@ async function coletarVotacoesSenado(ini, fim) {
       for (let t = Date.parse(a); t <= Date.parse(b); t += 7 * 86400000) {
         const x = new Date(t).toISOString().slice(0, 10), y = new Date(Math.min(t + 6 * 86400000, Date.parse(b))).toISOString().slice(0, 10);
         const r = await buscar(x, y);
-        if (r.falhou) { erro(`votações Senado ${x} a ${y}`, r.falhou); } else achadas = achadas.concat(r.achadas);
+        if (r.falhou && /\b400\b/.test(String(r.falhou.message || r.falhou))) {
+          // A API do Senado responde 400 quando a semana não tem votação (recesso, período eleitoral, feriados).
+          // Não é falha da coleta: fica registrado à parte, como aviso, para não poluir a lista de erros.
+          (diag.avisos || (diag.avisos = [])).push(`votações Senado ${x} a ${y}: a API respondeu 400, em geral sinal de semana sem votação`);
+          contar('senado_semanas_sem_votacao');
+        } else if (r.falhou) { erro(`votações Senado ${x} a ${y}`, r.falhou); } else achadas = achadas.concat(r.achadas);
       }
       contar('senado_janelas_divididas');
     }
