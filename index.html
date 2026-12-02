@@ -13,13 +13,13 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://exterminadores.com.br/">
 <meta property="og:title" content="Observatório da Direita no Congresso">
-<meta property="og:description" content="O que a direita e a extrema-direita fazem no Congresso, todos os dias. Projetos e votações com dados oficiais da Câmara e do Senado.">
-<meta property="og:image" content="https://exterminadores.com.br/compartilhar.jpg?v=4">
+<meta property="og:description" content="O que a direita e a extrema-direita fazem no Legislativo, todos os dias. Projetos e votações com dados oficiais da Câmara e do Senado.">
+<meta property="og:image" content="https://exterminadores.com.br/compartilhar.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Observatório da Direita no Congresso.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://exterminadores.com.br/compartilhar.jpg?v=4">
+<meta name="twitter:image" content="https://exterminadores.com.br/compartilhar.jpg?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -378,7 +378,7 @@ footer a{color:#fff}
     <a class="acesso-conta no-hero" href="conta.html" title="Entre com o seu e-mail para acompanhar projetos e parlamentares, pedir comparações e gerar dossiês"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c1.2-4.2 4.4-6.3 8-6.3s6.8 2.1 8 6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="rot-conta">Minha área</span></a>
     <div>
     <div class="marca-hero"><svg viewBox="0 290 1000 370" aria-hidden="true" focusable="false"><g fill="#F2F4F1"><path d="M248 598 A100 82 0 0 1 448 598 Z"/><rect x="486" y="330" width="28" height="268"/><rect x="528" y="330" width="28" height="268"/><rect x="486" y="448" width="70" height="18"/><path d="M576 542 A116 54 0 0 0 808 542 Z"/><rect x="236" y="598" width="724" height="30"/></g><g fill="#E3B75B"><circle cx="36" cy="613" r="11" opacity=".24"/><circle cx="78" cy="613" r="15" opacity=".46"/><rect x="110" y="598" width="34" height="30" rx="15" opacity=".72"/><rect x="164" y="598" width="54" height="30" rx="15"/></g></svg><h1>Observatório<br>da Direita<br>no Congresso</h1></div>
-    <p class="slogan">O que a direita faz no Congresso, todos os dias.</p>
+    <p class="slogan">O que a direita faz no Legislativo, todos os dias.</p>
     <p class="lede">Um observatório dos movimentos da direita e da extrema-direita na Câmara dos Deputados e no Senado Federal. Cada projeto apresentado e cada voto, com os dados oficiais das duas Casas, atualizados diariamente.</p>
     </div>
     <figure class="hemiciclo" id="hemiciclo" hidden></figure>
@@ -633,14 +633,14 @@ async function abrirSeguir(lista, limpa){
   $('#seg').innerHTML = '<p>Carregando…</p>'; if (!dlg.open) dlg.showModal();
   try { [info, estado] = await Promise.all([AV.lista(), AV.estado()]); } catch (_) {}
   const lim = (info.limites || {})[tipo] || (parl ? (logado ? 30 : 3) : info.limite);
-  const jaTem = (info.projetos || []).filter(p => /^(dep|sen):/.test(p.k) === parl).length, livres = Math.max(0, lim - jaTem);
+  const jaTem = (info.projetos || []).filter(p => !/^ban:/.test(p.k) && /^(dep|sen):/.test(p.k) === parl).length, livres = Math.max(0, lim - jaTem);
   const precisaPush = !logado && estado !== 'ativo';
   const um = lista.length === 1;
   $('#seg').innerHTML = `<h2 id="seg-tit">Acompanhar ${um ? (parl ? esc(lista[0].n) : 'este projeto') : `estes ${fmt(lista.length)} ${tipo}`}</h2>
     <p class="meta">${parl ? 'Você recebe um aviso a cada atividade legislativa registrada: projetos, requerimentos e emendas apresentados, votos nominais, discursos, mudança de partido e, no Senado, relatorias.' : 'Você recebe um aviso quando houver nova movimentação ou um novo texto, como um substitutivo.'} A plataforma confere a Câmara e o Senado a cada hora.</p>
     ${um ? '' : `<ul>${lista.map(p => `<li>${esc(rotulo(p))}</li>`).join('')}</ul>`}
     <p class="meta">${logado ? `Com cadastro: até ${lim} ${tipo}, com avisos por push e resumo por e-mail.` : `Sem cadastro: até ${lim} ${tipo}, só com avisos neste aparelho. <a href="conta.html">Entre com o seu e-mail</a> para acompanhar até ${parl ? 30 : 100} e receber o resumo por e-mail.`} Você já acompanha ${fmt(jaTem)}.${lista.length > livres ? ` <b>Cabem mais ${fmt(livres)}</b>${lista.length > 1 ? '; os demais ficarão de fora' : ''}.` : ''}</p>
-    ${info.consentimento || (precisaPush && estado !== 'inativo') ? '' : '<label class="ck"><input type="checkbox" id="seg-consente"><span>Concordo que a plataforma guarde a lista dos projetos e parlamentares que eu acompanhar. Sei que essa lista pode indicar os meus interesses políticos e que ela será usada só para me enviar os avisos, nunca compartilhada. Posso apagá-la a qualquer momento na <a href="conta.html#acompanhamento">Minha área</a>. Detalhes na <a href="privacidade.html">política de privacidade</a>.</span></label>'}
+    ${info.consentimento || (precisaPush && estado !== 'inativo') ? '' : '<label class="ck"><input type="checkbox" id="seg-consente"><span>Concordo que a plataforma guarde a lista dos projetos, parlamentares e bancadas que eu acompanhar. Sei que essa lista pode indicar os meus interesses políticos e que ela será usada só para me enviar os avisos, nunca compartilhada. Posso apagá-la a qualquer momento na <a href="conta.html#acompanhamento">Minha área</a>. Detalhes na <a href="privacidade.html">política de privacidade</a>.</span></label>'}
     ${precisaPush ? (estado === 'inativo' ? '<p class="meta">Sem cadastro, os avisos chegam por push. O navegador vai pedir permissão para mostrar notificações.</p>'
       : estado === 'ios-instalar' ? '<p class="meta">No iPhone e no iPad, os avisos só funcionam com o site instalado: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>, abra o ícone do Observatório e escolha por ali o que acompanhar. Outra opção é <a href="conta.html">entrar com o seu e-mail</a> e receber o resumo por e-mail.</p>'
       : estado === 'negado' ? '<p class="meta">As notificações deste site estão bloqueadas no navegador. Libere-as nas configurações do navegador ou <a href="conta.html">entre com o seu e-mail</a> para receber o resumo por e-mail.</p>'

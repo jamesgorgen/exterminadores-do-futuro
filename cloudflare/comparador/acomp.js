@@ -16,13 +16,17 @@
 import { criarParl, novidades, ehParl, PARL } from './parl.js';
 
 const A = 'acomp/';
-const LIM_ANON = 3, LIM_CONTA = 100, LIM_PARL_ANON = 3, LIM_PARL_CONTA = 30;
-// Versão do consentimento: a de 25/11/2026 (2) inclui os parlamentares acompanhados.
-const CONSENT_ACOMP = '2026-11-25.2';
+const LIM_ANON = 3, LIM_CONTA = 100, LIM_PARL_ANON = 3, LIM_PARL_CONTA = 30, LIM_BAN_ANON = 3, LIM_BAN_CONTA = 11;
+// Bancadas temáticas: o robô do site grava as novidades de cada uma; aqui só se compara com o que já foi avisado.
+const ehBan = k => /^ban:/.test(k);
+const tipoDe = k => ehBan(k) ? 'ban' : ehParl(k) ? 'parl' : 'proj';
+const NOVIDADES_BAN = 'https://exterminadores.com.br/dados/bancadas-novidades.json';
+// Versão do consentimento: a de 25/11/2026 (2) inclui os parlamentares acompanhados; a de 1/12/2026, as bancadas.
+const CONSENT_ACOMP = '2026-12-01';
 const consentAtual = c => !!c && String(typeof c === 'string' ? c : c.versao) >= CONSENT_ACOMP;
-const CHAVE = /^(camara:\d{1,9}|senado:\d{1,12}|dep:\d{1,9}|sen:\d{1,9})$/;
-const limite = (k, conta) => ehParl(k) ? (conta ? LIM_PARL_CONTA : LIM_PARL_ANON) : (conta ? LIM_CONTA : LIM_ANON);
-const LIMITES = conta => ({ projetos: conta ? LIM_CONTA : LIM_ANON, parlamentares: conta ? LIM_PARL_CONTA : LIM_PARL_ANON });
+const CHAVE = /^(camara:\d{1,9}|senado:\d{1,12}|dep:\d{1,9}|sen:\d{1,9}|ban:[a-z_]{2,20})$/;
+const limite = (k, conta) => ehBan(k) ? (conta ? LIM_BAN_CONTA : LIM_BAN_ANON) : ehParl(k) ? (conta ? LIM_PARL_CONTA : LIM_PARL_ANON) : (conta ? LIM_CONTA : LIM_ANON);
+const LIMITES = conta => ({ projetos: conta ? LIM_CONTA : LIM_ANON, parlamentares: conta ? LIM_PARL_CONTA : LIM_PARL_ANON, bancadas: conta ? LIM_BAN_CONTA : LIM_BAN_ANON });
 const CAM = 'https://dadosabertos.camara.leg.br/api/v2';
 const SEN = 'https://legis.senado.leg.br/dadosabertos';
 const TIPOS_CAM = new Set(['PRLP', 'PRL', 'PAR', 'PPP', 'SBT', 'SBT-A', 'SBE', 'SBR', 'EMC', 'EMC-A', 'EMP', 'EMR', 'EMS', 'ESB', 'EMA', 'RDF', 'PEP', 'PES', 'EMD']);
@@ -128,7 +132,7 @@ export function criarAcomp(h) {
   async function lista(req, env) {
     const c = req.method === 'POST' ? await corpoDe(req) : {};
     const q = await quem(req, env, c);
-    if (q.u) return json(req, { conta: true, isento: isento(q.u), projetos: q.u.acomp || [], limite: isento(q.u) ? SEM_LIMITE : LIM_CONTA, limites: isento(q.u) ? { projetos: SEM_LIMITE, parlamentares: SEM_LIMITE } : LIMITES(true), email: q.u.avisosEmail !== false, consentimento: consentAtual(q.u.consentimentoAcomp), aparelhos: (q.u.dispositivos || []).length });
+    if (q.u) return json(req, { conta: true, isento: isento(q.u), projetos: q.u.acomp || [], limite: isento(q.u) ? SEM_LIMITE : LIM_CONTA, limites: isento(q.u) ? { projetos: SEM_LIMITE, parlamentares: SEM_LIMITE, bancadas: SEM_LIMITE } : LIMITES(true), email: q.u.avisosEmail !== false, consentimento: consentAtual(q.u.consentimentoAcomp), aparelhos: (q.u.dispositivos || []).length });
     if (q.d) return json(req, { conta: false, projetos: q.d.projetos || [], limite: LIM_ANON, limites: LIMITES(false), email: false, consentimento: consentAtual(q.d.consentimento) });
     return json(req, { conta: false, projetos: [], limite: LIM_ANON, limites: LIMITES(false), email: false, consentimento: false });
   }
@@ -136,10 +140,10 @@ export function criarAcomp(h) {
   async function seguir(req, env) {
     const c = await corpoDe(req);
     const k = String(c.k || ''), t = limpa(c.t, 160);
-    if (!CHAVE.test(k)) return erro(req, ehParl(k) ? 'Parlamentar inválido.' : 'Projeto inválido.');
+    if (!CHAVE.test(k)) return erro(req, ehBan(k) ? 'Bancada inválida.' : ehParl(k) ? 'Parlamentar inválido.' : 'Projeto inválido.');
     const q = await quem(req, env, c);
-    const doTipo = l => l.filter(p => ehParl(p.k) === ehParl(k)).length;
-    const nomeTipo = ehParl(k) ? 'parlamentares' : 'projetos';
+    const doTipo = l => l.filter(p => tipoDe(p.k) === tipoDe(k)).length;
+    const nomeTipo = { ban: 'bancadas', parl: 'parlamentares', proj: 'projetos' }[tipoDe(k)];
     if (q.u) {
       const u = semSessao(q.u);
       if (!consentAtual(u.consentimentoAcomp)) { if (c.consentimento !== true) return erro(req, 'É preciso concordar com o uso da lista do que você acompanha.', 400, { precisaConsentimento: true }); u.consentimentoAcomp = { versao: CONSENT_ACOMP, data: agoraIso() }; }
@@ -294,8 +298,30 @@ export function criarAcomp(h) {
       if (votos.length > 15) lst.push({ tipo: 'voto', texto: `E mais ${votos.length - 15} votos registrados.`, url: atual.url });
       await distribuir(seg, lst.map(e => ({ k, titulo: atual.nome, nome: seg.t || atual.nome, url: e.url || atual.url, tipo: e.tipo, texto: e.texto, data: e.data })));
     }
+    // Bancadas: um arquivo só, gerado uma vez por dia pelo robô do site
+    const bans = entradas.filter(([k]) => ehBan(k));
+    if (bans.length) {
+      let nov = null;
+      try { const r = await fetch(NOVIDADES_BAN + '?t=' + Math.floor(quando / 36e5), { headers: UA }); if (r.ok) nov = await r.json(); } catch (e) { resumo.erros++; console.log('novidades das bancadas:', String(e).slice(0, 200)); }
+      for (const [k, seg] of nov ? bans : []) {
+        const b = (nov.bancadas || {})[k.slice(4)]; if (!b) continue;
+        resumo.bancadas = (resumo.bancadas || 0) + 1;
+        const ke = `${A}estado/${seguro(k)}.json`, antes = await lerJ(env, ke);
+        const ids = (b.itens || []).map(i => i.id);
+        // guarda os vistos das últimas semanas (o arquivo só traz 21 dias)
+        await gravarJ(env, ke, { vistos: [...new Set([...ids, ...((antes && antes.vistos) || [])])].slice(0, 600), verificado: new Date(quando).toISOString() });
+        if (!antes) continue; // primeira leitura: só guarda o estado
+        const vistos = new Set(antes.vistos || []);
+        const novos = (b.itens || []).filter(i => !vistos.has(i.id));
+        if (!novos.length) continue;
+        resumo.eventos += novos.length;
+        const lst = novos.slice(0, 15);
+        if (novos.length > 15) lst.push({ tipo: 'proj', texto: `E mais ${novos.length - 15} novidades na página da bancada.`, url: 'https://exterminadores.com.br/bancadas.html' });
+        await distribuir(seg, lst.map(i => ({ k, titulo: 'Bancada: ' + b.nome, nome: 'Bancada: ' + (seg.t || b.nome), url: i.url, tipo: i.tipo, texto: i.texto, data: i.data })));
+      }
+    }
     for (const [k, seg] of entradas) {
-      if (ehParl(k)) continue;
+      if (ehParl(k) || ehBan(k)) continue;
       resumo.projetos++;
       let atual;
       try { atual = await situacao(k); } catch (e) { resumo.erros++; continue; }
@@ -343,9 +369,11 @@ export function criarAcomp(h) {
         const porProj = new Map(); itens.forEach(i => porProj.set(i.k, [...(porProj.get(i.k) || []), i]));
         const e = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         const saida = `https://comparador-exterminadores.gorgen-james.workers.dev/api/acomp/sair-email?u=${uid}&t=${await tokenSaida(env, uid)}`;
-        const nP = [...porProj.keys()].filter(ehParl).length, nJ = porProj.size - nP;
-        const oque = [nJ ? `${nJ} projeto${nJ > 1 ? 's' : ''}` : '', nP ? `${nP} parlamentar${nP > 1 ? 'es' : ''}` : ''].filter(Boolean).join(' e ');
-        const ordem = [...porProj.values()].sort((a, b) => ehParl(a[0].k) - ehParl(b[0].k));
+        const nP = [...porProj.keys()].filter(ehParl).length, nB = [...porProj.keys()].filter(ehBan).length, nJ = porProj.size - nP - nB;
+        const partes = [nJ ? `${nJ} projeto${nJ > 1 ? 's' : ''}` : '', nP ? `${nP} parlamentar${nP > 1 ? 'es' : ''}` : '', nB ? `${nB} bancada${nB > 1 ? 's' : ''}` : ''].filter(Boolean);
+        const oque = partes.length > 1 ? partes.slice(0, -1).join(', ') + ' e ' + partes.at(-1) : partes[0];
+        const peso = k => ehBan(k) ? 2 : ehParl(k) ? 1 : 0;
+        const ordem = [...porProj.values()].sort((a, b) => peso(a[0].k) - peso(b[0].k));
         const blocos = ordem.map(lst => `<h3 style="font-size:17px;margin:18px 0 4px">${e(lst[0].nome)}</h3><ul style="margin:0;padding-left:18px">${lst.map(i => `<li style="margin:4px 0">${i.tipo === 'versao' ? '<b>Novo texto.</b> ' : ''}${e(i.texto)}${i.url ? ` <a href="${e(i.url)}">ver</a>` : ''}</li>`).join('')}</ul>`).join('');
         const texto = ordem.map(lst => `${lst[0].nome}\n` + lst.map(i => `- ${i.texto} (${i.url})`).join('\n')).join('\n\n');
         try {
@@ -354,7 +382,7 @@ export function criarAcomp(h) {
             text: `Novidades de hoje no que você acompanha no Observatório da Direita no Congresso:\n\n${texto}\n\nGerencie o que você acompanha: https://exterminadores.com.br/conta.html\nParar de receber este resumo: ${saida}`,
             html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1B2523;max-width:600px"><p>Novidades de hoje no que você acompanha no <b>Observatório da Direita no Congresso</b>:</p>${blocos}
 <p style="margin-top:24px"><a href="https://exterminadores.com.br/conta.html#acompanhamento">Gerenciar o que eu acompanho</a></p>
-<p style="font-size:12px;color:#5F6B68">Você recebe este resumo porque acompanha projetos ou parlamentares na sua conta. <a href="${saida}">Parar de receber por e-mail</a>.</p></div>`,
+<p style="font-size:12px;color:#5F6B68">Você recebe este resumo porque acompanha projetos, parlamentares ou bancadas na sua conta. <a href="${saida}">Parar de receber por e-mail</a>.</p></div>`,
             headers: { 'List-Unsubscribe': `<${saida}>` } });
           n++;
         } catch (err) { console.log('resumo por e-mail falhou:', String(err && err.message || err).slice(0, 200)); }

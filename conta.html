@@ -109,10 +109,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </section>
 
   <section id="acompanhamento" class="painel" hidden>
-    <h2>Acompanhamento de projetos e parlamentares</h2>
+    <h2>Acompanhamento de projetos, parlamentares e bancadas</h2>
     <p>Receba um aviso quando um projeto acompanhado tiver nova movimentação (despacho, parecer, inclusão em pauta, votação) ou um novo texto, como um substitutivo. De cada parlamentar acompanhado, você recebe a atividade legislativa registrada: projetos, requerimentos e emendas apresentados, votos nominais, discursos, mudança de partido e, no Senado, relatorias. A plataforma confere a Câmara e o Senado a cada hora.</p>
     <p class="mini" id="ac-limite"></p>
-    <label class="ck" id="ac-consente-box" hidden><input type="checkbox" id="ac-consente"><span>Concordo que a plataforma guarde a lista dos projetos e parlamentares que eu acompanhar. Sei que essa lista pode indicar os meus interesses políticos e que ela será usada só para me enviar os avisos, nunca compartilhada. Posso apagá-la a qualquer momento.</span></label>
+    <label class="ck" id="ac-consente-box" hidden><input type="checkbox" id="ac-consente"><span>Concordo que a plataforma guarde a lista dos projetos, parlamentares e bancadas que eu acompanhar. Sei que essa lista pode indicar os meus interesses políticos e que ela será usada só para me enviar os avisos, nunca compartilhada. Posso apagá-la a qualquer momento.</span></label>
     <h3 style="margin-top:14px">Avisos neste aparelho</h3>
     <p id="ac-push" class="mini"></p>
     <div class="acoes"><button class="btn sec" id="ac-push-btn" hidden></button><button class="btn sec" id="ac-teste" hidden>Enviar um aviso de teste</button></div>
@@ -135,6 +135,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <ul class="lista" id="ac-lista"></ul>
     <h3 style="margin-top:18px">Parlamentares acompanhados</h3>
     <ul class="lista" id="ap-lista"></ul>
+    <h3 style="margin-top:18px">Bancadas acompanhadas</h3>
+    <p class="mini">Avisos de projetos novos do setor e de votações desses projetos, com o voto do núcleo e dos aliados. Escolha a bancada na <a href="bancadas.html">página das bancadas</a>.</p>
+    <ul class="lista" id="ab-lista"></ul>
   </section>
 
   <section id="dossies" class="painel" hidden>
@@ -145,7 +148,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </section>
 </div></main>
 
-<dialog id="dlg-excluir"><h3>Apagar a conta?</h3><p>O seu e-mail, as sessões abertas, os projetos e parlamentares acompanhados e os avisos serão apagados agora. As comparações que você pediu continuam na lista pública, sem nenhuma ligação com você. Não é possível desfazer.</p>
+<dialog id="dlg-excluir"><h3>Apagar a conta?</h3><p>O seu e-mail, as sessões abertas, os projetos, parlamentares e bancadas acompanhados e os avisos serão apagados agora. As comparações que você pediu continuam na lista pública, sem nenhuma ligação com você. Não é possível desfazer.</p>
   <div class="acoes"><button class="btn perigo" id="confirma">Apagar definitivamente</button><button class="btn sec" id="cancela">Cancelar</button></div></dialog>
 
 <footer class="rodape"><div class="wrap">
@@ -219,7 +222,7 @@ $('confirma').addEventListener('click', async () => {
 const AV = window.Avisos;
 const casaDe = k => k.startsWith('senado:') ? '<span class="casa c-sen">Senado</span>' : '<span class="casa c-cam">Câmara</span>';
 const linkDe = k => k.startsWith('camara:') ? `https://www.camara.leg.br/propostas-legislativas/${k.slice(7)}` : '';
-const ehParl = k => /^(dep|sen):/.test(k);
+const ehParl = k => /^(dep|sen):/.test(k), ehBan = k => /^ban:/.test(k);
 const deIndice = c => (c[0] === 'S' ? 'sen:' : 'dep:') + c.slice(1), paraIndice = k => (k.startsWith('sen:') ? 'S' : 'C') + k.slice(4);
 let acInfo = { projetos: [], limite: 3, limites: { projetos: 3, parlamentares: 3 }, conta: false, consentimento: false };
 // Nomes dos parlamentares (dados/indice.json), carregados só quando a pessoa vai escolher um.
@@ -237,15 +240,17 @@ async function desenharAcomp() {
   $('acompanhamento').hidden = false; $('dossies').hidden = false;
   try { acInfo = await AV.lista(); } catch (_) {}
   const est = await AV.estado();
-  const lim = acInfo.limites || { projetos: acInfo.limite, parlamentares: 3 };
-  $('ac-limite').textContent = acInfo.conta ? `Com cadastro: até ${lim.projetos} projetos e ${lim.parlamentares} parlamentares, com avisos por push e por e-mail.` : `Sem cadastro: até ${lim.projetos} projetos e ${lim.parlamentares} parlamentares, só com avisos neste aparelho. Entre com o seu e-mail para acompanhar até 100 projetos e 30 parlamentares e receber o resumo por e-mail.`;
+  const lim = acInfo.limites || { projetos: acInfo.limite, parlamentares: 3 }; lim.bancadas = lim.bancadas || (acInfo.conta ? 11 : 3);
+  $('ac-limite').textContent = acInfo.conta ? `Com cadastro: até ${lim.projetos} projetos, ${lim.parlamentares} parlamentares e ${lim.bancadas} bancadas, com avisos por push e por e-mail.` : `Sem cadastro: até ${lim.projetos} projetos, ${lim.parlamentares} parlamentares e ${lim.bancadas} bancadas, só com avisos neste aparelho. Entre com o seu e-mail para acompanhar até 100 projetos, 30 parlamentares e todas as bancadas e receber o resumo por e-mail.`;
   $('ac-consente-box').hidden = !!acInfo.consentimento;
   $('ac-email-box').hidden = !acInfo.conta; $('ac-email').checked = acInfo.email !== false;
   $('ac-ios').hidden = est !== 'ios-instalar';
   const b = $('ac-push-btn');
   $('ac-push').textContent = { ativo: 'Os avisos estão ativos neste aparelho.', inativo: 'Os avisos estão desligados neste aparelho.', negado: 'As notificações deste site estão bloqueadas no navegador. Para receber avisos, libere-as nas configurações do navegador.', 'sem-suporte': 'Este navegador não recebe avisos por push.', 'ios-instalar': 'Os avisos ainda não estão disponíveis neste aparelho.' }[est];
   b.hidden = !['ativo', 'inativo'].includes(est); $('ac-teste').hidden = est !== 'ativo'; b.textContent = est === 'ativo' ? 'Desligar os avisos neste aparelho' : 'Ativar os avisos neste aparelho'; b.dataset.est = est;
-  const projs = acInfo.projetos.filter(p => !ehParl(p.k)), parls = acInfo.projetos.filter(p => ehParl(p.k));
+  const projs = acInfo.projetos.filter(p => !ehParl(p.k) && !ehBan(p.k)), parls = acInfo.projetos.filter(p => ehParl(p.k)), bans = acInfo.projetos.filter(p => ehBan(p.k));
+  $('ab-lista').innerHTML = bans.length ? bans.map(p => `<li class="proj"><span><b>${esc(p.t || p.k)}</b> <a class="mini" href="bancadas.html?bancada=${esc(p.k.slice(4))}">página ↗</a></span><button class="x" data-deixar="${esc(p.k)}">Deixar de acompanhar</button></li>`).join('')
+    : '<li class="mini">Nenhuma bancada acompanhada ainda.</li>';
   $('ap-lista').innerHTML = parls.length ? parls.map(p => `<li class="proj"><span>${p.k.startsWith('sen:') ? '<span class="casa c-sen">Senado</span>' : '<span class="casa c-cam">Câmara</span>'} <b>${esc(p.t || p.k)}</b> <a class="mini" href="dossie.html?tipo=parlamentar&id=${encodeURIComponent(paraIndice(p.k))}" target="_blank" rel="noopener">dossiê ↗</a></span><button class="x" data-deixar="${esc(p.k)}">Deixar de acompanhar</button></li>`).join('')
     : '<li class="mini">Nenhum parlamentar acompanhado ainda.</li>';
   $('ac-lista').innerHTML = projs.length ? projs.map(p => `<li class="proj"><span>${casaDe(p.k)} <b>${esc(p.t || p.k)}</b>${linkDe(p.k) ? ` <a class="mini" href="${linkDe(p.k)}" target="_blank" rel="noopener">tramitação ↗</a>` : ''}</span><button class="x" data-deixar="${esc(p.k)}">Deixar de acompanhar</button></li>`).join('')
@@ -292,7 +297,7 @@ $('ap-form').addEventListener('submit', async e => {
   } catch (err) { msg('ac-msg', err.message, 'erro'); }
   desenharAcomp();
 });
-for (const id of ['ac-lista', 'ap-lista']) $(id).addEventListener('click', async e => {
+for (const id of ['ac-lista', 'ap-lista', 'ab-lista']) $(id).addEventListener('click', async e => {
   const b = e.target.closest('[data-deixar]'); if (!b) return;
   try { await AV.deixar(b.dataset.deixar); } catch (err) { msg('ac-msg', err.message, 'erro'); }
   desenharAcomp();

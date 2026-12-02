@@ -61,6 +61,10 @@ jobs:
         if: always()
         run: python3 robo/dados_abertos.py || echo "Falhou a geração dos dados abertos; os demais dados seguem."
 
+      - name: Novidades das bancadas (avisos de quem acompanha uma bancada)
+        if: always()
+        run: python3 robo/bancadas_novidades.py || echo "Falhou a geração das novidades das bancadas; os demais dados seguem."
+
       - name: Gravar os dados no repositório
         if: always()
         run: |

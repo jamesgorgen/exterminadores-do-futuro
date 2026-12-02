@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://exterminadores.com.br/bancadas.html">
 <meta property="og:title" content="Bancadas | Observatório da Direita no Congresso">
 <meta property="og:description" content="Quem defende cada setor no Congresso, com as evidências de cada parlamentar.">
-<meta property="og:image" content="https://exterminadores.com.br/compartilhar.jpg?v=4">
+<meta property="og:image" content="https://exterminadores.com.br/compartilhar.jpg?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <title>Bancadas · Observatório da Direita no Congresso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,6 +181,24 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 @media (max-width:560px){.lista-uf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lista-uf button{border:0;background:none;text-align:left;padding:7px 9px;border-radius:5px;cursor:pointer;font-size:14px}
 .lista-uf button:hover,.lista-uf button:focus-visible{background:var(--paper)}
+.seguir-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+.btn-seg{border:1px solid var(--night);background:var(--night);color:#fff;border-radius:6px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn-seg.sec{background:var(--sheet);color:var(--night)}
+.btn-seg[disabled]{opacity:.6;cursor:default}
+.seguir-b .mini,#seg-dlg .mini{font-size:13px;color:var(--ink-2)}
+.novid{margin:6px 0 18px;padding:0;list-style:none;font-size:14.5px}
+.novid li{padding:8px 0;border-top:1px solid var(--line)}
+.novid li:first-child{border-top:0}
+.novid .d{font-size:12.5px;color:var(--ink-2);margin-right:6px;font-variant-numeric:tabular-nums}
+#seg-dlg{border:0;border-radius:8px;padding:22px 24px;width:min(560px,94vw);background:var(--sheet);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#seg-dlg::backdrop{background:rgba(18,59,64,.45)}
+#seg-dlg h2{margin:0 0 8px;font-size:20px}
+#seg-dlg p{font-size:14.5px}
+#seg-dlg .ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
+#seg-dlg .ck input{margin-top:3px}
+#seg-dlg .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#seg-dlg .msg{font-size:14px;min-height:1em}
+#seg-dlg .msg.erro{color:#a3261c}
 .btn-uf{margin-top:14px;border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:7px 12px;font-weight:700;cursor:pointer}
 .pilha{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:6px 0 4px}
 .pilha span{background:var(--cor);min-width:2px}
@@ -303,12 +321,17 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
   <p class="preparo" id="preparo"></p>
   <h2 id="titulo">Composição</h2>
   <p class="desc-b" id="desc"></p>
+  <div class="seguir-b"><button type="button" class="btn-seg" id="seguir">Acompanhar esta bancada</button><span class="mini" id="seguir-info">Avisos de projetos novos do setor e das votações deles, com o voto do núcleo e dos aliados.</span></div>
   <div class="andamento" id="andamento" hidden></div>
   <div class="kpis" id="kpis"></div>
   <h3 style="margin:22px 0 4px">Por grupo político, pelos votos</h3>
   <p class="nota-g">Na Câmara, o grupo vem de como cada deputado vota nas votações nominais; no Senado, do partido. Deputados de partidos de esquerda ficam sempre na esquerda, e os de partidos de centro ou de direita nunca vão para ela. <a href="#metodo">Entenda</a>.</p>
   <div class="grupos" id="grupos"></div>
+  <div id="novidades-b" hidden><h3 style="margin:26px 0 4px">Novidades do setor nas últimas três semanas</h3>
+  <p class="nota-g">Projetos apresentados com temas da bancada e votações nominais deles. É o que chega a quem acompanha a bancada.</p>
+  <ul class="novid" id="novid"></ul></div>
 </div></section>
+<dialog id="seg-dlg" aria-labelledby="seg-tit"><div id="seg"></div></dialog>
 
 <section id="partidos"><div class="wrap">
   <h2>Partidos e estados</h2>
@@ -356,6 +379,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
 <div id="dica" role="tooltip" hidden></div>
 <script src="bancadas-icones.js"></script>
 <script src="atualizado.js?v=1"></script>
+<script src="avisos.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -369,7 +393,7 @@ const DIM = { V: 'Vínculo', A: 'Atuação' };
 const TITULO = { agro: 'do agronegócio', religiosa: 'religiosa', seguranca: 'da segurança e das armas', midia: 'da mídia', mineracao: 'da mineração',
   madeira_garimpo: 'do garimpo e da madeira', financeiro: 'do setor financeiro', saude: 'da saúde privada', educacao: 'da educação privada',
   bets: 'das bets e apostas', plataformas: 'das plataformas digitais' };
-let D = null, sel = null; const abertos = new Set();
+let D = null, sel = null, NOV = null, seguidas = null; const abertos = new Set();
 
 function membros() { return Object.entries(D.p).filter(([k, p]) => p.b[sel]).map(([k, p]) => ({ k, ...p, x: p.b[sel] })); }
 function desenharTopo() {
@@ -398,7 +422,62 @@ function desenharTopo() {
     $(alvo).innerHTML = l.map(([c, v]) => `<span>${esc(c)}</span><span style="display:flex;gap:2px"><span class="b cat-nucleo" style="width:${100 * v.nucleo / max}%;${v.nucleo ? '' : 'min-width:0'}" title="Núcleo: ${v.nucleo}"></span><span class="b cat-aliado" style="width:${100 * v.aliado / max}%;${v.aliado ? '' : 'min-width:0'}" title="Aliados: ${v.aliado}"></span></span><span class="v num">${v.nucleo + v.aliado}</span>`).join('');
   };
   barras('#porPartido', 's'); barras('#porUf', 'uf');
+  desenharNovidades(); botaoSeguir();
 }
+function desenharNovidades() {
+  const it = NOV && NOV.bancadas && NOV.bancadas[sel] ? NOV.bancadas[sel].itens : [];
+  $('#novidades-b').hidden = !it.length;
+  const data = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+  $('#novid').innerHTML = it.slice(0, 8).map(i => `<li><span class="d">${data(i.data)}</span>${esc(i.texto)} <a href="${esc(i.url)}">ver</a></li>`).join('');
+}
+// ---------------------------------------------------------------- acompanhar a bancada (avisos por push ou e-mail)
+async function carregarSeguidas() {
+  if (!window.Avisos) return null;
+  try { const info = await Avisos.lista(); seguidas = info; } catch (_) { seguidas = null; }
+  return seguidas;
+}
+function botaoSeguir() {
+  const b = $('#seguir'); if (!b) return;
+  const ja = seguidas && (seguidas.projetos || []).some(p => p.k === 'ban:' + sel);
+  b.textContent = ja ? 'Você acompanha esta bancada' : 'Acompanhar esta bancada';
+  b.classList.toggle('sec', !!ja); b.disabled = !!ja;
+  $('#seguir-info').innerHTML = ja ? 'Gerencie na <a href="conta.html#acompanhamento">Minha área</a>.' : 'Avisos de projetos novos do setor e das votações deles, com o voto do núcleo e dos aliados.';
+}
+async function abrirSeguir() {
+  const AV = window.Avisos, dlg = $('#seg-dlg'), b = D.bancadas.find(x => x.id === sel);
+  const logado = !!AV.sessao();
+  $('#seg').innerHTML = '<p>Carregando…</p>'; if (!dlg.open) dlg.showModal();
+  let info = { consentimento: false, projetos: [], limites: { bancadas: logado ? 11 : 3 } }, estado = 'sem-suporte';
+  try { [info, estado] = await Promise.all([AV.lista(), AV.estado()]); } catch (_) {}
+  const lim = (info.limites || {}).bancadas || (logado ? 11 : 3);
+  const jaTem = (info.projetos || []).filter(p => /^ban:/.test(p.k)).length, livre = jaTem < lim;
+  const precisaPush = !logado && estado !== 'ativo';
+  $('#seg').innerHTML = `<h2 id="seg-tit">Acompanhar a bancada ${esc(TITULO[b.id] || b.nome)}</h2>
+    <p>Você recebe um aviso quando for apresentado um projeto com temas do setor e quando um projeto desses for a votação nominal, com o resultado e o voto do núcleo e dos aliados. A lista de novidades é atualizada uma vez por dia.</p>
+    <p class="mini">${logado ? `Com cadastro: todas as ${lim} bancadas, com avisos por push e resumo por e-mail.` : `Sem cadastro: até ${lim} bancadas, só com avisos neste aparelho. <a href="conta.html">Entre com o seu e-mail</a> para acompanhar todas e receber o resumo por e-mail.`} Você já acompanha ${jaTem}.</p>
+    ${info.consentimento || (precisaPush && estado !== 'inativo') ? '' : '<label class="ck"><input type="checkbox" id="seg-consente"><span>Concordo que a plataforma guarde a lista dos projetos, parlamentares e bancadas que eu acompanhar. Sei que essa lista pode indicar os meus interesses políticos e que ela será usada só para me enviar os avisos, nunca compartilhada. Posso apagá-la a qualquer momento na <a href="conta.html#acompanhamento">Minha área</a>. Detalhes na <a href="privacidade.html">política de privacidade</a>.</span></label>'}
+    ${precisaPush ? (estado === 'inativo' ? '<p class="mini">Sem cadastro, os avisos chegam por push. O navegador vai pedir permissão para mostrar notificações.</p>'
+      : estado === 'ios-instalar' ? '<p class="mini">No iPhone e no iPad, os avisos só funcionam com o site instalado: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Outra opção é <a href="conta.html">entrar com o seu e-mail</a> e receber o resumo por e-mail.</p>'
+      : estado === 'negado' ? '<p class="mini">As notificações deste site estão bloqueadas no navegador. Libere-as nas configurações ou <a href="conta.html">entre com o seu e-mail</a> para receber o resumo por e-mail.</p>'
+      : '<p class="mini">Este navegador não recebe avisos por push. <a href="conta.html">Entre com o seu e-mail</a> para acompanhar e receber o resumo por e-mail.</p>') : ''}
+    ${livre ? '' : `<p class="msg erro">Você já acompanha ${jaTem} bancadas, o limite ${logado ? 'da conta' : 'sem cadastro'}.</p>`}
+    <p class="msg" id="seg-msg" aria-live="polite"></p>
+    <div class="acoes">${(!precisaPush || estado === 'inativo') && livre ? `<button type="button" class="btn-seg" id="seg-ok">${precisaPush ? 'Ativar os avisos e acompanhar' : 'Acompanhar'}</button>` : ''}<button type="button" class="btn-seg sec" id="seg-fechar">Fechar</button></div>`;
+  $('#seg-fechar').addEventListener('click', () => dlg.close());
+  const ok = $('#seg-ok'); if (!ok) return;
+  ok.addEventListener('click', async () => {
+    const m = $('#seg-msg'), cons = info.consentimento || ($('#seg-consente') && $('#seg-consente').checked);
+    if (!cons) { m.className = 'msg erro'; m.textContent = 'Marque a concordância acima para acompanhar.'; return; }
+    ok.disabled = true; m.className = 'msg'; m.textContent = 'Salvando…';
+    try {
+      if (precisaPush) await AV.ativar(true);
+      await AV.seguir('ban:' + b.id, b.nome, true);
+      m.innerHTML = 'Pronto. Os avisos começam com a próxima novidade do setor. <a href="conta.html#acompanhamento">Ver o que eu acompanho</a>';
+      ok.remove(); await carregarSeguidas(); botaoSeguir();
+    } catch (e) { m.className = 'msg erro'; m.textContent = e.message; ok.disabled = false; }
+  });
+}
+$('#seguir').addEventListener('click', () => abrirSeguir());
 function cartao(m) {
   const ev = m.x.ev || [], ab = abertos.has(m.k), mostra = ab ? ev : ev.slice(0, 4);
   const url = u => /^https:\/\//.test(u || '') ? u : '';
@@ -470,7 +549,9 @@ document.addEventListener('click', e => {
 let t; $('#busca').addEventListener('input', () => { clearTimeout(t); t = setTimeout(desenharLista, 200); });
 ['#fCat', '#fCasa', '#fGrupo'].forEach(s => $(s).addEventListener('change', desenharLista));
 Promise.all([fetch('dados/bancadas.json', { cache: 'no-cache' }).then(r => r.json()), fetch('dados/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ind]) => {
-  D = d; mostrarAtualizacao(d.gerado); panorama(ind); const q = new URLSearchParams(location.search).get('bancada');
+  D = d; mostrarAtualizacao(d.gerado); panorama(ind);
+  fetch('dados/bancadas-novidades.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(n => { NOV = n; desenharNovidades(); }).catch(() => {});
+  carregarSeguidas().then(botaoSeguir); const q = new URLSearchParams(location.search).get('bancada');
   escolher(D.bancadas.some(b => b.id === q) ? q : D.bancadas[0].id);
 }).catch(() => { $('#lista').innerHTML = '<p class="carregando">Não foi possível carregar os dados.</p>'; });
 </script>
