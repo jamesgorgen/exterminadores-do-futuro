@@ -34,7 +34,9 @@ const CONFIGS = (process.env.CONFIGS || 'haiku-antigas,haiku-novas,sonnet-novas,
 const MODELOS = { haiku: 'claude-haiku-5-5', sonnet: 'claude-sonnet-5-5', opus: 'claude-opus-5-5' };
 const saida = {}; const induzidas = {}; let mostrou = false;
 for (const cfg of CONFIGS) {
-  const [m, r] = cfg.split('-'); const res = saida[cfg] = {};
+  // "+proposta" no fim da configuração acrescenta os critérios de robo/grau-proposta.txt, para testar uma mudança antes de adotá-la.
+  const [m, r0] = cfg.split('-'); const [r, comProposta] = r0.split('+'); const res = saida[cfg] = {};
+  const extra = comProposta ? fs.readFileSync(path.join(RAIZ, 'robo/grau-proposta.txt'), 'utf8').trim() : '';
   for (const dobra of [0, 1]) {
     const exemplos = casos.filter(x => x.dobra !== dobra).map(x => `- ${x.k}. ${String(ementa.get(x.k)).slice(0, 260)} => ${descreve(x.k, x.c)}`).join('\n');
     let regras = r === 'novas';
@@ -43,7 +45,7 @@ for (const cfg of CONFIGS) {
       regras = induzidas[dobra];
       if (dobra === 0 && !mostrou) { mostrou = true; console.log('\nREGRAS DEDUZIDAS (dobra 0)\n' + regras + '\n'); }
     }
-    const sistema = instrucoesGrau(r === 'so' ? '' : exemplos, regras);
+    const sistema = instrucoesGrau(r === 'so' ? '' : exemplos, regras, extra);
     const prova = casos.filter(x => x.dobra === dobra);
     const lotes = []; for (let i = 0; i < prova.length; i += 25) lotes.push(prova.slice(i, i + 25));
     for (let i = 0; i < lotes.length; i += 3) await Promise.all(lotes.slice(i, i + 3).map(async l => {

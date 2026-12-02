@@ -1003,7 +1003,7 @@ async function classificarLote(itens) {
 // Segunda etapa, só para o que faz avançar a pauta da direita. Decide o grau com uma instrução dedicada,
 // porque na primeira etapa a cautela ("na dúvida, deixe vazio") puxava tudo para o grau direita.
 const LISTA_GRAUS = PAUTAS.lista.map(p => `- ${p.id} (${p.nome}). ${p.descricao} Extrema-direita quando: ${p.extrema}`).join('\n');
-export function instrucoesGrau(exemplos, regrasNovas = false) {
+export function instrucoesGrau(exemplos, regrasNovas = false, extra = '') {
   return `Você é analista de um observatório da direita e da extrema-direita no Congresso Nacional brasileiro. Todos os itens abaixo já foram identificados como projetos ou votações que fazem avançar a pauta da direita. Para cada um, decida o grau, revise as pautas e diga quanta certeza você tem.
 
 PAUTAS E O QUE CARACTERIZA A EXTREMA-DIREITA EM CADA UMA
@@ -1033,6 +1033,9 @@ ${regrasNovas === true ? `- Estado. É extrema-direita extinguir órgãos, conse
 ` : ''}${typeof regrasNovas === 'string' && regrasNovas ? `
 CRITÉRIOS APRENDIDOS COM AS DECISÕES DA EQUIPE (prevalecem sobre todos os critérios anteriores quando houver conflito)
 ${regrasNovas}
+` : ''}${extra ? `
+CRITÉRIOS COMPLEMENTARES DA EQUIPE (prevalecem sobre todos os anteriores quando houver conflito)
+${extra}
 ` : ''}
 PAUTAS
 - Liste todas as pautas que se aplicam, até três, pelos identificadores acima. Exemplos frequentes de combinação são armas com punitivismo, educação com religião, punitivismo com movimentos, drogas com punitivismo.
