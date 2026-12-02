@@ -47,16 +47,23 @@ z = '/tmp/r2/consulta_cand_2026.zip'
 S3.download_file(B, 'tse/consulta_cand_2026.zip', z)
 CARGOS = {'DEPUTADO FEDERAL': 'deputado', 'SENADOR': 'senador', '1º SUPLENTE': 'suplente1', '2º SUPLENTE': 'suplente2',
           '1O SUPLENTE': 'suplente1', '2O SUPLENTE': 'suplente2'}
-linhas = []
 with zipfile.ZipFile(z) as zf:
     nomes = [n for n in zf.namelist() if n.lower().endswith('.csv')]
-    # Usa o arquivo nacional quando existe; senão, junta os das UFs.
-    nac = [n for n in nomes if 'BRASIL' in n.upper()]
-    for n in (nac or nomes):
+    log('arquivos no zip', nomes)
+    # Lê o nacional e os das UFs: em 2/12 o resultado do Amapá faltava num deles. Fica uma linha por candidatura,
+    # a que tiver situação definida (eleito, suplente, não eleito) em vez de vazia ou #NULO.
+    melhor = {}
+    for n in nomes:
         with zf.open(n) as f:
             for r in csv.DictReader(io.TextIOWrapper(f, encoding='latin-1', errors='ignore'), delimiter=';'):
                 cargo = CARGOS.get((r.get('DS_CARGO') or '').strip().upper())
-                if cargo: linhas.append((cargo, r))
+                if not cargo: continue
+                k = (r.get('SQ_CANDIDATO'), r.get('NR_TURNO'))
+                definida = (r.get('DS_SIT_TOT_TURNO') or '#NULO') not in ('#NULO', '', '#NE')
+                if k not in melhor or (definida and not melhor[k][2]): melhor[k] = (cargo, r, definida)
+    linhas = [(c, r) for c, r, _ in melhor.values()]
+    ap = collections.Counter((r.get('DS_SIT_TOT_TURNO'), r.get('DS_SITUACAO_CANDIDATURA')) for c, r in linhas if c == 'deputado' and r['SG_UF'] == 'AP')
+    log('Amapá, deputado federal (situação no turno, situação da candidatura):', dict(ap))
 log('candidaturas a deputado federal, senador e suplentes', len(linhas))
 
 def eleito(r): return (r.get('DS_SIT_TOT_TURNO') or '').upper().startswith('ELEITO')
