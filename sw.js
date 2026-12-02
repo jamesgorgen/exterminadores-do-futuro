@@ -16,7 +16,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     }
   } catch (_) {}
   if (!avisos.length) {
-    return self.registration.showNotification('Os exterminadores do futuro', { body: 'Há novidades nos projetos que você acompanha.', icon: ICONE, badge: ICONE, data: { url: '/conta.html' } });
+    return self.registration.showNotification('Observatório da Direita no Congresso', { body: 'Há novidades nos projetos que você acompanha.', icon: ICONE, badge: ICONE, data: { url: '/conta.html' } });
   }
   const porProj = new Map();
   for (const a of avisos) porProj.set(a.k, [...(porProj.get(a.k) || []), a]);

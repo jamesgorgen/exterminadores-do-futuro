@@ -74,7 +74,7 @@ async function cotaLivre(usuario, env) {
 const C = 'contas/';
 const CONSENTIMENTO = '2026-11-25';
 const SITE = 'https://exterminadores.com.br';
-const REMETENTE = { email: 'acesso@exterminadores.com.br', name: 'Os exterminadores do futuro' };
+const REMETENTE = { email: 'acesso@exterminadores.com.br', name: 'Observatório da Direita no Congresso' };
 const novoToken = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const lerJ = async (env, k) => { const o = await env.R2.get(k); return o ? o.json() : null; };
 const gravarJ = (env, k, v) => env.R2.put(k, JSON.stringify(v), { httpMetadata: { contentType: 'application/json' } });
@@ -122,10 +122,10 @@ async function pedirLink(req, env) {
   const link = `${SITE}/conta.html#entrar=${token}`;
   try {
     await env.EMAIL.send({
-      to: email, from: REMETENTE, subject: 'Seu link de acesso aos Exterminadores do futuro',
-      text: `Para entrar na sua área no observatório Os exterminadores do futuro, abra este link (vale por 20 minutos e só uma vez):\n\n${link}\n\nSe você não pediu este acesso, ignore esta mensagem.\n\nexterminadores.com.br`,
+      to: email, from: REMETENTE, subject: 'Seu link de acesso ao Observatório da Direita no Congresso',
+      text: `Para entrar na sua área no Observatório da Direita no Congresso, abra este link (vale por 20 minutos e só uma vez):\n\n${link}\n\nSe você não pediu este acesso, ignore esta mensagem.\n\nexterminadores.com.br`,
       html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1B2523;max-width:560px">
-<p>Para entrar na sua área no observatório <b>Os exterminadores do futuro</b>, use o botão abaixo. O link vale por 20 minutos e só uma vez.</p>
+<p>Para entrar na sua área no <b>Observatório da Direita no Congresso</b>, use o botão abaixo. O link vale por 20 minutos e só uma vez.</p>
 <p><a href="${link}" style="display:inline-block;background:#123B40;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:4px">Entrar na minha área</a></p>
 <p style="font-size:13px;color:#5F6B68">Se o botão não funcionar, copie este endereço no navegador:<br>${link}</p>
 <p style="font-size:13px;color:#5F6B68">Se você não pediu este acesso, ignore esta mensagem.</p></div>`,

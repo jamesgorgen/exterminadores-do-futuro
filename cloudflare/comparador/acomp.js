@@ -223,7 +223,7 @@ export function criarAcomp(h) {
     if (d.ultimoTeste && Date.now() - Date.parse(d.ultimoTeste) < 10 * 60e3) return erro(req, 'Já enviamos um aviso de teste há pouco. Tente de novo em alguns minutos.', 429);
     d.ultimoTeste = new Date().toISOString(); await gravarJ(env, kd, d);
     const ka = `${A}avisos/${id}.json`;
-    await gravarJ(env, ka, [...((await lerJ(env, ka)) || []), { k: 'teste', nome: 'Os exterminadores do futuro', titulo: 'Teste', tipo: 'teste', texto: 'Os avisos estão funcionando neste aparelho.', url: '/conta.html#acompanhamento' }].slice(-30));
+    await gravarJ(env, ka, [...((await lerJ(env, ka)) || []), { k: 'teste', nome: 'Observatório da Direita no Congresso', titulo: 'Teste', tipo: 'teste', texto: 'Os avisos estão funcionando neste aparelho.', url: '/conta.html#acompanhamento' }].slice(-30));
     const st = await enviarPush(env, d.endpoint);
     if (st === 404 || st === 410) { await env.R2.delete(kd); await env.R2.delete(ka); return erro(req, 'O navegador desativou esta inscrição. Ative os avisos de novo.', 410); }
     if (st < 300) return json(req, { ok: true, servico: ultimoPush && ultimoPush.servico, status: st });
@@ -349,10 +349,10 @@ export function criarAcomp(h) {
         const blocos = ordem.map(lst => `<h3 style="font-size:17px;margin:18px 0 4px">${e(lst[0].nome)}</h3><ul style="margin:0;padding-left:18px">${lst.map(i => `<li style="margin:4px 0">${i.tipo === 'versao' ? '<b>Novo texto.</b> ' : ''}${e(i.texto)}${i.url ? ` <a href="${e(i.url)}">ver</a>` : ''}</li>`).join('')}</ul>`).join('');
         const texto = ordem.map(lst => `${lst[0].nome}\n` + lst.map(i => `- ${i.texto} (${i.url})`).join('\n')).join('\n\n');
         try {
-          await env.EMAIL.send({ to: u.email, from: { email: 'avisos@exterminadores.com.br', name: 'Os exterminadores do futuro' },
+          await env.EMAIL.send({ to: u.email, from: { email: 'avisos@exterminadores.com.br', name: 'Observatório da Direita no Congresso' },
             subject: `Novidades em ${oque} que você acompanha`,
-            text: `Novidades de hoje no que você acompanha no observatório Os exterminadores do futuro:\n\n${texto}\n\nGerencie o que você acompanha: https://exterminadores.com.br/conta.html\nParar de receber este resumo: ${saida}`,
-            html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1B2523;max-width:600px"><p>Novidades de hoje no que você acompanha no observatório <b>Os exterminadores do futuro</b>:</p>${blocos}
+            text: `Novidades de hoje no que você acompanha no Observatório da Direita no Congresso:\n\n${texto}\n\nGerencie o que você acompanha: https://exterminadores.com.br/conta.html\nParar de receber este resumo: ${saida}`,
+            html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1B2523;max-width:600px"><p>Novidades de hoje no que você acompanha no <b>Observatório da Direita no Congresso</b>:</p>${blocos}
 <p style="margin-top:24px"><a href="https://exterminadores.com.br/conta.html#acompanhamento">Gerenciar o que eu acompanho</a></p>
 <p style="font-size:12px;color:#5F6B68">Você recebe este resumo porque acompanha projetos ou parlamentares na sua conta. <a href="${saida}">Parar de receber por e-mail</a>.</p></div>`,
             headers: { 'List-Unsubscribe': `<${saida}>` } });

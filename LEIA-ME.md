@@ -1,4 +1,6 @@
-# Os exterminadores do futuro — observatório da direita no Congresso
+# Observatório da Direita no Congresso
+
+Antes chamado "Os exterminadores do futuro" (nome trocado em 1/12/2026, por decisão do James). O domínio exterminadores.com.br, o repositório e os Workers mantêm o nome antigo.
 
 O que a direita faz no Congresso, todos os dias. Um observatório dos movimentos da direita e da extrema-direita na Câmara e no Senado, a partir dos projetos apresentados e das votações nominais, com os dados oficiais das duas Casas atualizados diariamente.
 

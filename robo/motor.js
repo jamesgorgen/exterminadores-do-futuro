@@ -1,4 +1,4 @@
-// Motor de busca de "Os exterminadores do futuro".
+// Motor de busca do "Observatório da Direita no Congresso".
 // Consulta as APIs de dados abertos da Câmara e do Senado, filtra por partido
 // e classifica cada proposição nos temas da taxonomia pela ementa.
 // Funciona no navegador (window.Motor) e no Node (module.exports) para testes.

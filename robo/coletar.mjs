@@ -1,4 +1,4 @@
-// Robô de coleta de "Os exterminadores do futuro", observatório da direita no Congresso.
+// Robô de coleta do "Observatório da Direita no Congresso".
 //
 // Roda no GitHub Actions todo dia (.github/workflows/atualizar.yml) e grava os dados em dados/.
 //
