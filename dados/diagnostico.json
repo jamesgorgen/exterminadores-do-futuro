@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-02T01:16:30.288Z",
+ "inicio": "2026-12-02T01:18:29.343Z",
  "modo": "diario",
  "amostras": {
   "camara_deputado": {
@@ -236,6 +236,12 @@
   "rotina_administrativa": 33,
   "votacoes_com_materia_recuperada": 57,
   "votacoes_ligadas_a_materia_principal": 1347,
+  "ia_json_invalido_cortado": 1,
+  "grau_segunda_leitura": 96,
+  "grau_certeza_alta": 27,
+  "grau_duvida_so_de_grau": 75,
+  "grau_para_revisao": 17,
+  "graduados": 69,
   "confirmacoes_em_bloco": 2703,
   "correcoes_aplicadas": 4382,
   "grupo_pelos_votos_piso_centro": 21,
@@ -262,7 +268,7 @@
   "senado_comissao": {
    "url": "https://legis.senado.leg.br/dadosabertos/votacaoComissao/comissao/CAE?dataInicio=20261018&dataFim=20261202",
    "tamanho": 220,
-   "inicio": "{\"VotacoesComissao\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/VotacoesComissaov1.xsd\",\"Metadados\":{\"Versao\":\"01/12/2026 22:10:54\",\"VersaoServico\":\"1\",\"DataVersaoServico\":\"2019-04-17\"}}}"
+   "inicio": "{\"VotacoesComissao\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/VotacoesComissaov1.xsd\",\"Metadados\":{\"Versao\":\"01/12/2026 22:16:52\",\"VersaoServico\":\"1\",\"DataVersaoServico\":\"2019-04-17\"}}}"
   },
   "senado_processo": {
    "url": "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&dataInicioApresentacao=2026-10-18&dataFimApresentacao=2026-10-31",
@@ -307,5 +313,5 @@
    "numeros": []
   }
  },
- "fim": "2026-12-02T01:18:05.947Z"
+ "fim": "2026-12-02T01:24:37.295Z"
 }
