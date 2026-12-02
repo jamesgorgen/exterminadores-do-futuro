@@ -366,6 +366,10 @@ footer a{color:#fff}
 .banc-perfil a:hover{border-color:var(--ink)}
 .banc-perfil a small{font-weight:500;color:var(--ink-3)}
 .banc-perfil .ico-b{width:1.15em;height:1.15em;flex:none}
+.frentes-perfil{list-style:none;margin:4px 0 2px;padding:0;display:grid;gap:4px}
+.frentes-perfil li{font-size:14.5px;line-height:1.4;padding-left:14px;position:relative}
+.fonte-frentes{font-size:13px;color:var(--ink-3);margin:6px 0 12px}
+.frentes-perfil li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -1055,6 +1059,18 @@ async function desenharBancadasPerfil(k){
   if (!l.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<h4>Bancadas</h4><div class="banc-perfil">${l.map(b => `<a href="bancadas.html?bancada=${encodeURIComponent(b.id)}#parlamentares" title="${esc(b.descricao || '')}">${typeof iconeBancada === 'function' ? iconeBancada(b.id) : ''}${esc(b.nome)} <small>${x.b[b.id].cat === 'nucleo' ? 'núcleo' : 'aliado'}</small></a>`).join('')}</div>`;
 }
+// Frentes parlamentares que o deputado coordena (dados/frentes-coordenacao.json, robo/frentes_coordenacao.py).
+// Só a coordenação aparece: a filiação simples é assinada em massa e diz pouco.
+let frentesCoord = null;
+async function desenharFrentesPerfil(k){
+  if (!frentesCoord) frentesCoord = lerJson('frentes-coordenacao.json');
+  const d = await frentesCoord, el = $('#perfil-frentes'); if (!el) return;
+  const l = d && d.p && d.p[k];
+  if (!l || !l.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h4>Coordena ${l.length === 1 ? 'uma frente parlamentar' : fmt(l.length) + ' frentes parlamentares'}</h4>
+    <ul class="frentes-perfil">${l.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p class="fonte-frentes">Registro da Câmara dos Deputados, ${esc(String(d.legislatura || 57))}ª legislatura. A ficha mostra só a coordenação, porque quase todo deputado assina dezenas ou centenas de frentes.</p>`;
+}
 async function desenharPerfil(k){
   const p = D.indice[k]; const el = $('#perfil'); if (!p || !el) return;
   const props = D.prop.filter(it => (it.a || []).includes(k));
@@ -1069,6 +1085,7 @@ async function desenharPerfil(k){
 </div>
     <div id="perfil-bio"></div>
     <div id="perfil-banc"></div>
+    <div id="perfil-frentes"></div>
     <div class="topo">${pautas.map(([id, n]) => `<span class="selo s-pauta">${esc(PAUTA[id] ? PAUTA[id].nome : id)} ${n}</span>`).join(' ')}</div>
     <h4>Projetos com pauta da direita (${fmt(props.length)})</h4>
     ${props.length ? `<div class="grade">${props.slice(0, 6).map(cartaoProp).join('')}</div>${props.length > 6 ? `<p><button type="button" class="btn" data-ver-props="${esc(k)}">Ver todos os ${props.length}</button></p>` : ''}` : '<p class="meta">Nenhum projeto com pauta da direita.</p>'}
@@ -1079,6 +1096,7 @@ async function desenharPerfil(k){
   desenharRelatorias(k, p);
   desenharBio(k, p);
   desenharBancadasPerfil(k);
+  desenharFrentesPerfil(k);
   const dlg = $('#perfil-dlg'); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
   const recentes = D.vot.filter(v => v.disp && v.k === p.c).slice(0, 60);
   const anos = [...new Set(recentes.map(v => String(v.d).slice(0, 4)))];

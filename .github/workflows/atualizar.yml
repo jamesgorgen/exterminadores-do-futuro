@@ -65,6 +65,10 @@ jobs:
         if: always()
         run: python3 robo/bancadas_novidades.py || echo "Falhou a geração das novidades das bancadas; os demais dados seguem."
 
+      - name: Frentes parlamentares coordenadas por cada deputado (ficha do parlamentar)
+        if: always()
+        run: python3 robo/frentes_coordenacao.py || echo "Falhou a coleta das frentes; fica o arquivo anterior."
+
       - name: Gravar os dados no repositório
         if: always()
         run: |
