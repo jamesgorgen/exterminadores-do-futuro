@@ -56,6 +56,7 @@ footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 circle.pt{cursor:pointer}
 circle.pt:hover,circle.pt:focus{stroke:var(--ink);stroke-width:1.5}
+.atualizado{font-size:13px;opacity:.8;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -63,11 +64,13 @@ circle.pt:hover,circle.pt:focus{stroke:var(--ink);stroke-width:1.5}
 <main class="wrap">
   <h1>Onde cada parlamentar está, pelos próprios votos</h1>
   <p class="lede">Na Câmara dos Deputados, o observatório classifica cada deputado pelos próprios votos, não pelo partido. Um modelo estatístico coloca todos numa mesma escala, da esquerda para a direita, a partir das votações nominais desde 2023, de modo que quem vota parecido fica perto. A escala é dividida nos quatro grupos onde os votos se concentram, e o cálculo é refeito toda segunda-feira. No Senado, o site usa o grupo do partido, e a escala aparece aqui só como comparação.</p>
+  <p class="atualizado" id="atualizado" hidden></p>
   <div class="ctrl"><select id="casa" aria-label="Casa"><option value="C">Câmara dos Deputados</option><option value="S">Senado Federal</option></select></div>
   <div id="conteudo"><p>Carregando…</p></div>
   <footer>Método. Modelo de pontos ideais em duas dimensões, ajustado por máxima verossimilhança com penalização, separadamente em cada Casa, sobre as votações nominais de plenário e comissões em que a minoria teve pelo menos 2,5% dos votos. Entram parlamentares com pelo menos 25 votos sim ou não. A primeira dimensão foi orientada com o PL à direita e normalizada para que 95% dos parlamentares fiquem entre -1 e 1. Os cortes entre os quatro grupos ficam no meio do caminho entre os centros das quatro concentrações de parlamentares em exercício, calculadas por agrupamento (k-médias). Referências: Zucco e Lauderdale (2011), sobre a estimação de posições a partir de votações no Congresso brasileiro. No site, o grupo de cada deputado segue a primeira dimensão, com duas correções, porque ela mede sobretudo governo contra oposição: deputados de partidos de esquerda ficam sempre na esquerda, e os de partidos de centro-direita, direita ou extrema-direita nunca vão para a esquerda (ficam na centro-direita). Os gráficos desta página mostram as posições sem as correções.</footer>
 </main>
 <div class="dica" id="dica" role="tooltip"></div>
+<script src="atualizado.js?v=1"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -201,7 +204,7 @@ function desenhar() {
 }
 
 Promise.all([fetch('dados/indice.json').then(r => r.json()), fetch('dados/posicoes.json', { cache: 'no-cache' }).then(r => r.json())])
-  .then(([i, p]) => { IND = i.p; POS = p; desenhar(); $('#casa').addEventListener('change', desenhar); })
+  .then(([i, p]) => { IND = i.p; POS = p; mostrarAtualizacao(p.gerado, '#atualizado', 'Posições calculadas em'); desenhar(); $('#casa').addEventListener('change', desenhar); })
   .catch(e => { $('#conteudo').innerHTML = `<p>Não foi possível carregar os dados (${esc(e.message)}).</p>`; });
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0442ff160c604457a59372125331648a"}'></script>

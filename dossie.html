@@ -130,6 +130,7 @@ td .pilha{margin:0;height:10px;min-width:90px}
   th{letter-spacing:0;white-space:normal}
   th.d{white-space:normal}
 }
+.atualizado{font-size:13px;opacity:.8}
 </style>
 </head>
 <body>
@@ -143,6 +144,7 @@ td .pilha{margin:0;height:10px;min-width:90px}
 <script src="pautas.js?v=20261031"></script>
 <script src="lib/d3.min.js?v=7.9.0"></script>
 <script src="lib/topojson.min.js?v=3.0.2"></script>
+<script src="atualizado.js?v=1"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -493,7 +495,7 @@ async function escolher() {
   const ind = await json('dados/indice.json');
   const ps = Object.entries(ind.p).filter(([, p]) => p.vd || p.np).sort((a, b) => a[1].n.localeCompare(b[1].n));
   $('#folha').innerHTML = `<header class="cab"><img class="marca" src="imagens/simbolo-dossie.svg" alt=""><div class="tipo">Dossiês</div><h1>Gerar um dossiê</h1>
-    <p class="sub">Documentos prontos para imprimir ou salvar em PDF, com proposições, votações e emendas parlamentares.</p></header>
+    <p class="sub">Documentos prontos para imprimir ou salvar em PDF, com proposições, votações e emendas parlamentares.</p><p class="sub atualizado" id="atualizado" hidden></p></header>
     <div class="escolha">
       <form class="cartao" id="fParl"><h2>Dossiê parlamentar</h2><p class="leve">Classificação, índice de alinhamento, proposições com pauta da direita, votações disputadas e emendas de um deputado ou senador.</p>
         <label for="nomeParl" class="peq">Nome do parlamentar</label><input id="nomeParl" list="listaParl" autocomplete="off" placeholder="Digite o nome">
@@ -514,6 +516,7 @@ async function escolher() {
     <p class="leve">Análises de votações e temas específicos, preparadas pela equipe.</p>
     <div class="escolha">${ESPECIAIS.map(d => `<div class="cartao"><div class="tipo">${esc(d.tema)}</div><h2 style="margin-top:4px">${esc(d.titulo)}</h2><p class="leve">${esc(d.resumo)}</p>
         <p class="peq">${esc(d.versao)}</p><p><a class="btn-esp" href="${d.pagina}">Ler o dossiê</a> <a class="btn-esp claro" href="${d.pdf}" download>Baixar PDF</a></p></div>`).join('')}</div>`;
+  json('dados/resumo.json').then(r => mostrarAtualizacao(r && r.gerado)).catch(() => {});
   const linkPdf = () => { $('#pdfUf').href = `https://github.com/jamesgorgen/exterminadores-do-futuro/releases/latest/download/Dossie-${$('#selUf').value}.pdf`; };
   $('#selUf').addEventListener('change', linkPdf); linkPdf();
   const porRotulo = new Map(ps.map(([k, p]) => [`${p.n} (${partido(p)}-${p.uf || ''})`, k]));

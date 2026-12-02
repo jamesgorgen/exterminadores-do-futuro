@@ -257,6 +257,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:pointer;color:var(--red);font-weight:600}
 .cat-nucleo{--cor:var(--c-nuc)} .cat-aliado{--cor:var(--c-ali)}
 .selo.nucleo{background:var(--c-nuc);color:var(--sheet)}
+.atualizado{font-size:13px;opacity:.8;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -265,6 +266,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
   <a class="marca" href="./"><img src="imagens/simbolo.svg" alt="" width="28" height="28" style="vertical-align:-7px;margin-right:8px;border-radius:6px">Observatório da Direita no Congresso</a>
   <h1>Bancadas</h1>
   <p class="lede">Quem defende cada setor no Congresso. Deputados e senadores em exercício que têm interesse econômico no setor e atuam por ele, ou que atuam por ele de forma constante mesmo sem esse interesse.</p>
+  <p class="atualizado" id="atualizado" hidden></p>
 </div></header>
 <nav class="secoes" aria-label="Seções"><div class="wrap">
   <a class="inicio" href="./"><span aria-hidden="true">←</span> Início</a><a href="#panorama">Panorama</a><a href="#composicao">Composição</a><a href="#partidos">Partidos e estados</a><a href="#parlamentares">Parlamentares</a><a href="#metodo">Como foi feito</a>
@@ -353,6 +355,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
 
 <div id="dica" role="tooltip" hidden></div>
 <script src="bancadas-icones.js"></script>
+<script src="atualizado.js?v=1"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -467,7 +470,7 @@ document.addEventListener('click', e => {
 let t; $('#busca').addEventListener('input', () => { clearTimeout(t); t = setTimeout(desenharLista, 200); });
 ['#fCat', '#fCasa', '#fGrupo'].forEach(s => $(s).addEventListener('change', desenharLista));
 Promise.all([fetch('dados/bancadas.json', { cache: 'no-cache' }).then(r => r.json()), fetch('dados/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ind]) => {
-  D = d; panorama(ind); const q = new URLSearchParams(location.search).get('bancada');
+  D = d; mostrarAtualizacao(d.gerado); panorama(ind); const q = new URLSearchParams(location.search).get('bancada');
   escolher(D.bancadas.some(b => b.id === q) ? q : D.bancadas[0].id);
 }).catch(() => { $('#lista').innerHTML = '<p class="carregando">Não foi possível carregar os dados.</p>'; });
 </script>

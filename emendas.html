@@ -193,6 +193,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 .metodo li{margin:6px 0}
 .carregando{padding:30px 0;color:var(--ink-2)}
 @media (prefers-reduced-motion: no-preference){.barras .b{transition:width .3s ease}}
+.atualizado{font-size:13px;opacity:.8;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -201,6 +202,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
   <a class="marca" href="./"><img src="imagens/simbolo.svg" alt="" width="28" height="28" style="vertical-align:-7px;margin-right:8px;border-radius:6px">Observatório da Direita no Congresso</a>
   <h1>Emendas parlamentares</h1>
   <p class="lede">Para onde deputados e senadores da direita e da extrema-direita mandam o dinheiro das emendas individuais ao Orçamento. Valores empenhados de 2023 a 2026, com os dados do Portal da Transparência.</p>
+  <p class="atualizado" id="atualizado" hidden></p>
 </div></header>
 <nav class="secoes" aria-label="Seções"><div class="wrap">
   <a class="inicio" href="./"><span aria-hidden="true">←</span> Início</a><a href="#perfil-gasto">Para onde vai o dinheiro</a><a href="#pautas">Por área</a><a href="#estados">Por estado</a><a href="#parlamentares">Por parlamentar</a><a href="#metodo">Como foi feito</a><a href="bancadas.html">Bancadas</a><a href="dossie.html">Dossiês para imprimir</a>
@@ -289,6 +291,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
 
 <script src="lib/d3.min.js?v=7.9.0"></script>
 <script src="lib/topojson.min.js?v=3.0.2"></script>
+<script src="atualizado.js?v=1"></script>
 <script>
 'use strict';
 const NOME_PAUTA = { punitivismo: 'Punitivismo e militarização', drogas: 'Política de drogas', privilegios: 'Privilégios econômicos', religiao: 'Religião e Estado', igualdade: 'Igualdade e direitos' };
@@ -578,6 +581,7 @@ $('#busca').addEventListener('input', () => {
   if (exato) desenharPerfil(exato.k); else desenharRanking();
 });
 fetch('dados/emendas.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('arquivo de emendas indisponível'); return r.json(); }).then(d => {
+  mostrarAtualizacao(d.gerado);
   D = d;
   $('#fGrupo').innerHTML = '<option value="">Todos os grupos</option>' + D.ordem.map(g => `<option value="${g}">${esc(D.grupos[g].nome)}</option>`).join('');
   $('#fGrupo').value = 'extrema';

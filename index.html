@@ -530,7 +530,7 @@ function desenharFaixa(){
     <p><b>${fmt(r.totais.extrema)}</b>deles de extrema-direita</p>
     <p><b>${fmt(r.totais.disputadas)}</b>votações em que direita e esquerda se opuseram</p>${r.totais.vitoriasE != null ? `
     <p><b>${fmt(r.totais.vitoriasE)}</b>vitórias da extrema-direita sobre a esquerda</p>` : ''}</div>
-    <p class="atual">Dados atualizados em ${g.toLocaleDateString('pt-BR')} às ${g.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.</p>`;
+    <p class="atual">Dados atualizados em ${g.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} às ${g.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })} (horário de Brasília).</p>`;
   desenharHemiciclo(r.totais.grupos, r.totais.emExercicio);
 }
 
