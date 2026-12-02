@@ -1,4 +1,4 @@
-# Passagem de sessão (17/11/2026, com acréscimos de 21/11 e 24/11)
+# Passagem de sessão (17/11/2026, com acréscimos de 21/11, 24/11, 26/11 e 1/12)
 
 Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no arquivo PASSAGEM.md da área de arquivos do projeto no Claude.
 
@@ -12,7 +12,7 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 - **Biografias** (`robo/biografias.mjs`, só Haiku, toda segunda). 750 de 751 prontas. Revisão em `revisao-biografias.html` com botão Aprovar; correções em `biografias-correcoes.json`.
 - **Ficha do parlamentar** em janela que fecha sem perder a lista.
 - **Aba Balanço** (produção da direita e da extrema-direita sobre o total, situação das proposições, temas) e **Dossiê do Congresso** na aba Dossiês. Situações em `dados/situacoes.json` (robô diário).
-- **Grupos pelas votações** (caminho 3). Câmara pelo modelo de pontos ideais (`robo/posicoes.py`, toda segunda; página `posicoes.html`); Senado pelo partido. Totais em exercício: extrema 120, direita 227, centro 126, esquerda 120, sem partido 1.
+- **Grupos pelas votações** (caminho 3). Câmara pelo modelo de pontos ideais (`robo/posicoes.py`, toda segunda; página `posicoes.html`); Senado pelo partido. Totais em exercício em 1/12, depois das duas correções descritas em "Grupos políticos" abaixo: extrema 116, direita 137, centro-direita 198, esquerda 142, sem partido 1.
 - Retiradas as menções aos "Cadernos do Futuro" (usar temas ou assuntos). Seletores corrigidos no celular.
 - **Identidade visual** conceito D (Congresso com a linha pontilhada chegando). Arquivos em `imagens/`.
 - **Posts para o Instagram** (apresentação, posições, proposições, emendas). O card de emendas do primeiro post tem números antigos (R$ 52,5 bi, 62%, R$ 84,7 bi; atuais R$ 50,5 bi, 59%, R$ 85,4 bi).
@@ -47,7 +47,28 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 - 21/11, noite: (1) 529 votações da Câmara sem matéria recuperadas pela API (a urgência do PL 2630/2020, de 25/04/2023, estava sem matéria e sem classificação); (2) votações-chave do site: PL 2630/2020 e PL 2338/2023 (este sem votação nominal até agora); (3) decisões da equipe mantidas quando a regra deixa de apontar a pessoa (6 casos na bancada de plataformas, que passa a 55); (4) aba "Votam com a bancada" na triagem. Decidido pelo James: urgências valem como votações-chave das bancadas quando o projeto não teve votação de mérito, e o mínimo caiu para 2; marcadas em plataformas as urgências do PL 2630 e do PL 4675 (voto esperado: não), pela análise `bancada_marcar_chave.py`. Ocupação do TSE não serve para influenciadores (lista fechada, sem a categoria).
 - 22/11, madrugada: com as urgências como votações-chave e o voto pela classificação da matéria, a bancada de plataformas ganhou 102 casos novos para triagem; 36 deputados votam com a pauta sem pertencer à bancada. Votações do tema plataformas com classificação a revisar: PL 2088/2023 (clima), PL 4709/2025 (golpe do falso advogado), PL 1329/2024, PL 3630/2025 e PL 3821/2024. A API da Câmara recusou conexões do GitHub numa execução das bancadas (cancelada por tempo); a seguinte passou.
 - 22/11: "votação-chave" virou "proposição-chave" (decisão do James), no site e na triagem. Na triagem, a equipe marca o projeto como favorável ou contrário à pauta e todas as votações do texto e da urgência dele contam; o robô sugere, por bancada, os projetos em que extrema-direita e esquerda votaram de lados opostos. Mídia, saúde privada e educação privada ainda não têm sugestões (nenhuma votação polarizada ligada a elas). Corrigido também: decisões da bancada madeira_garimpo não eram aceitas pelo Worker (o id tem "_").
-- Página pública das bancadas retirada do ar em 18/11 a pedido do James até todas estarem operacionais; como recolocar está no LEIA-ME (commit 7597a34).
+- Página pública das bancadas retirada do ar em 18/11 e **recolocada em 1/12** (ver a seção seguinte).
+
+## Bancadas: critérios, triagem concluída e publicação (30/11 e 1/12)
+- **Triagem concluída em 1/12** nas onze bancadas, todas publicadas em `bancadas.html` (443 parlamentares em pelo menos uma). Nada pendente na triagem.
+- **Critério do núcleo** (decisão do James, 30/11): segue o que a equipe já fazia, medido em `robo/analises/bancada_criterio_nucleo.py`: núcleo = vínculo com o setor, não votos. A regra que o James propôs (projeto, comissão, frente, empresa e 80% de votos) foi testada em `bancada_teste_regra.py` e descartada (acertava 9% a 49%). Votos e frentes não separam núcleo de aliado.
+- **Enquadramento automático** (`nucleo_automatico` em `bancadas-regras.json`) em agro, religiosa, segurança, mídia, garimpo e madeira, saúde, bets e financeiro. Quem tem sinal é membro; é núcleo quem tem o vínculo da bancada (agro: empresa ou vínculo ≥ 5; religiosa: identidade ou empresa; segurança: posto/cargo ou comissão; mídia: 2 indícios de familiares ou vínculo ≥ 6; demais: empresa, vínculo ≥ 3 ou 2 indícios de familiares; financeiro: empresa ou 1 indício de familiar, sem contar doações). Vão para a triagem: partidos de esquerda, quem atua contra a pauta sem vínculo e quem vota < 35% com a pauta e tem vínculo fraco. A decisão da equipe sempre prevalece.
+- **Modo de sugestão** (`sugestao_padrao`, `nucleo_sugerido`) em mineração e educação: a regra sugere, a equipe decide. Educação foi reprovada na confirmação (68% em 21 decisões novas) e segue manual. Plataformas tem `sem_sugestao`: as plataformas são estrangeiras, não há vínculo societário; o núcleo é critério da equipe (em desenvolvimento; no máximo, quem vive do meio digital). O James não quer a marcação "vive do meio digital".
+- **PT e PSOL fora de todas as bancadas** (`excluir_sempre`; decisão do James, 30/11), acima da regra e da equipe. As 22 decisões antigas deles ficam guardadas, mas não valem. Os demais partidos de esquerda passam pela triagem.
+- **Uma empresa, uma bancada** (1/12): atividade secundária não soma vínculo (`pesos.empresa_secundaria` = 0) e cada empresa conta só na bancada do CNAE mais específico (`dono_cnae`). Veio da pesquisa na web sobre os 6 parlamentares no núcleo de 4+ bancadas; 13 rebaixamentos para aliado aprovados pelo James gravados por `robo/analises/registrar_rebaixamentos.py` (por "Claude, aprovado por James Görgen"). Hoje só Ricardo Barros está no núcleo de 4 bancadas, com vínculos documentados.
+- **Página pública**: panorama com gráficos (tamanho, peso da extrema-direita, sobreposição), ícones por bancada (`bancadas-icones.js`, também na ficha do parlamentar em `index.html`), método atualizado, nota de recorte (PT e PSOL). Salvaguarda: núcleo pela regra sem evidência pública de vínculo não é publicado até a equipe conferir. Núcleo conferido com vínculo indireto mostra "Vínculo indireto conferido pela equipe", sem detalhes (impedimento legal; decisão do James).
+- **Triagem** (Worker `cloudflare/triagem`): listas novas "Em 4 bancadas ou mais", "No núcleo de 4 bancadas ou mais", "Retidos no site" e "Equipe diverge da sugestão"; cartões com botões para ir ao mesmo parlamentar em outra bancada; selos de sugestão e de PT/PSOL. Erro "Failed to fetch" ao salvar = login do Access expirado (recarregar; as decisões ficam no navegador).
+- Análises avulsas úteis: `bancada_teste_regra.py` (concordância das regras com a equipe), `bancada_criterio_nucleo.py` (sinais que separam núcleo de aliado), `bancada_conferencia_nova.py` (acerto só nas decisões novas, variável DESDE), `bancada_pendentes.py`, `bancada_multinucleo.py`. Saída só com contagens; nomes só no R2.
+- O James não tem tempo para revisões caso a caso; acha normal um parlamentar ser aliado de várias bancadas.
+
+## Grupos políticos (1/12)
+- O grupo da Câmara vem do modelo de votos (`robo/posicoes.py`), que mede sobretudo governo contra oposição. Duas correções em `robo/coletar.mjs`: partido de esquerda fica sempre na esquerda (nov/2026), e, desde 1/12, partido de centro-direita, direita ou extrema-direita nunca vai para a esquerda: fica na centro-direita (campo `pc`; 16 deputados em exercício, 9 do Republicanos). Explicado na ficha, em `bancadas.html`, em `posicoes.html` e no LEIA-ME.
+- Ponto em aberto para o James: pelo modelo, 134 dos 216 deputados de partidos de direita caem na centro-direita; vale validar os cortes da escala.
+
+## Revisão geral de 1/12
+- Corrigidos: aba Balanço e topo da página inicial transbordavam no celular; mapa de emendas passou a carregar só perto da seção; semana do Senado sem votação (API responde 400) virou aviso em `diagnostico.json` (`avisos`), não erro; texto da página de posições; cache do Python fora do repositório (`.gitignore`).
+- Dossiês estaduais: o agendamento de 1/12 não rodou (o GitHub descartou). Rodados à mão em 1/12; o workflow ganhou reservas nos dias 2 e 3, que só geram os PDFs se os do mês não tiverem saído. Rodar à mão: Actions > "Dossiês estaduais em PDF" > Run workflow.
+- Sugestões levadas ao James, sem decisão ainda: plano para a nova legislatura (fev/2027); poucas proposições-chave (6); medir de novo o acerto da IA (última avaliação em 11/11) e publicar; bancadas nos dossiês e cruzamento com emendas; avisos por bancada na área do usuário; dados abertos para download; troca de nome da plataforma.
 
 ## Projetos do Executivo, votações ligadas e votações-chave (21/11)
 - Motivo: o PL 4675/2025 (Mercados Digitais, do Poder Executivo) não aparecia na revisão, porque o robô só coletava projetos de parlamentares. A urgência dele (18/03/2026, 276 a 186) estava na base como REQ 4612/2025.
@@ -77,6 +98,7 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 - Etapas 2 e 3 no ar em 25/11: acompanhamento de projetos (push e resumo por e-mail, tarefa agendada horária no Worker) e dossiê sob medida de projetos. Sessão renovada a cada uso. Detalhes no LEIA-ME.
 
 ## Pendências do James
+- Critério escrito do núcleo de plataformas, para o método da página de bancadas.
 - 2FA no GitHub, Cloudflare e Registro.br e revisão dos tokens dos revisores encaminhadas pelo James em 17/11. Ramo `diag-dns` apagado em 17/11 (esta sessão não consegue apagar ramos; o James apaga pelo site).
 
 ## Redes
