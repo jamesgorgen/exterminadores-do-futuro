@@ -296,6 +296,7 @@ C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Centro-direita,mineracao,Minera
 C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
 C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Centro-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 C178997,Moses Rodrigues,Câmara,UNIÃO,CE,Centro-direita,educacao,Educação privada,aliado,conferido pela equipe,não
+C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,religiosa,Pauta religiosa,aliado,regra automática,não
 C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 C179001,Márcio Biolchi,Câmara,MDB,RS,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
@@ -563,6 +564,7 @@ C204557,Sidney Leite,Câmara,PSD,AM,Direita,seguranca,Segurança e armas,aliado,
 C204557,Sidney Leite,Câmara,PSD,AM,Direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C204557,Sidney Leite,Câmara,PSD,AM,Direita,financeiro,Setor financeiro,aliado,regra automática,não
 C204557,Sidney Leite,Câmara,PSD,AM,Direita,educacao,Educação privada,aliado,conferido pela equipe,não
+C204558,Marcelo Nilo,Câmara,REPUBLICANOS,BA,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C204560,Adolfo Viana,Câmara,PSDB,BA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204560,Adolfo Viana,Câmara,PSDB,BA,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
 C204563,Josimar Maranhãozinho,Câmara,PL,MA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
@@ -570,7 +572,6 @@ C204566,Marreca Filho,Câmara,PODE,MA,Centro-direita,agro,Agronegócio,núcleo,c
 C204567,Raimundo Costa,Câmara,PSD,BA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204570,Pastor Gil,Câmara,PL,MA,Direita,religiosa,Pauta religiosa,núcleo,conferido pela equipe,não
 C204570,Pastor Gil,Câmara,PL,MA,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
-C204571,Alex Santana,Câmara,REPUBLICANOS,BA,Centro-direita,religiosa,Pauta religiosa,núcleo,conferido pela equipe,não
 C204572,Capitão Alberto Neto,Câmara,PL,AM,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204572,Capitão Alberto Neto,Câmara,PL,AM,Extrema-direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C204572,Capitão Alberto Neto,Câmara,PL,AM,Extrema-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
@@ -828,6 +829,7 @@ C220644,Rosangela Moro,Câmara,PL,SP,Extrema-direita,plataformas,Plataformas dig
 C220646,Felipe Becari,Câmara,PODE,SP,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C220646,Felipe Becari,Câmara,PODE,SP,Centro-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 C220647,Mauricio Neves,Câmara,PP,SP,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C220647,Mauricio Neves,Câmara,PP,SP,Centro-direita,religiosa,Pauta religiosa,aliado,regra automática,não
 C220647,Mauricio Neves,Câmara,PP,SP,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C220647,Mauricio Neves,Câmara,PP,SP,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
 C220647,Mauricio Neves,Câmara,PP,SP,Centro-direita,mineracao,Mineração,núcleo,conferido pela equipe,sim
@@ -972,6 +974,7 @@ C224117,Gabriel Mota,Câmara,UNIÃO,RR,Centro-direita,agro,Agronegócio,aliado,c
 C224117,Gabriel Mota,Câmara,UNIÃO,RR,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C224117,Gabriel Mota,Câmara,UNIÃO,RR,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C226075,Priscila Costa,Câmara,PL,CE,Extrema-direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
+C226075,Priscila Costa,Câmara,PL,CE,Extrema-direita,seguranca,Segurança e armas,aliado,regra automática,não
 C227991,Dr Flávio,Câmara,PL,RJ,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C227991,Dr Flávio,Câmara,PL,RJ,Extrema-direita,saude,Saúde privada,núcleo,regra automática,não
 C230767,Rodrigo da Zaeli,Câmara,PL,MT,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
