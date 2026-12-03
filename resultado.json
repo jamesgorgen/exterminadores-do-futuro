@@ -1,0 +1,151 @@
+{
+ "bancada": "plataformas",
+ "gerado_bancadas": "2026-12-03T12:08:23Z",
+ "membros_total": 157,
+ "deputados": 147,
+ "deputados_em_exercicio": 146,
+ "por_categoria": {
+  "nucleo": 44,
+  "aliado": 103
+ },
+ "votacoes": {
+  "urgencia": "2579791-17",
+  "adiamento": "2562481-42",
+  "texto_base": "2562481-46"
+ },
+ "falhas_api": [],
+ "urgencia": {
+  "por_categoria": {
+   "nucleo": {
+    "ausente": 2,
+    "Não": 34,
+    "Sim": 8
+   },
+   "total": {
+    "ausente": 5,
+    "Não": 126,
+    "Sim": 16
+   },
+   "aliado": {
+    "Não": 92,
+    "Sim": 8,
+    "ausente": 3
+   }
+  },
+  "por_grupo": {
+   "extrema": {
+    "ausente": 1,
+    "Não": 80
+   },
+   "direita": {
+    "Não": 39,
+    "Sim": 1,
+    "ausente": 1
+   },
+   "centro": {
+    "ausente": 3,
+    "Sim": 14,
+    "Não": 7
+   },
+   "esquerda": {
+    "Sim": 1
+   }
+  }
+ },
+ "adiamento": {
+  "por_categoria": {
+   "nucleo": {
+    "ausente": 4,
+    "Sim": 31,
+    "Não": 9
+   },
+   "total": {
+    "ausente": 18,
+    "Sim": 105,
+    "Não": 24
+   },
+   "aliado": {
+    "Sim": 74,
+    "Não": 15,
+    "ausente": 14
+   }
+  },
+  "por_grupo": {
+   "extrema": {
+    "ausente": 12,
+    "Sim": 68,
+    "Não": 1
+   },
+   "direita": {
+    "Sim": 31,
+    "Não": 8,
+    "ausente": 2
+   },
+   "centro": {
+    "ausente": 4,
+    "Não": 14,
+    "Sim": 6
+   },
+   "esquerda": {
+    "Não": 1
+   }
+  }
+ },
+ "texto_base": {
+  "por_categoria": {
+   "nucleo": {
+    "ausente": 4,
+    "Não": 32,
+    "Sim": 8
+   },
+   "total": {
+    "ausente": 15,
+    "Não": 103,
+    "Sim": 29
+   },
+   "aliado": {
+    "Não": 71,
+    "Sim": 21,
+    "ausente": 11
+   }
+  },
+  "por_grupo": {
+   "extrema": {
+    "ausente": 10,
+    "Não": 70,
+    "Sim": 1
+   },
+   "direita": {
+    "Não": 27,
+    "Sim": 11,
+    "ausente": 3
+   },
+   "centro": {
+    "Sim": 16,
+    "Não": 6,
+    "ausente": 2
+   },
+   "esquerda": {
+    "Sim": 1
+   }
+  }
+ },
+ "urgencia_para_texto_base": {
+  "ausente > ausente": 1,
+  "Não > Não": 99,
+  "ausente > Sim": 3,
+  "Sim > Sim": 11,
+  "Não > Sim": 15,
+  "Não > ausente": 12,
+  "Sim > ausente": 2,
+  "Sim > Não": 3,
+  "ausente > Não": 1
+ },
+ "alinhados_sem_pertencer_texto_base": {
+  "total": 15,
+  "voto": {
+   "Não": 8,
+   "Sim": 7
+  }
+ }
+}
