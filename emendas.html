@@ -289,6 +289,7 @@ h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;ma
   <p><a href="./">← Voltar à página inicial</a></p>
 </div></footer>
 
+<script src="legislatura.js?v=1"></script>
 <script src="lib/d3.min.js?v=7.9.0"></script>
 <script src="lib/topojson.min.js?v=3.0.2"></script>
 <script src="atualizado.js?v=1"></script>
@@ -493,7 +494,7 @@ function iniciarMapa() {
   $('#listaUf').innerHTML = '<button type="button" data-escolher-uf="">Brasil</button>' + Object.entries(D.estados).sort((a, b) => a[1].nome.localeCompare(b[1].nome)).map(([uf, x]) => `<button type="button" data-escolher-uf="${uf}">${esc(x.nome)}</button>`).join('');
   desenharEstado(ufAtual);
   // O mapa dos municípios (cerca de 0,75 MB comprimidos) só é baixado quando o leitor se aproxima da seção.
-  quandoPerto('#estados').then(() => Promise.all([fetch('dados/municipios.topo.json').then(r => r.json()), fetch('dados/emendas-municipios.json', { cache: 'no-cache' }).then(r => r.json())])).then(([t, m]) => {
+  quandoPerto('#estados').then(() => Promise.all([fetch('dados/municipios.topo.json').then(r => r.json()), fetch(LEG.dados('emendas-municipios.json'), { cache: 'no-cache' }).then(r => r.json())])).then(([t, m]) => {
     TOPO = t; MUN = m; MUN.campos.forEach((c, i) => IX[c] = i);
     FEAT = topojson.feature(TOPO, TOPO.objects[Object.keys(TOPO.objects)[0]]).features;
     // O d3 espera os anéis no sentido horário; polígonos no sentido inverso cobririam o globo inteiro.
@@ -580,7 +581,7 @@ $('#busca').addEventListener('input', () => {
   const exato = lista().find(p => norm(p.n) === q);
   if (exato) desenharPerfil(exato.k); else desenharRanking();
 });
-fetch('dados/emendas.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('arquivo de emendas indisponível'); return r.json(); }).then(d => {
+fetch(LEG.dados('emendas.json'), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('arquivo de emendas indisponível'); return r.json(); }).then(d => {
   mostrarAtualizacao(d.gerado);
   D = d;
   $('#fGrupo').innerHTML = '<option value="">Todos os grupos</option>' + D.ordem.map(g => `<option value="${g}">${esc(D.grupos[g].nome)}</option>`).join('');

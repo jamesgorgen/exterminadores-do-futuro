@@ -419,6 +419,7 @@ footer a{color:#fff}
   <p><b>Contato.</b> Sugestões, correções de classificação e pedidos de imprensa podem ser enviados para <a href="mailto:contato@exterminadores.com.br">contato@exterminadores.com.br</a>.</p>
 </div></footer>
 
+<script src="legislatura.js?v=1"></script>
 <script src="pautas.js?v=20261031"></script>
 <script src="avisos.js?v=4"></script>
 <script src="bancadas-icones.js?v=1"></script>
@@ -459,7 +460,7 @@ const est = {
 };
 
 // ---------------------------------------------------------------- dados
-async function lerJson(nome){ try { const r = await fetch('dados/' + nome, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+async function lerJson(nome){ try { const r = await fetch(LEG.dados(nome), { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 async function carregar(){
   const [resumo, indice, prop, vot, chave] = await Promise.all(['resumo.json', 'indice.json', 'proposicoes-direita.json', 'votacoes-resumo.json', 'votacoes-chave.json'].map(lerJson));
   D.chave = chave && chave.itens ? Object.assign(chave, { porMat: Object.fromEntries(chave.itens.map(it => [it.c, it])) }) : null;

@@ -70,6 +70,7 @@ circle.pt:hover,circle.pt:focus{stroke:var(--ink);stroke-width:1.5}
   <footer>Método. Modelo de pontos ideais em duas dimensões, ajustado por máxima verossimilhança com penalização, separadamente em cada Casa, sobre as votações nominais de plenário e comissões em que a minoria teve pelo menos 2,5% dos votos. Entram parlamentares com pelo menos 25 votos sim ou não. A primeira dimensão foi orientada com o PL à direita e normalizada para que 95% dos parlamentares fiquem entre -1 e 1. Os cortes entre os quatro grupos ficam no meio do caminho entre os centros das quatro concentrações de parlamentares em exercício, calculadas por agrupamento (k-médias). Referências: Zucco e Lauderdale (2011), sobre a estimação de posições a partir de votações no Congresso brasileiro. No site, o grupo de cada deputado segue a primeira dimensão, com duas correções, porque ela mede sobretudo governo contra oposição: deputados de partidos de esquerda ficam sempre na esquerda, e os de partidos de centro-direita, direita ou extrema-direita nunca vão para a esquerda (ficam na centro-direita). Os gráficos desta página mostram as posições sem as correções.</footer>
 </main>
 <div class="dica" id="dica" role="tooltip"></div>
+<script src="legislatura.js?v=1"></script>
 <script src="atualizado.js?v=1"></script>
 <script>
 'use strict';
@@ -203,7 +204,7 @@ function desenhar() {
   });
 }
 
-Promise.all([fetch('dados/indice.json').then(r => r.json()), fetch('dados/posicoes.json', { cache: 'no-cache' }).then(r => r.json())])
+Promise.all([fetch(LEG.dados('indice.json')).then(r => r.json()), fetch(LEG.dados('posicoes.json'), { cache: 'no-cache' }).then(r => r.json())])
   .then(([i, p]) => { IND = i.p; POS = p; mostrarAtualizacao(p.gerado, '#atualizado', 'Posições calculadas em'); desenhar(); $('#casa').addEventListener('change', desenhar); })
   .catch(e => { $('#conteudo').innerHTML = `<p>Não foi possível carregar os dados (${esc(e.message)}).</p>`; });
 </script>

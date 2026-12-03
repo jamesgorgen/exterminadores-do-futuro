@@ -23,6 +23,8 @@
 //   INICIO             data inicial da coleta completa (padrão 2023-02-01)
 //   MAX_CLASSIFICACOES teto de itens classificados por execução (padrão 60000)
 //   SEM_IA             1 para pular a classificação (teste)
+//   SO_DERIVADOS       1 para não coletar nada: refaz só os arquivos derivados a partir de dados/ (teste e virada)
+//   LEGISLATURA        força a legislatura dos arquivos derivados (ensaios da virada); padrão: a que contém hoje
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +47,17 @@ const MODO = process.env.MODO || 'diario';
 const INICIO = process.env.INICIO || '2023-02-01';
 const MAX_CLASSIFICACOES = +(process.env.MAX_CLASSIFICACOES || 60000);
 const SEM_IA = process.env.SEM_IA === '1';
+const SO_DERIVADOS = process.env.SO_DERIVADOS === '1';
+// Legislaturas (legislaturas.json na raiz). A coleta segue desde INICIO, para acompanhar os projetos antigos que ainda
+// tramitam; os números derivados (alinhamento, grupos, Balanço, governo, votações-chave) contam só a legislatura atual.
+// A anterior fica congelada em dados/leg<n>/ (cópia fixa feita na virada) e é servida pelo seletor do site.
+const LEGISLATURAS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'legislaturas.json'), 'utf8')).legislaturas;
+const legDe = d => LEGISLATURAS.find(l => l.inicio <= d && d <= l.fim) || null;
+const LEG = process.env.LEGISLATURA ? LEGISLATURAS.find(l => l.n === +process.env.LEGISLATURA) : (legDe(HOJE) || LEGISLATURAS[LEGISLATURAS.length - 1]);
+// Item sem data fica na legislatura atual (não some das contas por falha da fonte). Na primeira legislatura da lista
+// entram também os itens anteriores a ela (16 projetos de antes de fev/2023 que a base já contava).
+const LEG_INI = LEG === LEGISLATURAS[0] ? '' : LEG.inicio;
+const naLegislatura = d => !d || (String(d).slice(0, 10) >= LEG_INI && String(d).slice(0, 10) <= LEG.fim);
 const TIPOS = ['PL', 'PLP', 'PEC', 'PDL'];
 const MODELO = 'claude-haiku-5-5';
 const MODELO_REGRAS = 'claude-opus-5-5'; // deduz as regras a partir das correções da equipe
@@ -1461,6 +1474,9 @@ export async function executar() {
   const anos = anosDoPeriodo(completo ? INICIO : ini, HOJE);
   log(`Modo ${completo ? 'completo' : 'diário'}, período ${ini} a ${HOJE}`);
 
+  let relatorias = [];
+  if (SO_DERIVADOS) { log('Só os arquivos derivados, sem coleta'); relatorias = lerJson('relatorias.json', { itens: [] }).itens || []; }
+  else {
   await coletarDeputados(INICIO, HOJE);
   await coletarEmExercicio();
 
@@ -1499,8 +1515,8 @@ export async function executar() {
       contar('proposicoes_devolvidas_ao_senador');
     }
   }
-  let relatorias = [];
   try { relatorias = await coletarRelatoriasSenado(); } catch (e) { erro('relatorias Senado', e); relatorias = lerJson('relatorias.json', { itens: [] }).itens || []; }
+  }
 
   // Carrega os anos que não foram tocados nesta execução, para que os arquivos gravados fiquem completos.
   for (const a of anosDoPeriodo(INICIO, HOJE)) { arquivoVotacoes(a); arquivoProposicoes(a); }
@@ -1548,8 +1564,8 @@ export async function executar() {
   const linhasEx = Object.entries(correcoes).filter(([k, c]) => c && typeof c === 'object' && !c.lote && ementaDe.get(k))
     .map(([k, c]) => `- ${k}. ${String(ementaDe.get(k)).slice(0, 260)} => ${descreveCorrecao(k, c)}`);
   const exemplos = linhasEx.slice(-300).join('\n');
-  await classificarPendentes(paraClassificar, correcoes);
-  await graduarPendentes(paraClassificar, exemplos, Object.values(correcoes).filter(c => !(c && c.lote)).length, linhasEx.slice(-700).join('\n'), correcoes);
+  if (!SO_DERIVADOS) await classificarPendentes(paraClassificar, correcoes);
+  if (!SO_DERIVADOS) await graduarPendentes(paraClassificar, exemplos, Object.values(correcoes).filter(c => !(c && c.lote)).length, linhasEx.slice(-700).join('\n'), correcoes);
 
   const classificado = k => {
     const ia = classificacoes.c[k] || {};
@@ -1570,10 +1586,17 @@ export async function executar() {
     return x;
   };
 
+  // Recorte da legislatura atual para os números derivados. As listas de projetos (todas e da direita) seguem com
+  // tudo, para que os projetos antigos ainda em tramitação apareçam na busca; o site marca os que vêm da anterior.
+  const votLeg = todasVot.filter(vt => naLegislatura(vt.d));
+  const propLeg = todasPropFinal.filter(it => naLegislatura(it.d));
+  contar('legislatura_' + LEG.n + '_votacoes', votLeg.length);
+  contar('legislatura_' + LEG.n + '_proposicoes', propLeg.length);
+
   // Alinhamento.
-  const conta = calcularAlinhamento(todasVot);
+  const conta = calcularAlinhamento(votLeg);
   const contaProp = {};
-  for (const it of todasPropFinal) {
+  for (const it of propLeg) {
     const cl = classificado(it.c);
     for (const a of it.a || []) {
       const c = contaProp[a] || (contaProp[a] = { n: 0, d: 0, x: 0, pp: {} });
@@ -1654,7 +1677,7 @@ export async function executar() {
     return o;
   }).sort((x, y) => (y.d || '').localeCompare(x.d || ''));
   gravarJson('proposicoes-todas.json', { gerado: AGORA.toISOString(), itens: leve }, true);
-  const resumoVot = todasVot.map(vt => ({ id: vt.id, k: vt.k, o: vt.o, pl: vt.pl, d: vt.d, h: vt.h, desc: vt.desc, ab: vt.ab, tp: vt.tp || tipoVotacao(vt.desc, vt.ab),
+  const resumoVot = votLeg.map(vt => ({ id: vt.id, k: vt.k, o: vt.o, pl: vt.pl, d: vt.d, h: vt.h, desc: vt.desc, ab: vt.ab, tp: vt.tp || tipoVotacao(vt.desc, vt.ab),
     mat: vt.mat, mp: vt.mp, ck: vt.ck, me: vt.me, res: vt.res,
     bl: vt.bl, blc: vt.blc, gv: vt.gv, disp: vt.disp, venceu: vt.venceu, be: vt.be, bec: vt.bec, bd: vt.bd, bdc: vt.bdc, dispE: vt.dispE, dispD: vt.dispD, vE: vt.vE, vD: vt.vD, ori: vt.ori, x: cl(vt.ck),
     t: Object.fromEntries(Object.entries(vt.v || {}).map(([c, l]) => [c, l.length])) }))
@@ -1663,7 +1686,7 @@ export async function executar() {
   // Votos de cada parlamentar nas votações disputadas, para o dossiê não precisar baixar todas as votações.
   // Para cada Casa, a lista de votações e, por parlamentar, uma letra por votação na mesma ordem (. = sem registro).
   const votosDisp = { gerado: AGORA.toISOString(), C: { ids: [], v: {} }, S: { ids: [], v: {} } };
-  const dispOrdem = todasVot.filter(vt => vt.dispE || vt.dispD || vt.disp).sort((x, y) => (x.d || '').localeCompare(y.d || '') || String(x.id).localeCompare(String(y.id)));
+  const dispOrdem = votLeg.filter(vt => vt.dispE || vt.dispD || vt.disp).sort((x, y) => (x.d || '').localeCompare(y.d || '') || String(x.id).localeCompare(String(y.id)));
   const letras = { C: {}, S: {} };
   for (const vt of dispOrdem) {
     const casa = votosDisp[vt.k]; if (!casa) continue;
@@ -1686,19 +1709,20 @@ export async function executar() {
   }
   let configChave = {};
   try { configChave = (c => c.proposicoesChave || c.votacoesChave)(JSON.parse(fs.readFileSync(path.join(RAIZ, 'correcoes.json'), 'utf8'))) || {}; } catch (e) {}
-  const chave = montarVotacoesChave(configChave, todasVot, todasSimb, indice, cl, todasPropFinal);
+  const chave = montarVotacoesChave(configChave, votLeg, todasSimb.filter(v => naLegislatura(v.d)), indice, cl, todasPropFinal);
   gravarJson('votacoes-chave.json', { gerado: AGORA.toISOString(), ...chave }, true);
   contar('votacoes_chave', chave.itens.length);
 
   const desde = d => new Date(AGORA - d * 86400000).toISOString().slice(0, 10);
   const porPauta = {};
   for (const p of PAUTAS.lista) porPauta[p.id] = { prop: 0, extrema: 0, prop30: 0, vot: 0, vitorias: 0, derrotas: 0 };
-  for (const it of direita) { const x = it.x; if (x.s !== 'avanca') continue; for (const p of x.p) { if (!porPauta[p]) continue; porPauta[p].prop++; if (x.g === 'extrema') porPauta[p].extrema++; if (it.d >= desde(30)) porPauta[p].prop30++; } }
+  for (const it of direita) { const x = it.x; if (x.s !== 'avanca' || !naLegislatura(it.d)) continue; for (const p of x.p) { if (!porPauta[p]) continue; porPauta[p].prop++; if (x.g === 'extrema') porPauta[p].extrema++; if (it.d >= desde(30)) porPauta[p].prop30++; } }
   for (const vt of resumoVot) { if (!vt.x.p) continue; for (const p of vt.x.p) { if (!porPauta[p]) continue; porPauta[p].vot++; const vv = vt.dispE ? vt.vE : vt.venceu; if (vv === true) porPauta[p].vitorias++; if (vv === false) porPauta[p].derrotas++; } }
   const emExercicio = Object.values(indice).filter(p => p.ex);
+  const direitaLeg = direita.filter(it => naLegislatura(it.d));
   gravarJson('resumo.json', {
-    gerado: AGORA.toISOString(), inicio: INICIO,
-    totais: { proposicoes: todasPropFinal.length, direita: direita.filter(it => it.x.s === 'avanca').length, extrema: direita.filter(it => it.x.g === 'extrema').length,
+    gerado: AGORA.toISOString(), inicio: INICIO, legislatura: { n: LEG.n, inicio: LEG.inicio, fim: LEG.fim },
+    totais: { proposicoes: propLeg.length, direita: direitaLeg.filter(it => it.x.s === 'avanca').length, extrema: direitaLeg.filter(it => it.x.g === 'extrema').length,
       votacoes: resumoVot.length, disputadas: resumoVot.filter(v => v.disp).length, vitorias: resumoVot.filter(v => v.disp && v.venceu === true).length,
       derrotas: resumoVot.filter(v => v.disp && v.venceu === false).length,
       dispE: resumoVot.filter(v => v.dispE).length, vitoriasE: resumoVot.filter(v => v.dispE && v.vE === true).length, derrotasE: resumoVot.filter(v => v.dispE && v.vE === false).length,
@@ -1708,13 +1732,13 @@ export async function executar() {
       emExercicio: { C: emExercicio.filter(p => p.c === 'C').length, S: emExercicio.filter(p => p.c === 'S').length } },
     porPauta,
     temas: { cadernos: TAX.cadernos.map(c => ({ id: c.id, nome: c.nome, sub: c.subtitulo })), lista: TAX.temas.map(t => ({ id: t.id, c: t.caderno, n: t.tema })) },
-    blocos: calcularBlocos(todasPropFinal, todasVot, indice, cl, lerJson('situacoes.json', { itens: {} }).itens || {}),
-    governo: calcularGoverno(todasPropFinal, lerJson('situacoes.json', { itens: {} }).itens || {}, todasVot, lerJson('governo-fontes.json', {}), indice, lerJson('mp-reapresentadas.json', {})),
-    recentes: { proposicoes: direita.filter(it => it.x.s === 'avanca' && it.d >= desde(7)).length, votacoes: resumoVot.filter(v => v.d >= desde(7)).length }
+    blocos: calcularBlocos(propLeg, votLeg, indice, cl, lerJson('situacoes.json', { itens: {} }).itens || {}),
+    governo: calcularGoverno(propLeg, lerJson('situacoes.json', { itens: {} }).itens || {}, votLeg, lerJson('governo-fontes.json', {}), indice, lerJson('mp-reapresentadas.json', {})),
+    recentes: { proposicoes: direitaLeg.filter(it => it.x.s === 'avanca' && it.d >= desde(7)).length, votacoes: resumoVot.filter(v => v.d >= desde(7)).length }
   });
 
-  estado.ultimaColeta = AGORA.toISOString();
-  if (completo) anos.forEach(a => estado.anosCompletos[a] = HOJE);
+  if (!SO_DERIVADOS) estado.ultimaColeta = AGORA.toISOString();
+  if (completo && !SO_DERIVADOS) anos.forEach(a => estado.anosCompletos[a] = HOJE);
   gravarJson('estado.json', estado);
   diag.fim = new Date().toISOString();
   gravarJson('diagnostico.json', diag);

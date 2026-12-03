@@ -141,6 +141,7 @@ td .pilha{margin:0;height:10px;min-width:90px}
 </div></div>
 <main class="folha" id="folha"><p class="carregando">Carregando os dados…</p></main>
 
+<script src="legislatura.js?v=1"></script>
 <script src="avisos.js?v=4"></script>
 <script src="pautas.js?v=20261031"></script>
 <script src="lib/d3.min.js?v=7.9.0"></script>
@@ -196,7 +197,7 @@ const METODO = `<h2>Notas de método</h2><dl class="metodo">
 // --------------------------------------------------------------- dossiê do parlamentar
 // Bancadas temáticas publicadas (dados/bancadas.json), para os dossiês.
 let BANC = null;
-const bancadas = () => BANC || (BANC = json('dados/bancadas.json').catch(() => null));
+const bancadas = () => BANC || (BANC = json(LEG.dados('bancadas.json')).catch(() => null));
 const CATB = { nucleo: 'Núcleo', aliado: 'Aliado' };
 function secaoBancadasParl(B, k) {
   const x = B && B.p && B.p[k];
@@ -241,7 +242,7 @@ function secaoBancadasCongresso(B, casa) {
 }
 
 async function dossieParlamentar(k) {
-  const [ind, prop, vr, em] = await Promise.all([json('dados/indice.json'), json('dados/proposicoes-direita.json'), json('dados/votacoes-resumo.json'), json('dados/emendas.json').catch(() => null)]);
+  const [ind, prop, vr, em] = await Promise.all([json(LEG.dados('indice.json')), json(LEG.dados('proposicoes-direita.json')), json(LEG.dados('votacoes-resumo.json')), json(LEG.dados('emendas.json')).catch(() => null)]);
   const p = ind.p[k]; if (!p) throw new Error('parlamentar não encontrado');
   document.title = 'Dossiê ' + p.n;
   const casa = k[0], num = +k.slice(1);
@@ -249,7 +250,7 @@ async function dossieParlamentar(k) {
   const disp = vr.itens.filter(v => (v.dispE || v.dispD || v.disp) && v.k === casa);
   const votos = new Map();
   // Arquivo leve com os votos de cada parlamentar nas votações disputadas. Se faltar, cai nos arquivos anuais.
-  const vd = await json('dados/votos-disputadas.json').catch(() => null);
+  const vd = await json(LEG.dados('votos-disputadas.json')).catch(() => null);
   if (vd && vd[casa]) {
     const seq = vd[casa].v[num] || '';
     vd[casa].ids.forEach((id, i) => { const c = seq[i]; if (c && c !== '.') votos.set(id, c); });
@@ -375,7 +376,7 @@ async function dossieParlamentares(lista) {
 
 // --------------------------------------------------------------- dossiê do estado
 async function dossieEstado(uf) {
-  const [ind, prop, em, mun, topo] = await Promise.all([json('dados/indice.json'), json('dados/proposicoes-direita.json'), json('dados/emendas.json').catch(() => null), json('dados/emendas-municipios.json').catch(() => null), fetch('dados/municipios.topo.json').then(r => r.json()).catch(() => null)]);
+  const [ind, prop, em, mun, topo] = await Promise.all([json(LEG.dados('indice.json')), json(LEG.dados('proposicoes-direita.json')), json(LEG.dados('emendas.json')).catch(() => null), json(LEG.dados('emendas-municipios.json')).catch(() => null), fetch('dados/municipios.topo.json').then(r => r.json()).catch(() => null)]);
   const nome = UFNOME[uf]; if (!nome) throw new Error('estado não encontrado');
   document.title = 'Dossiê ' + nome;
   // Bancada atual, de quem está em exercício (dados antigos sem a marca usam quem votou ou apresentou projeto).
@@ -470,7 +471,7 @@ function desenharMunicipios(uf, mun, topo) {
 
 // --------------------------------------------------------------- dossiê do balanço do Congresso
 async function dossieBalanco(casa) {
-  const r = await json('dados/resumo.json');
+  const r = await json(LEG.dados('resumo.json'));
   if (!r.blocos) throw new Error('o balanço ainda não foi calculado');
   casa = ['T', 'C', 'S'].includes(casa) ? casa : 'T';
   const b = r.blocos[casa], g = b.grupos, G = ['extrema', 'direita', 'centro', 'esquerda'];
@@ -546,7 +547,7 @@ const ESPECIAIS = [
     pagina: 'dossies/plp-299-2026.html', pdf: 'dossies/plp-299-2026.pdf' },
 ];
 async function escolher() {
-  const ind = await json('dados/indice.json');
+  const ind = await json(LEG.dados('indice.json'));
   const ps = Object.entries(ind.p).filter(([, p]) => p.vd || p.np).sort((a, b) => a[1].n.localeCompare(b[1].n));
   $('#folha').innerHTML = `<header class="cab"><img class="marca" src="imagens/simbolo-dossie.svg" alt=""><div class="tipo">Dossiês</div><h1>Gerar um dossiê</h1>
     <p class="sub">Documentos prontos para imprimir ou salvar em PDF, com proposições, votações e emendas parlamentares.</p><p class="sub atualizado" id="atualizado" hidden></p></header>
@@ -570,7 +571,7 @@ async function escolher() {
     <p class="leve">Análises de votações e temas específicos, preparadas pela equipe.</p>
     <div class="escolha">${ESPECIAIS.map(d => `<div class="cartao"><div class="tipo">${esc(d.tema)}</div><h2 style="margin-top:4px">${esc(d.titulo)}</h2><p class="leve">${esc(d.resumo)}</p>
         <p class="peq">${esc(d.versao)}</p><p><a class="btn-esp" href="${d.pagina}">Ler o dossiê</a> <a class="btn-esp claro" href="${d.pdf}" download>Baixar PDF</a></p></div>`).join('')}</div>`;
-  json('dados/resumo.json').then(r => mostrarAtualizacao(r && r.gerado)).catch(() => {});
+  json(LEG.dados('resumo.json')).then(r => mostrarAtualizacao(r && r.gerado)).catch(() => {});
   const linkPdf = () => { $('#pdfUf').href = `https://github.com/jamesgorgen/exterminadores-do-futuro/releases/latest/download/Dossie-${$('#selUf').value}.pdf`; };
   $('#selUf').addEventListener('change', linkPdf); linkPdf();
   const porRotulo = new Map(ps.map(([k, p]) => [`${p.n} (${partido(p)}-${p.uf || ''})`, k]));

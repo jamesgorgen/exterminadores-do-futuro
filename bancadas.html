@@ -377,6 +377,7 @@ details.ver-tab{margin-top:12px;font-size:14px} details.ver-tab summary{cursor:p
 </div></footer>
 
 <div id="dica" role="tooltip" hidden></div>
+<script src="legislatura.js?v=1"></script>
 <script src="bancadas-icones.js"></script>
 <script src="atualizado.js?v=1"></script>
 <script src="avisos.js"></script>
@@ -548,9 +549,9 @@ document.addEventListener('click', e => {
 });
 let t; $('#busca').addEventListener('input', () => { clearTimeout(t); t = setTimeout(desenharLista, 200); });
 ['#fCat', '#fCasa', '#fGrupo'].forEach(s => $(s).addEventListener('change', desenharLista));
-Promise.all([fetch('dados/bancadas.json', { cache: 'no-cache' }).then(r => r.json()), fetch('dados/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ind]) => {
+Promise.all([fetch(LEG.dados('bancadas.json'), { cache: 'no-cache' }).then(r => r.json()), fetch(LEG.dados('indice.json'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ind]) => {
   D = d; mostrarAtualizacao(d.gerado); panorama(ind);
-  fetch('dados/bancadas-novidades.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(n => { NOV = n; desenharNovidades(); }).catch(() => {});
+  if (!LEG.arquivo) fetch('dados/bancadas-novidades.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(n => { NOV = n; desenharNovidades(); }).catch(() => {});
   carregarSeguidas().then(botaoSeguir); const q = new URLSearchParams(location.search).get('bancada');
   escolher(D.bancadas.some(b => b.id === q) ? q : D.bancadas[0].id);
 }).catch(() => { $('#lista').innerHTML = '<p class="carregando">Não foi possível carregar os dados.</p>'; });
