@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Dossiê · PL 4675/2025 na Câmara: como votaram a direita e a extrema-direita</title>
+<meta name="description" content="Votação do PL dos Mercados Digitais na Câmara em 3/12/2026: placar, orientações, votos por grupo político e por partido, mudanças desde a urgência e a bancada das plataformas digitais em números.">
+<style>
+/* Fontes hospedadas no próprio site, para que a impressão e os PDFs gerados pelo robô saiam iguais. */
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url(../lib/fontes/source-serif-4-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(../lib/fontes/source-serif-4-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(../lib/fontes/source-serif-4-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../lib/fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../lib/fontes/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../lib/fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:italic;font-weight:400;font-display:swap;src:url(../lib/fontes/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
+
+/* Documento para impressão em A4. Visual sóbrio, de relatório técnico: títulos em serifa, texto em sans, um único tom de destaque.
+   Fica sempre no tema claro, porque é feito para ser impresso. */
+:root{
+  --ink:#1c2026; --ink-2:#4b525c; --ink-3:#757c87; --line:#d9dce1; --soft:#f3f4f6; --paper:#ffffff; --desk:#e7e9ec;
+  --accent:#123B40; --accent-soft:#E6EEEC; --g-extrema:#9A3424; --g-direita:#C9822B; --g-centro:#8F8C80; --g-esquerda:#2F7F84; --g-sp:#B5BCB9;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:10.5pt/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+select,select option{background-color:#fff;color:#1B2523}
+:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+.barra{position:sticky;top:0;z-index:5;background:#123B40;color:#fff}
+.barra .in{max-width:210mm;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px}
+.barra b{font-family:var(--serif);font-size:15pt;font-weight:600;margin-right:auto}
+.barra button,.barra a{border:1px solid #4F7479;background:transparent;color:#fff;border-radius:5px;padding:7px 12px;font-weight:600;font-size:10pt;cursor:pointer;text-decoration:none}
+.barra .forte{background:#fff;color:var(--ink);border-color:#fff}
+
+.folha{background:var(--paper);max-width:210mm;margin:18px auto 40px;padding:16mm 15mm 18mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+@media (max-width:820px){.folha{margin:0;padding:22px 16px;box-shadow:none}}
+
+.cab{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.cab .marca{float:right;height:12mm;width:auto;margin:0 0 4px 12px}
+@media (max-width:620px){.cab .marca{height:9mm}}
+.tipo{font-size:8.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:700;font-size:26pt;line-height:1.05;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--ink-2);font-size:11pt;margin:0}
+.meta{color:var(--ink-3);font-size:8.5pt;margin-top:6px}
+h2{font-family:var(--serif);font-weight:600;font-size:14.5pt;margin:20px 0 6px;padding-top:6px;border-top:1px solid var(--line);break-after:avoid}
+h3{font-size:9pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:12px 0 6px;break-after:avoid}
+p{margin:0 0 8px}
+.leve{color:var(--ink-2)}
+.peq{font-size:8.5pt;color:var(--ink-3)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:4px;padding:7px 9px;break-inside:avoid}
+.kpi b{display:block;font-family:var(--serif);font-size:16pt;font-weight:600;line-height:1.15}
+.kpi span{font-size:8pt;color:var(--ink-3);line-height:1.3;display:block}
+
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.duas{grid-template-columns:1fr}}
+.duas > div{min-width:0}
+
+table{width:100%;border-collapse:collapse;font-size:8.8pt;margin:4px 0 6px}
+th{text-align:left;font-weight:600;font-size:7.8pt;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--ink);padding:4px 5px}
+td{border-bottom:1px solid var(--line);padding:4px 5px;vertical-align:top}
+tr{break-inside:avoid}
+td.d,th.d{text-align:right;white-space:nowrap}
+.tabela{overflow-x:auto}
+.ementa{color:var(--ink-2)}
+
+.barras{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) auto;gap:3px 8px;align-items:center;font-size:8.8pt;break-inside:avoid}
+.barras .b{height:9px;background:var(--cor,var(--accent));border-radius:2px;min-width:1px}
+.pilha{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:4px 0}
+.pilha span{background:var(--cor)}
+td .pilha{margin:0;height:10px;min-width:90px}
+.grp{white-space:nowrap}
+.tab-temas td:first-child{min-width:48mm}
+.pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cor);margin-right:6px}
+.leg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:8pt;color:var(--ink-2)}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--cor);margin-right:4px;vertical-align:-1px}
+
+.etq{display:inline-block;font-size:7.5pt;font-weight:600;border-radius:3px;padding:0 5px;line-height:1.6;white-space:nowrap}
+.etq.ext{background:var(--accent);color:#fff}
+.etq.dir{border:1px solid var(--g-direita);color:var(--g-direita)}
+.etq.contra{border:1px solid var(--g-esquerda);color:var(--g-esquerda)}
+.etq.eq{background:var(--soft);color:var(--ink-2)}
+.voto-com{color:var(--accent);font-weight:600}
+.voto-contra{color:var(--g-esquerda);font-weight:600}
+
+.mapa svg{display:block;width:100%;height:auto;max-height:110mm}
+.escala{display:flex;gap:0;height:8px;margin:4px 0 2px;max-width:70mm}
+.escala span{flex:1;background:var(--c)}
+
+.metodo{font-size:8.5pt;color:var(--ink-2)}
+.metodo dt{font-weight:600;color:var(--ink);margin-top:5px}
+.metodo dd{margin:0}
+.rodape{margin-top:18px;padding-top:8px;border-top:1px solid var(--line);font-size:8pt;color:var(--ink-3)}
+
+
+@page{size:A4;margin:14mm 13mm 16mm;
+  @bottom-left{content:"Dossiê PL 4675/2025. Fonte: Câmara dos Deputados, Dados Abertos.";font:7.5pt "IBM Plex Sans",sans-serif;color:#757c87}
+  @bottom-right{content:counter(page) " / " counter(pages);font:7.5pt "IBM Plex Sans",sans-serif;color:#757c87}}
+@media print{
+  body{background:#fff;font-size:10pt}
+  .barra{display:none}
+  .folha{max-width:none;margin:0;padding:0;box-shadow:none}
+  a{color:var(--ink);text-decoration:none}
+  h2{break-after:avoid}
+  .quebra{break-before:page}
+  .tabela{overflow:visible}
+  table{table-layout:auto;width:100%}
+  th{letter-spacing:0;white-space:normal}
+  th.d{white-space:normal}
+}
+
+/* Dossiê especial */
+ul{margin:4px 0 10px;padding-left:18px}
+li{margin:0 0 5px}
+h3.sub3{font-family:var(--serif);font-size:11.5pt;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:14px 0 4px}
+.aviso{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;font-size:9pt;margin:10px 0 4px;break-inside:avoid}
+.sub4{font-family:var(--sans);font-size:10pt;font-weight:600;color:var(--ink-2);margin:12px 0 4px}
+.compacta table{font-size:8.3pt}.compacta th,.compacta td{padding-left:4px;padding-right:4px}
+</style>
+</head>
+<body>
+<div class="barra"><div class="in"><a href="../"><img src="../imagens/simbolo.svg" alt="" width="26" height="26" style="vertical-align:-7px;margin-right:6px;border-radius:5px">Página inicial</a><b>Dossiê</b>
+  <a href="../dossie.html">Outros dossiês</a>
+  <a href="pl-4675-2025.pdf" download>Baixar PDF</a>
+  <button type="button" class="forte" onclick="window.print()">Imprimir</button>
+</div></div>
+<main class="folha">
+<header class="cab"><img class="marca" src="../imagens/simbolo-dossie.svg" alt=""><div class="tipo">Dossiê especial · Plataformas digitais</div><h1>PL 4675/2025 na Câmara: como votaram a direita e a extrema-direita</h1>
+<p class="sub">A votação do PL dos Mercados Digitais em 3 de dezembro de 2026: placar, orientações, votos por grupo político e por partido, mudanças desde a urgência e a bancada das plataformas digitais em números.</p>
+<p class="meta">Versão de 3 de dezembro de 2026, com as votações do plenário da Câmara no mesmo dia.</p></header>
+<div class="kpis">
+<div class="kpi"><b class="num">311 a 160</b><span>Texto principal aprovado, com 2 abstenções</span></div>
+<div class="kpi"><b class="num">1 a 90</b><span>Extrema-direita (grupo do site), sim a não</span></div>
+<div class="kpi"><b class="num">136 a 64</b><span>Partidos de direita (PP, União, Republicanos, Podemos, PSD)</span></div>
+<div class="kpi"><b class="num">40 e 19</b><span>Deputados que passaram do não ao sim, e do sim ao não, desde a urgência</span></div>
+</div>
+<h2>Resumo</h2>
+<p>A Câmara aprovou em 3 de dezembro de 2026 o PL 4675/2025, dos mercados digitais, por 311 votos a 160, com 2 abstenções. A extrema-direita votou fechada contra, e a direita se dividiu. Os votos dos partidos de direita garantiram a vitória do governo. O texto aprovado é a subemenda substitutiva do relator, Aliel Machado (PV-PR). Os cinco destaques votados foram rejeitados, a redação final foi aprovada e o projeto segue para o Senado.</p>
+<ul><li><b>A extrema-direita votou contra quase sem exceção.</b> Pelo grupo político do site, foram 90 votos não e 1 sim. Contando por partido (PL, Novo e Missão), foram 86 não e 6 sim, todos do PL. Três dos seis votos a favor vieram do Maranhão.</li><li><b>A direita se dividiu, e a divisão decidiu.</b> PP, União Brasil, Republicanos, Podemos e PSD deram 136 votos sim e 64 não, ou 68% a favor. Foram 44% dos 311 votos que aprovaram o texto. O bloco liderado por União, PP e PSD orientou a favor. Pelo critério do site, que agrupa os deputados pelo histórico de votos, o grupo da direita votou 56 a 39 contra.</li><li><b>O governo cresceu em relação à urgência.</b> Em março, a urgência passou por 276 a 186. Agora foram 311 a 160. Quarenta deputados trocaram o não pelo sim, 19 deles da direita ou da extrema-direita, e 19 fizeram o caminho inverso.</li><li><b>A oposição tentou adiar e perdeu.</b> O pedido de adiamento do PL foi rejeitado por 277 a 166. A extrema-direita votou 89 a 1 pelo adiamento, e a direita, 60 a 32.</li><li><b>A bancada das plataformas digitais votou contra, mas não toda.</b> Dos 147 deputados da bancada, 103 votaram não, 29 votaram sim e 15 não votaram. Na urgência, os votos a favor tinham sido 16.</li></ul>
+<p class="leve">A análise usa os votos nominais da Câmara. Entre as votações do dia, só o adiamento e o texto principal tiveram voto nominal. Os destaques foram votados de forma simbólica, sem registro de cada voto.</p>
+<h2>O projeto e o que mudou</h2>
+<p>O <a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2562481">PL 4675/2025</a> foi enviado pelo Poder Executivo em setembro de 2025. Ele muda a lei de defesa da concorrência (Lei 12.529/2011) e cria a Superintendência de Mercados Digitais no Cade. O Cade passa a poder designar grupos econômicos como “agentes de relevância sistêmica” em mercados digitais e a impor obrigações especiais a eles. O relator, Aliel Machado (PV-PR), apresentou quatro pareceres preliminares de plenário, o último na manhã da votação. No plenário, acolheu as emendas 2, 6, 10 e 27 na forma de uma subemenda substitutiva e rejeitou as outras 41.</p>
+<p>Segundo a cobertura da imprensa, o texto aprovado mudou nestes pontos:</p>
+<ul><li><b>Faturamento.</b> Continua valendo para grupos com receita bruta anual acima de R$ 50 bilhões no mundo ou R$ 5 bilhões no Brasil.</li><li><b>Critérios mais duros.</b> O Cade precisa demonstrar os seis critérios ao mesmo tempo, e não mais quatro dos seis. Também precisa mostrar, em decisão fundamentada, que o grupo funciona como controlador de acesso ou de um ecossistema digital. Ficam de fora os grupos que só vendem produtos ou serviços pela internet. Entidades da sociedade civil avaliam que X, Netflix e Spotify podem escapar.</li><li><b>Obrigações.</b> A designação não traz obrigações automáticas. Elas dependem de justificativa econômica e valem só para os serviços citados na decisão. A interoperabilidade pode ser cobrada (“gratuita ou onerosa”).</li><li><b>Salvaguardas.</b> O Cade fica proibido de impor obrigações que afetem a liberdade de expressão ou exijam moderação de conteúdo. A empresa investigada pode propor um plano voluntário de adequação.</li><li><b>Prazo.</b> A designação vale por 6 anos, e não mais por 10.</li><li><b>Superintendente.</b> É indicado pelo presidente da República e aprovado pelo Senado, com mandato de 2 anos e uma recondução. As comissões das duas Casas podem provocar o Cade a abrir processo.</li></ul>
+<p class="peq">Esses pontos vêm de <a href="https://www.cnnbrasil.com.br/politica/camara-aprova-projeto-que-cria-regras-para-big-techs/">CNN Brasil</a>, <a href="https://www.metropoles.com/brasil/camara-projeto-lula-conter-poder-das-big-techs">Metrópoles</a>, <a href="https://sbtnews.sbt.com.br/noticia/politica/camara-aprova-texto-que-amplia-concorrencia-para-big-techs">SBT News</a>, <a href="https://exame.com/brasil/camara-aprova-texto-base-do-pl-das-big-techs-que-cria-novas-regras-para-plataformas-digitais/">Exame</a> e <a href="https://iclnoticias.com.br/parecer-pl-big-techs-limita-fiscalizacao/">Agência Brasil, reproduzida pelo ICL</a>. Não foram conferidos no texto da redação final. O nome do órgão foi conferido na ementa da subemenda, nos dados abertos da Câmara.</p>
+<h2>As votações de 3 de dezembro</h2><p>A oposição obstruiu e perdeu todas as votações do dia. Os requerimentos foram apresentados por Sóstenes Cavalcante (PL-RJ). O texto principal foi para votação nominal por pedido de verificação, depois de aprovado em votação simbólica.</p>
+<div class="tabela"><table><thead><tr><th>Votação</th><th class="d num">Sim</th><th class="d num">Não</th><th class="d num">Abst.</th><th>Resultado</th></tr></thead><tbody><tr><td>Retirada de pauta, e pedido de votação nominal para ela</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitados (simbólicas)</td></tr><tr><td>Adiamento da discussão por uma sessão</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Retirado pelo autor</td></tr><tr><td>Adiamento da votação por uma sessão</td><td class="d num">166</td><td class="d num">277</td><td class="d num">2</td><td>Rejeitado</td></tr><tr><td><b>Subemenda substitutiva do relator (texto principal)</b></td><td class="d num"><b>311</b></td><td class="d num"><b>160</b></td><td class="d num">2</td><td><b>Aprovada</b></td></tr><tr><td>Destaque do PL, emenda 21 (integridade e conflitos de interesse no Cade)</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitada (simbólica)</td></tr><tr><td>Destaque do PL, emenda 26 (Bia Kicis, Evair Vieira de Melo, Sóstenes Cavalcante)</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitada (simbólica)</td></tr><tr><td>Destaque do PL, emenda 29 (Alex Manente, Gilberto Nascimento)</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitada (simbólica)</td></tr><tr><td>Destaque do PL, emenda 12 (Lucas Redecker, Priscila Costa)</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitada (simbólica)</td></tr><tr><td>Destaque do Novo, emenda 24 (limita as obrigações do art. 47-E)</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Rejeitada (simbólica)</td></tr><tr><td>Destaque do PSOL e da Rede, retira “ou onerosa” da interoperabilidade</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Mantido o texto (simbólica)</td></tr><tr><td>Redação final</td><td class="d num">—</td><td class="d num">—</td><td class="d num">—</td><td>Aprovada (simbólica)</td></tr></tbody></table></div>
+<p>O Novo retirou o destaque que suprimia toda a parte nova da lei (Título V-A). O PL retirou cinco destaques, três deles de emendas que o relator já tinha acolhido (2, 6 e 27). O presidente da Câmara, Hugo Motta (Republicanos-PB), não votou, como prevê o artigo 17 do Regimento.</p><h3 class="sub3">Orientações</h3>
+<div class="tabela"><table><thead><tr><th>Orientação</th><th>Adiamento</th><th>Texto principal</th></tr></thead><tbody><tr><td>Governo, Maioria</td><td>Não</td><td>Sim</td></tr><tr><td>Bloco de União, PP, PSD e outros</td><td>Não</td><td>Sim</td></tr><tr><td>Federação PT-PCdoB-PV, Federação PSOL-Rede</td><td>Não</td><td>Sim</td></tr><tr><td>Oposição, Minoria</td><td>Sim</td><td>Não</td></tr><tr><td>PL, Novo, Missão</td><td>Sim</td><td>Não</td></tr><tr><td>PSB, PDT, Avante, Solidariedade, PRD</td><td>sem orientação</td><td>sem orientação</td></tr></tbody></table></div>
+<p>Na urgência, em março, o mesmo bloco de União, PP e PSD liberou a bancada. Desta vez, orientou com o governo.</p>
+<h2>Como votaram os grupos políticos</h2><p>A extrema-direita votou contra o projeto nos dois critérios de contagem. A direita, não: o resultado depende do critério usado. Contada por partido, ela deu a maior parte dos votos que aprovaram o texto. Contada pelo comportamento de cada deputado, foi majoritariamente contra.</p><h3 class="sub3">Pelo grupo de cada deputado (critério do site)</h3><p class="leve">O site classifica cada deputado num grupo a partir das votações de que participou. É o mesmo critério das proposições-chave e da ficha de cada parlamentar. Os números mostram votos sim e não.</p>
+<div class="tabela"><table><thead><tr><th>Grupo</th><th class="d num">Urgência (18/3)</th><th class="d num">Adiamento (3/12)</th><th class="d num">Texto principal (3/12)</th></tr></thead><tbody><tr><td><span class="pt" style="--cor:var(--g-extrema)"></span>Extrema-direita</td><td class="d num">0 a 93</td><td class="d num">89 a 1</td><td class="d num"><b>1 a 90</b></td></tr><tr><td><span class="pt" style="--cor:var(--g-direita)"></span>Direita</td><td class="d num">29 a 65</td><td class="d num">60 a 32 (1 abst.)</td><td class="d num"><b>39 a 56</b> (1 abst.)</td></tr><tr><td><span class="pt" style="--cor:var(--g-centro)"></span>Centro-direita</td><td class="d num">128 a 28</td><td class="d num">16 a 139 (1 abst.)</td><td class="d num">157 a 14 (1 abst.)</td></tr><tr><td><span class="pt" style="--cor:var(--g-esquerda)"></span>Esquerda</td><td class="d num">119 a 0</td><td class="d num">1 a 105</td><td class="d num">114 a 0</td></tr><tr><td>Total</td><td class="d num">276 a 186</td><td class="d num">166 a 277 (2 abst.)</td><td class="d num">311 a 160 (2 abst.)</td></tr></tbody></table></div>
+<p class="peq">No adiamento, votar sim era votar com a oposição. O único voto sim da extrema-direita no texto principal foi de Professor Alcides (PSDB-GO), que o modelo de votos do site classifica nesse grupo.</p><h3 class="sub3">Pelos partidos (blocos do observatório)</h3><p class="leve">Aqui conta o partido do deputado na data do voto. Extrema-direita: PL, Novo e Missão. Direita: PP, União, Republicanos, Podemos e PSD. Centro-direita: MDB, PSDB, Avante, Solidariedade, PRD, Cidadania e DC. Esquerda: PT, PSOL, PCdoB, PSB, PDT, Rede e PV.</p>
+<div class="tabela"><table><thead><tr><th>Bloco por partido</th><th class="d num">Urgência (18/3)</th><th class="d num">Adiamento (3/12)</th><th class="d num">Texto principal (3/12)</th></tr></thead><tbody><tr><td><span class="pt" style="--cor:var(--g-extrema)"></span>Extrema-direita</td><td class="d num">3 a 85</td><td class="d num">92 a 1</td><td class="d num"><b>6 a 86</b></td></tr><tr><td><span class="pt" style="--cor:var(--g-direita)"></span>Direita</td><td class="d num">119 a 71</td><td class="d num">62 a 124</td><td class="d num"><b>136 a 64</b> (1 abst.)</td></tr><tr><td><span class="pt" style="--cor:var(--g-centro)"></span>Centro-direita</td><td class="d num">32 a 30</td><td class="d num">11 a 47 (2 abst.)</td><td class="d num">55 a 10 (1 abst.)</td></tr><tr><td><span class="pt" style="--cor:var(--g-esquerda)"></span>Esquerda</td><td class="d num">122 a 0</td><td class="d num">1 a 105</td><td class="d num">114 a 0</td></tr></tbody></table></div>
+<p>Os dois critérios divergem porque o modelo de votos mede sobretudo governo contra oposição. Por isso põe na centro-direita muitos deputados de partidos de direita que costumam votar com o governo. Pelos partidos, a direita votou 68% a favor do texto. Pelo grupo de cada deputado, 41%. Os dois números são verdadeiros. O primeiro mostra o peso dos partidos de direita na vitória do governo. O segundo mostra que os deputados mais alinhados à oposição ficaram contra.</p><p>Sem os 136 votos dos partidos de direita, o governo teria 175 votos. Se esses 136 deputados tivessem votado contra, o placar seria 175 a 296.</p>
+<h2>Partido por partido</h2><p>Entre os partidos de direita, o PSD e o União Brasil foram os que mais cresceram a favor do governo. O PSD passou de um empate (22 a 21) na urgência para 36 a 11 no texto. O União foi de 23 a 24 para 32 a 15. PP e Republicanos deram cerca de dois terços dos votos a favor nas duas votações. O Podemos foi o único a ficar mais dividido: de 14 a 2 para 16 a 10. No PL, os votos a favor subiram de 3 para 6.</p>
+<div class="compacta"><div class="tabela"><table><thead><tr><th>Partido</th><th>Bloco</th><th class="d num">Urgência, sim a não</th><th class="d num">Texto principal, sim a não</th><th>Orientação no texto</th></tr></thead><tbody><tr><td>PL</td><td>Extrema-direita</td><td class="d num">3 a 79</td><td class="d num">6 a 80</td><td>Não</td></tr><tr><td>Novo</td><td>Extrema-direita</td><td class="d num">0 a 5</td><td class="d num">0 a 5</td><td>Não</td></tr><tr><td>Missão</td><td>Extrema-direita</td><td class="d num">0 a 1</td><td class="d num">0 a 1</td><td>Não</td></tr><tr><td>PSD</td><td>Direita</td><td class="d num">22 a 21</td><td class="d num">36 a 11</td><td>Sim (bloco)</td></tr><tr><td>União Brasil</td><td>Direita</td><td class="d num">23 a 24</td><td class="d num">32 a 15</td><td>Sim (bloco)</td></tr><tr><td>PP</td><td>Direita</td><td class="d num">30 a 12</td><td class="d num">26 a 16</td><td>Sim (bloco)</td></tr><tr><td>Republicanos</td><td>Direita</td><td class="d num">30 a 12</td><td class="d num">26 a 12</td><td>Sim (bloco)</td></tr><tr><td>Podemos</td><td>Direita</td><td class="d num">14 a 2</td><td class="d num">16 a 10 (1 abst.)</td><td>Sim (bloco)</td></tr><tr><td>MDB</td><td>Centro-direita</td><td class="d num">20 a 12</td><td class="d num">30 a 6</td><td>—</td></tr><tr><td>PSDB</td><td>Centro-direita</td><td class="d num">2 a 11</td><td class="d num">15 a 2</td><td>—</td></tr><tr><td>Avante</td><td>Centro-direita</td><td class="d num">4 a 2</td><td class="d num">5 a 0</td><td>sem orientação</td></tr><tr><td>Solidariedade</td><td>Centro-direita</td><td class="d num">3 a 1</td><td class="d num">2 a 1 (1 abst.)</td><td>sem orientação</td></tr><tr><td>PRD</td><td>Centro-direita</td><td class="d num">2 a 2</td><td class="d num">2 a 0</td><td>sem orientação</td></tr><tr><td>Cidadania</td><td>Centro-direita</td><td class="d num">1 a 2</td><td class="d num">1 a 1</td><td>—</td></tr><tr><td>PT</td><td>Esquerda</td><td class="d num">67 a 0</td><td class="d num">62 a 0</td><td>Sim</td></tr><tr><td>PSB</td><td>Esquerda</td><td class="d num">14 a 0</td><td class="d num">14 a 0</td><td>sem orientação</td></tr><tr><td>PSOL</td><td>Esquerda</td><td class="d num">10 a 0</td><td class="d num">13 a 0</td><td>Sim</td></tr><tr><td>PCdoB</td><td>Esquerda</td><td class="d num">8 a 0</td><td class="d num">11 a 0</td><td>Sim</td></tr><tr><td>PDT</td><td>Esquerda</td><td class="d num">15 a 0</td><td class="d num">6 a 0</td><td>sem orientação</td></tr><tr><td>PV</td><td>Esquerda</td><td class="d num">4 a 0</td><td class="d num">6 a 0</td><td>Sim</td></tr><tr><td>Rede</td><td>Esquerda</td><td class="d num">4 a 0</td><td class="d num">2 a 0</td><td>Sim</td></tr></tbody></table></div></div>
+<p class="peq">Conta o partido do deputado na data de cada voto. Por isso há diferenças de tamanho entre março e dezembro, sobretudo no PSDB e no PDT. A orientação “bloco” é a do bloco liderado por União, PP e PSD. Os dados de orientação não trazem a lista dos partidos do bloco. Por isso, os partidos sem orientação própria aparecem com um travessão.</p><p>Os seis deputados do PL que votaram a favor do texto foram João Carlos Bacelar (BA), Pastor Gil (MA), Cezinha de Madureira (SP), Vinicius Carvalho (SP), Josimar Maranhãozinho (MA) e Detinha (MA). João Carlos Bacelar foi o único do PL a votar também contra o adiamento.</p>
+<h2>Da urgência ao mérito: quem mudou de lado</h2><p>Dos deputados que votaram nas duas ocasiões, 59 mudaram de lado entre a urgência, em 18 de março, e o texto principal. Quarenta passaram do não para o sim, e 19 do sim para o não. O saldo de 21 votos explica a maior parte do crescimento do governo, que passou de 276 para 311 votos. As ausências explicam o resto.</p>
+<div class="tabela"><table><thead><tr><th>Grupo (critério do site)</th><th class="d num">Não → Sim</th><th class="d num">Sim → Não</th><th class="d num">Manteve</th><th class="d num">Votou só na urgência</th><th class="d num">Votou só no texto</th></tr></thead><tbody><tr><td>Extrema-direita</td><td class="d num">1</td><td class="d num">0</td><td class="d num">80</td><td class="d num">12</td><td class="d num">10</td></tr><tr><td>Direita</td><td class="d num">18</td><td class="d num">9</td><td class="d num">54</td><td class="d num">12</td><td class="d num">14</td></tr><tr><td>Centro-direita</td><td class="d num">21</td><td class="d num">10</td><td class="d num">106</td><td class="d num">18</td><td class="d num">34</td></tr><tr><td>Esquerda</td><td class="d num">0</td><td class="d num">0</td><td class="d num">101</td><td class="d num">18</td><td class="d num">13</td></tr></tbody></table></div>
+<p class="peq">“Votou só” inclui quem não estava presente e quem não tinha mandato em uma das datas. Na direita, 18 deputados passaram a votar com o governo e 9 deixaram de votar. Em números líquidos, o governo ganhou 9 votos nesse grupo.</p>
+<p><b>Da direita e da extrema-direita, do não (urgência) para o sim (texto principal):</b> Amom Mandel (Republicanos-AM), Aécio Neves (PSDB-MG), Carlos Sampaio (PSD-SP), Célio Silveira (MDB-GO), Danilo Forte (PP-CE), Fabio Schiochet (União-SC), Fernando Rodolfo (PRD-PE), Hugo Leal (PSD-RJ), Icaro de Valmir (Republicanos-SE), Olival Marques (Podemos-PA), Pastor Gil (PL-MA), Paulo Alexandre Barbosa (PSD-SP), Paulo Litro (União-PR), Pedro Aihara (PP-MG), Ribamar Silva (Podemos-SP), Roberto Duarte (Republicanos-AC), Sergio Souza (MDB-PR), Stefano Aguiar (PSD-MG) e Professor Alcides (PSDB-GO).</p><p><b>Da direita, do sim (urgência) para o não (texto principal):</b> Beto Pereira (Republicanos-MS), Da Vitoria (PP-ES), Danrlei de Deus Hinterholz (PSD-RS), Dilceu Sperafico (PP-PR), Fábio Teruel (MDB-SP), Lafayette de Andrada (PL-MG), Maurício Carvalho (União-RO), Silvye Alves (União-GO) e Vermelho (PL-PR).</p><p class="peq">Os partidos são os de 3 de dezembro. O grupo é o do site, por isso aparecem deputados do PSDB, do MDB e do PRD classificados na direita ou na extrema-direita. Na centro-direita, 21 deputados passaram do não para o sim, entre eles sete do PSDB, e 10 fizeram o caminho inverso, cinco deles do Republicanos.</p>
+<h2>A bancada das plataformas digitais</h2><p>A bancada das plataformas digitais votou majoritariamente contra o texto: 103 votos não, 29 sim e 15 ausências entre os seus 147 deputados. São 44 deputados do núcleo e 103 aliados. O apoio ao projeto quase dobrou desde a urgência, quando a bancada tinha dado 16 votos a favor.</p>
+<div class="tabela"><table><thead><tr><th>Bancada das plataformas</th><th class="d num">Urgência: sim, não, ausentes</th><th class="d num">Adiamento: sim, não, ausentes</th><th class="d num">Texto principal: sim, não, ausentes</th></tr></thead><tbody><tr><td>Núcleo (44)</td><td class="d num">8, 34, 2</td><td class="d num">31, 9, 4</td><td class="d num">8, 32, 4</td></tr><tr><td>Aliados (103)</td><td class="d num">8, 92, 3</td><td class="d num">74, 15, 14</td><td class="d num">21, 71, 11</td></tr><tr><td><b>Total (147)</b></td><td class="d num">16, 126, 5</td><td class="d num">105, 24, 18</td><td class="d num"><b>29, 103, 15</b></td></tr></tbody></table></div>
+<ul><li><b>Por grupo, no texto principal:</b> extrema-direita, 1 sim, 70 não e 10 ausentes; direita, 11 sim, 27 não e 3 ausentes; centro-direita, 16 sim, 6 não e 2 ausentes; esquerda, 1 sim.</li><li><b>Da urgência ao texto:</b> 15 deputados da bancada passaram do não para o sim e 3 do sim para o não. Outros 12 que votaram não na urgência não votaram desta vez.</li><li><b>Fora da bancada:</b> dos 15 deputados que costumam votar com a pauta da bancada sem pertencer a ela, 8 votaram não e 7 votaram sim.</li></ul>
+<p class="aviso">A urgência do PL 4675 é uma das proposições-chave da bancada. Por isso, ter votado não em março ajudou a enquadrar parte desses deputados. O placar da urgência na tabela é, em parte, resultado do próprio critério. As votações de 3 de dezembro ainda não entraram no enquadramento. Os números vêm da lista de 3/12/2026 (decisões da equipe e, sem decisão, a regra). Este dossiê só traz contagens e não liga nomes de deputados à bancada.</p>
+<h2>O que vem depois</h2><p>O projeto segue para o Senado como PL 4.675-A/2025. Até a noite de 3 de dezembro, o Senado ainda não tinha relator nem calendário para ele. Segundo a imprensa, o governo quer aprovar o texto ainda em dezembro, antes da posse da nova legislatura, em fevereiro de 2027. A urgência aprovada na Câmara não vale no Senado, onde o projeto precisa de um novo pedido de urgência ou segue o rito normal das comissões. Se os senadores mudarem o texto, ele volta à Câmara.</p><p>Pontos que devem voltar ao debate no Senado:</p>
+<ul><li><b>Poder do Cade.</b> A oposição e as empresas criticam a delegação ao Cade para definir obrigações. Bia Kicis (PL-DF) falou em risco de politização e de “perseguição” a empresas.</li><li><b>Integridade do Cade.</b> Foi o tema da emenda 21, derrubada na Câmara. Um parecer da economista Elena Landau aponta regras de conflito de interesses mais fracas que as das agências reguladoras.</li><li><b>Alcance.</b> Com os seis critérios exigidos ao mesmo tempo, empresas como X, Netflix e Spotify podem ficar de fora, segundo entidades da sociedade civil.</li><li><b>Interoperabilidade paga.</b> O PSOL e a Rede tentaram derrubar a possibilidade de cobrança e perderam.</li><li><b>Liberdade de expressão.</b> Parte da oposição chama o projeto de “censura”, apesar da salvaguarda incluída pelo relator. A crítica veio, por exemplo, do líder da bancada evangélica, Gilberto Nascimento.</li><li><b>Pressão dos Estados Unidos.</b> Em julho, 20 congressistas republicanos pediram ao representante comercial dos EUA uma ação contra o Brasil por causa do projeto. O Planalto respondeu que não recuaria.</li></ul>
+<h2>Método e fontes</h2><h3 class="sub3">Como foi feito</h3>
+<ul><li><b>Votos.</b> Votos nominais da API de dados abertos da Câmara: urgência (votação 2579791-17, 18/3/2026), adiamento (2562481-42) e texto principal (2562481-46), as duas últimas de 3/12/2026. As demais votações do dia foram simbólicas e entram só com o resultado. O voto do presidente da Câmara (artigo 17) não conta no placar.</li><li><b>Grupos.</b> São dois critérios. O grupo de cada deputado vem do modelo de votos do site, o mesmo das proposições-chave e da ficha do parlamentar. Os blocos por partido seguem a divisão do observatório, com o partido na data do voto.</li><li><b>Bancada das plataformas.</b> Entram as decisões da equipe e, onde não houve decisão, o enquadramento automático. PT e PSOL ficam fora, como em todas as bancadas. Só contagens são publicadas.</li><li><b>Texto aprovado.</b> A descrição das mudanças vem da imprensa e será conferida com a redação final.</li></ul>
+<h3 class="sub3">Fontes</h3>
+<ul><li>Câmara dos Deputados, <a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2562481">ficha de tramitação do PL 4675/2025</a>.</li><li>Câmara dos Deputados, Dados Abertos: <a href="https://dadosabertos.camara.leg.br/api/v2/proposicoes/2562481/votacoes">votações</a>, <a href="https://dadosabertos.camara.leg.br/api/v2/proposicoes/2562481/tramitacoes">tramitações</a> e votos do <a href="https://dadosabertos.camara.leg.br/api/v2/votacoes/2562481-46/votos">texto principal</a>, do <a href="https://dadosabertos.camara.leg.br/api/v2/votacoes/2562481-42/votos">adiamento</a> e da <a href="https://dadosabertos.camara.leg.br/api/v2/votacoes/2579791-17/votos">urgência</a>.</li><li>CNN Brasil, <a href="https://www.cnnbrasil.com.br/politica/camara-aprova-projeto-que-cria-regras-para-big-techs/">Câmara aprova projeto que cria regras para big techs; texto vai ao Senado</a> (3/12/2026).</li><li>Metrópoles, <a href="https://www.metropoles.com/brasil/camara-projeto-lula-conter-poder-das-big-techs">Câmara aprova texto-base de projeto de Lula para conter poder das big techs</a> (3/12/2026).</li><li>SBT News, <a href="https://sbtnews.sbt.com.br/noticia/politica/camara-aprova-texto-que-amplia-concorrencia-para-big-techs">Câmara aprova texto que amplia concorrência para big techs</a> (3/12/2026).</li><li>Exame, <a href="https://exame.com/brasil/camara-aprova-texto-base-do-pl-das-big-techs-que-cria-novas-regras-para-plataformas-digitais/">Câmara aprova texto-base do PL das Big Techs</a> (3/12/2026).</li><li>Agência Brasil, reproduzida pelo ICL Notícias, <a href="https://iclnoticias.com.br/parecer-pl-big-techs-limita-fiscalizacao/">Novo parecer do PL das big techs limita alcance de fiscalização</a>.</li><li>CNN Brasil, <a href="https://www.cnnbrasil.com.br/economia/macroeconomia/congresso-dos-eua-pede-acao-de-trump-contra-brasil-por-projeto-de-big-techs/">Congresso dos EUA pede ação de Trump contra Brasil por projeto de big techs</a> (24/7/2026) e <a href="https://www.cnnbrasil.com.br/politica/planalto-ve-tentativa-dos-eua-de-barrar-projeto-sobre-big-techs/">Planalto vê tentativa dos EUA de barrar projeto sobre big techs</a> (27/7/2026).</li><li>Teletime, <a href="https://teletime.com.br/18/03/2026/camara-pl-mercados-digitais/">Câmara aprova urgência para PL dos Mercados Digitais</a> (18/3/2026).</li></ul>
+<div class="rodape">Dossiê elaborado a partir de dados públicos da Câmara dos Deputados e da cobertura da imprensa. Versão de 3 de dezembro de 2026.</div>
+</main>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0442ff160c604457a59372125331648a"}'></script>
+</body>
+</html>
