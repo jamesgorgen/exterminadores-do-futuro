@@ -1,21 +1,21 @@
 {
- "gerado": "2026-12-03T11:46:23+00:00",
+ "gerado": "2026-12-04T18:09:43+00:00",
  "planilhas": {
   "parlamentares.csv": {
    "linhas": 772,
-   "dados_de": "2026-12-03T11:44:23.546Z"
+   "dados_de": "2026-12-04T18:07:43.186Z"
   },
   "bancadas.csv": {
    "linhas": 1327,
-   "dados_de": "2026-12-02T23:45:55Z"
+   "dados_de": "2026-12-03T12:08:23Z"
   },
   "proposicoes.csv": {
-   "linhas": 2725,
-   "dados_de": "2026-12-03T11:44:23.546Z"
+   "linhas": 2729,
+   "dados_de": "2026-12-04T18:07:43.186Z"
   },
   "votacoes.csv": {
-   "linhas": 2497,
-   "dados_de": "2026-12-03T11:44:23.546Z"
+   "linhas": 2499,
+   "dados_de": "2026-12-04T18:07:43.186Z"
   },
   "emendas.csv": {
    "linhas": 649,
