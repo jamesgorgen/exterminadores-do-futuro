@@ -983,6 +983,7 @@ C230767,Rodrigo da Zaeli,Câmara,PL,MT,Extrema-direita,saude,Saúde privada,núc
 C230957,João Cury,Câmara,MDB,SP,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C230957,João Cury,Câmara,MDB,SP,Centro-direita,saude,Saúde privada,aliado,conferido pela equipe,não
 C230957,João Cury,Câmara,MDB,SP,Centro-direita,educacao,Educação privada,aliado,conferido pela equipe,não
+C233218,Nelinho Freitas,Câmara,MDB,CE,Centro-direita,agro,Agronegócio,aliado,regra automática,não
 C62881,Danilo Forte,Câmara,PP,CE,Direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C62881,Danilo Forte,Câmara,PP,CE,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C62881,Danilo Forte,Câmara,PP,CE,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
@@ -1065,10 +1066,6 @@ C74428,Mendonça Filho,Câmara,PL,PE,Direita,mineracao,Mineração,núcleo,confe
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,financeiro,Setor financeiro,aliado,regra automática,não
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,saude,Saúde privada,aliado,conferido pela equipe,não
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
-C74454,Eunício Oliveira,Câmara,MDB,CE,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C74454,Eunício Oliveira,Câmara,MDB,CE,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
-C74454,Eunício Oliveira,Câmara,MDB,CE,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
-C74454,Eunício Oliveira,Câmara,MDB,CE,Centro-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C74467,Damião Feliciano,Câmara,UNIÃO,PB,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,não
 C74478,Luciano Bivar,Câmara,MDB,PE,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,sim
 C74537,Claudio Cajado,Câmara,PP,BA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
