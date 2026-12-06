@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-05T18:09:20.159Z",
+ "gerado": "2026-12-06T17:58:35.344Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -7,7 +7,7 @@
   "fim": "2027-01-31"
  },
  "totais": {
-  "proposicoes": 29600,
+  "proposicoes": 29601,
   "direita": 2729,
   "extrema": 1829,
   "votacoes": 2501,
@@ -577,20 +577,20 @@
  },
  "blocos": {
   "T": {
-   "prop": 27160,
+   "prop": 27161,
    "pauta": 2729,
    "pautaExtrema": 1829,
    "vot": 1632,
-   "comSit": 27134,
-   "aprovada": 1231,
-   "lei": 381,
+   "comSit": 27139,
+   "aprovada": 1239,
+   "lei": 384,
    "arquivada": 1821,
    "fora": {
     "prop": 367,
     "pauta": 21,
-    "comSit": 365,
+    "comSit": 366,
     "aprovada": 146,
-    "lei": 113,
+    "lei": 114,
     "arquivada": 24,
     "tipos": {
      "executivo": 110,
@@ -615,8 +615,8 @@
      "vot": 1606,
      "venceu": 857,
      "comSit": 6359,
-     "aprovada": 193,
-     "lei": 33,
+     "aprovada": 196,
+     "lei": 34,
      "arquivada": 517
     },
     "direita": {
@@ -626,8 +626,8 @@
      "emExercicio": 137,
      "vot": 1572,
      "venceu": 1387,
-     "comSit": 6465,
-     "aprovada": 254,
+     "comSit": 6467,
+     "aprovada": 256,
      "lei": 59,
      "arquivada": 388
     },
@@ -638,19 +638,19 @@
      "emExercicio": 198,
      "vot": 1566,
      "venceu": 1501,
-     "comSit": 8011,
-     "aprovada": 308,
-     "lei": 88,
+     "comSit": 8012,
+     "aprovada": 311,
+     "lei": 89,
      "arquivada": 538
     },
     "esquerda": {
-     "prop": 5865,
+     "prop": 5866,
      "pauta": 194,
      "membros": 172,
      "emExercicio": 142,
      "vot": 1608,
      "venceu": 1217,
-     "comSit": 5854,
+     "comSit": 5855,
      "aprovada": 304,
      "lei": 80,
      "arquivada": 353
@@ -867,11 +867,11 @@
     },
     "cultura": {
      "n": 850,
-     "ap": 102,
+     "ap": 103,
      "g": {
       "centro": [
        268,
-       28,
+       29,
        8
       ],
       "esquerda": [
@@ -893,7 +893,7 @@
     },
     "violencia-mulher": {
      "n": 1153,
-     "ap": 61,
+     "ap": 62,
      "g": {
       "centro": [
        404,
@@ -902,7 +902,7 @@
       ],
       "extrema": [
        182,
-       3,
+       4,
        48
       ],
       "esquerda": [
@@ -1387,7 +1387,7 @@
     },
     "pequenos-negocios": {
      "n": 333,
-     "ap": 10,
+     "ap": 11,
      "g": {
       "centro": [
        112,
@@ -1401,7 +1401,7 @@
       ],
       "extrema": [
        57,
-       1,
+       2,
        5
       ],
       "esquerda": [
@@ -1569,11 +1569,11 @@
     },
     "ensino-superior": {
      "n": 360,
-     "ap": 14,
+     "ap": 15,
      "g": {
       "direita": [
        94,
-       4,
+       5,
        2
       ],
       "esquerda": [
@@ -1673,11 +1673,11 @@
     },
     "crime-organizado": {
      "n": 1010,
-     "ap": 31,
+     "ap": 32,
      "g": {
       "centro": [
        172,
-       3,
+       4,
        56
       ],
       "esquerda": [
@@ -1725,11 +1725,11 @@
     },
     "formacao-inovacao": {
      "n": 212,
-     "ap": 14,
+     "ap": 15,
      "g": {
       "direita": [
        62,
-       7,
+       8,
        0
       ],
       "centro": [
@@ -1777,7 +1777,7 @@
     },
     "profissionais-seguranca": {
      "n": 497,
-     "ap": 12,
+     "ap": 13,
      "g": {
       "direita": [
        116,
@@ -1786,7 +1786,7 @@
       ],
       "centro": [
        86,
-       0,
+       1,
        21
       ],
       "extrema": [
@@ -2584,20 +2584,20 @@
    }
   },
   "C": {
-   "prop": 23914,
+   "prop": 23915,
    "pauta": 2337,
    "pautaExtrema": 1559,
    "vot": 1431,
-   "comSit": 23909,
-   "aprovada": 872,
-   "lei": 302,
+   "comSit": 23914,
+   "aprovada": 880,
+   "lei": 305,
    "arquivada": 1669,
    "fora": {
     "prop": 293,
     "pauta": 9,
-    "comSit": 292,
+    "comSit": 293,
     "aprovada": 140,
-    "lei": 113,
+    "lei": 114,
     "arquivada": 24,
     "tipos": {
      "executivo": 110,
@@ -2622,8 +2622,8 @@
      "vot": 1405,
      "venceu": 716,
      "comSit": 5683,
-     "aprovada": 128,
-     "lei": 22,
+     "aprovada": 131,
+     "lei": 23,
      "arquivada": 481
     },
     "direita": {
@@ -2633,8 +2633,8 @@
      "emExercicio": 103,
      "vot": 1371,
      "venceu": 1197,
-     "comSit": 5216,
-     "aprovada": 123,
+     "comSit": 5218,
+     "aprovada": 125,
      "lei": 28,
      "arquivada": 319
     },
@@ -2645,19 +2645,19 @@
      "emExercicio": 184,
      "vot": 1367,
      "venceu": 1310,
-     "comSit": 7562,
-     "aprovada": 262,
-     "lei": 78,
+     "comSit": 7563,
+     "aprovada": 265,
+     "lei": 79,
      "arquivada": 528
     },
     "esquerda": {
-     "prop": 5143,
+     "prop": 5144,
      "pauta": 142,
      "membros": 148,
      "emExercicio": 125,
      "vot": 1409,
      "venceu": 1047,
-     "comSit": 5142,
+     "comSit": 5143,
      "aprovada": 208,
      "lei": 57,
      "arquivada": 317
@@ -2874,11 +2874,11 @@
     },
     "cultura": {
      "n": 759,
-     "ap": 76,
+     "ap": 77,
      "g": {
       "centro": [
        255,
-       25,
+       26,
        8
       ],
       "esquerda": [
@@ -2900,7 +2900,7 @@
     },
     "violencia-mulher": {
      "n": 1010,
-     "ap": 48,
+     "ap": 49,
      "g": {
       "centro": [
        390,
@@ -2909,7 +2909,7 @@
       ],
       "extrema": [
        160,
-       2,
+       3,
        40
       ],
       "esquerda": [
@@ -3368,7 +3368,7 @@
     },
     "pequenos-negocios": {
      "n": 287,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "centro": [
        105,
@@ -3382,7 +3382,7 @@
       ],
       "extrema": [
        56,
-       1,
+       2,
        5
       ],
       "esquerda": [
@@ -3550,11 +3550,11 @@
     },
     "ensino-superior": {
      "n": 306,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "direita": [
        69,
-       0,
+       1,
        1
       ],
       "esquerda": [
@@ -3654,11 +3654,11 @@
     },
     "crime-organizado": {
      "n": 911,
-     "ap": 23,
+     "ap": 24,
      "g": {
       "centro": [
        151,
-       1,
+       2,
        55
       ],
       "esquerda": [
@@ -3732,11 +3732,11 @@
     },
     "formacao-inovacao": {
      "n": 182,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "direita": [
        48,
-       0,
+       1,
        0
       ],
       "centro": [
@@ -3836,11 +3836,11 @@
     },
     "profissionais-seguranca": {
      "n": 441,
-     "ap": 8,
+     "ap": 9,
      "g": {
       "centro": [
        77,
-       0,
+       1,
        19
       ],
       "direita": [
@@ -6544,13 +6544,13 @@
     "PEC": {
      "n": 4,
      "aprovada": 1,
-     "lei": 0,
+     "lei": 1,
      "arquivada": 1,
      "tramitando": 2
     }
    },
-   "medianaDiasLei": 181,
-   "nLei": 35
+   "medianaDiasLei": 217,
+   "nLei": 36
   },
   "mpv": {
    "credito": {
@@ -7632,7 +7632,7 @@
   "fontes": {
    "mpv": 252,
    "orientacaoSenado": 144,
-   "gerado": "2026-12-04T19:58:11.998Z"
+   "gerado": "2026-12-05T19:37:31.341Z"
   }
  },
  "recentes": {
