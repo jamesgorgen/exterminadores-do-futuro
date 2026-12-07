@@ -117,14 +117,19 @@ for e in TIT:
             for bid in BID:
                 d = DEC.get(f'{kb}|{bid}')
                 x = (BJ.get(kb) or {}).get('b', {}).get(bid)
+                # Mesmo formato dos cartões da triagem (cat, t, V, A, E, C, ev), com a origem da herança.
+                base = {kk: (x or {}).get(kk, 0) for kk in ('V', 'A', 'E', 'C')} | {'ev': list((x or {}).get('ev') or [])}
                 if xp and ((d or {}).get('d') in ('nucleo', 'aliado') or (x and x['cat'] in ('nucleo', 'aliado'))):
-                    reg['b'][bid] = {'cat': 'fora', 'por': 'partido', 'xp': 1}; continue
+                    reg['b'][bid] = base | {'cat': 'fora', 't': 0, 'por': 'partido', 'xp': 1}; continue
                 if d and d.get('d'):
-                    reg['b'][bid] = {'cat': d['d'], 'por': 'equipe', 'herdado': kb, 'em': d.get('em') or d.get('t')}
+                    reg['b'][bid] = base | {'cat': d['d'] if d['d'] in ('nucleo', 'aliado', 'fora') else (x or {}).get('cat', 'duvida'), 't': 0 if d['d'] in ('nucleo', 'aliado', 'fora') else 1,
+                                           'por': 'equipe', 'herdado': kb, 'dh': d['d']}
                 elif x and not x.get('t') and x['cat'] in ('nucleo', 'aliado'):
-                    reg['b'][bid] = {'cat': x['cat'], 'por': 'regra', 'herdado': kb}
+                    reg['b'][bid] = base | {'cat': x['cat'], 't': 0, 'por': 'regra', 'herdado': kb}
                 elif x and x.get('t'):
-                    reg['b'][bid] = {'cat': x['cat'], 'por': 'triagem', 'herdado': kb, 't': 1}
+                    reg['b'][bid] = base | {'cat': x['cat'], 't': 1, 'por': 'triagem', 'herdado': kb}
+                else: continue
+                reg['b'][bid]['ev'] = reg['b'][bid]['ev'] + [['A', 0, 'Herança da 57ª', f"{'Decisão da equipe' if d and d.get('d') else 'Regra'} sobre o mandato anterior ({kb})", '']]
         for bid, x in reg['b'].items(): cont[(e['categoria'], bid, x['por'], x['cat'])] += 1
         # Quem volta ou troca de Casa sem registro na triagem atual passa também pela busca de vínculos dos novatos.
         if e['categoria'] != 'reeleito' and not reg['b']: NOVOS.append((k, e))
@@ -247,8 +252,8 @@ for k, e in NOVOS:
     for bid, s in S.items():
         cat, triar = enquadrar(s, {**LIM, **(BID[bid].get('limites') or {})})
         if not cat: continue
-        if xp: reg[bid] = {'cat': 'fora', 'por': 'partido', 'xp': 1, 'V': s['V'], 'ev': s['ev']}; cont[('novato', bid, 'partido', 'fora')] += 1; continue
-        r = {'cat': cat, 'por': 'regra', 't': 1 if triar else 0, 'V': s['V'], 'ev': s['ev']}
+        if xp: reg[bid] = {'cat': 'fora', 't': 0, 'por': 'partido', 'xp': 1, 'V': s['V'], 'A': 0, 'E': 0, 'C': 0, 'ev': s['ev']}; cont[('novato', bid, 'partido', 'fora')] += 1; continue
+        r = {'cat': cat, 'por': 'regra', 't': 1 if triar else 0, 'V': s['V'], 'A': 0, 'E': 0, 'C': 0, 'ev': s['ev']}
         if triar:
             na = BID[bid].get('nucleo_automatico')
             au = automatico(e.get('partido'), s, na) if na else None
@@ -260,7 +265,9 @@ for k, e in NOVOS:
         cont[('novato', bid, 'triagem' if r['t'] else 'regra', r['cat'])] += 1
 
 out = {'gerado': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'mes_receita': MES, 'versao_regras': REG.get('versao'),
-       'nota': 'Prévia da 58ª legislatura para a triagem de janeiro; não publicar antes de 1/2/2027.', 'p': saida}
+       'nota': 'Prévia da 58ª legislatura para a triagem de janeiro; não publicar antes de 1/2/2027.',
+       'bancadas': [{kk: b[kk] for kk in ('id', 'nome', 'descricao')} | {'pautas': b.get('pautas', [])} for b in BAN],
+       'fontes': {'frentes': True}, 'votacoes': {}, 'sugestoes': {}, 'proposicoes_chave': {}, 'alinhados': {}, 'excluidos_partido': [], 'p': saida}
 S3.put_object(Bucket=B, Key='legislatura/bancadas_58.json', Body=json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode(), ContentType='application/json')
 resumo = {'gerado': out['gerado'], 'eleitos': len(saida), 'por_categoria': collections.Counter(x['cat58'] for x in saida.values()),
           'com_alguma_bancada': sum(1 for x in saida.values() if any(b['cat'] in ('nucleo', 'aliado') for b in x['b'].values())),

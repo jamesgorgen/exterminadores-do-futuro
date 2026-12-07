@@ -107,12 +107,13 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
 <body>
 <header><div class="wrap">
   <h1>Observatório da Direita no Congresso<small>Triagem das bancadas</small></h1>
-  <div class="direita"><span class="estado" id="estadoToken"></span></div>
+  <div class="direita"><a class="estado" id="trocaLeg" href="?leg=58">Prévia da 58ª legislatura</a> <span class="estado" id="estadoToken"></span></div>
 </div></header>
 
 <div class="filtros"><div class="wrap">
   <select id="fBancada" aria-label="Bancada"></select>
   <select id="fLista" aria-label="Lista">
+    <option value="novatos" id="optNovatos" hidden>Novatos da 58ª a conferir</option>
     <option value="triar">A conferir (dúvidas e discrepâncias)</option>
     <option value="regra">Enquadrados por regra</option>
     <option value="retidos">Retidos no site: núcleo pela regra sem vínculo público</option>
@@ -129,6 +130,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
 </div></div>
 
 <main class="wrap">
+  <div class="aviso" id="avisoLeg" hidden>Prévia da 58ª legislatura (eleitos em 2026, posse em 1/2/2027). Reeleitos herdam a decisão da equipe e o enquadramento da 57ª; quem troca de Casa ou volta herda o do mandato anterior. Os novatos ainda não têm projetos, votos, comissões nem frentes: a regra usa só os sinais de vínculo (empresas pelo quadro de sócios da Receita, bens e ocupação declarados ao TSE em 2026, nome de urna e doações de sócios de empresas do setor). Nada desta prévia vai para o site antes da posse.</div>
   <div class="aviso">Material interno. Os vínculos de familiares e terceiros são indícios a verificar e não podem ser publicados sem checagem.</div>
   <p class="desc" id="descBancada"></p>
   <div class="situacao" id="situacao"></div>
@@ -172,6 +174,8 @@ const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const hoje = () => new Date().toISOString().slice(0, 10);
 
+const LEG58 = new URLSearchParams(location.search).get('leg') === '58';
+const CAT58 = { reeleito: 'Reeleito', novato: 'Novato', troca_de_casa: 'Troca de Casa', volta: 'Volta ao Congresso' };
 let dados = { bancadas: [], p: {}, votacoes: {} }, salvas = { decisoes: {}, votacoes: {}, proposicoes: {} }, limite = 25;
 const PEND0 = () => ({ decisoes: {}, votacoes: {}, proposicoes: {} });
 let pend = PEND0();
@@ -181,7 +185,13 @@ const nPend = () => Object.keys(pend.decisoes).length + [pend.votacoes, pend.pro
 
 async function json(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
 async function carregar() {
-  const [d, c, eu] = await Promise.all([json('/api/dados'), json('/api/decisoes'), json('/api/eu').catch(() => ({}))]);
+  if (LEG58) {
+    $('#trocaLeg').textContent = 'Voltar à legislatura atual'; $('#trocaLeg').href = location.pathname;
+    $('#avisoLeg').hidden = false; $('#optNovatos').hidden = false; $('#fLista').value = 'novatos';
+    for (const id of ['#abaV', '#abaA']) $(id).hidden = true;
+    document.title += ' · prévia da 58ª';
+  }
+  const [d, c, eu] = await Promise.all([json(LEG58 ? '/api/dados?leg=58' : '/api/dados'), json('/api/decisoes'), json('/api/eu').catch(() => ({}))]);
   dados = d; salvas = { decisoes: c.decisoes || {}, votacoes: c.votacoes || {}, proposicoes: c.proposicoes || {} };
   $('#fBancada').innerHTML = dados.bancadas.map(b => `<option value="${esc(b.id)}">${esc(b.nome)}</option>`).join('');
   const ult = ls.get('bancadas-ultima'); if (ult && dados.bancadas.some(b => b.id === ult)) $('#fBancada').value = ult;
@@ -209,6 +219,7 @@ function linhas() {
     if (tipo && !x.ev.some(e => e[2] === tipo && (e[1] || e[0] === 'contra'))) return false;
     if (q && !norm(`${p.n} ${p.s} ${p.uf}`).includes(q)) return false;
     const d = salvas.decisoes[chave(k, b)];
+    if (lista === 'novatos') return p.cat58 && p.cat58 !== 'reeleito' && x.t && !d;
     if (lista === 'triar') return x.t && !d;
     if (lista === 'regra') return !x.t && !d;
     // Mesma salvaguarda da página pública (robo/bancadas.py): núcleo pela regra sem evidência pública de vínculo
@@ -223,7 +234,7 @@ function linhas() {
 }
 function cartao([k, p]) {
   const b = bancada(), x = p.b[b], d = decisao(k, b), id = k.slice(1);
-  const oficial = p.c === 'S' ? `https://www25.senado.leg.br/web/senadores/senador/-/perfil/${id}` : `https://www.camara.leg.br/deputados/${id}`;
+  const oficial = k[0] === 'E' ? '' : p.c === 'S' ? `https://www25.senado.leg.br/web/senadores/senador/-/perfil/${id}` : `https://www.camara.leg.br/deputados/${id}`;
   const final = x.xp ? 'fora' : (d && d.d ? d.d : x.cat);
   const evs = ['V', 'A', 'contra'].flatMap(dim => x.ev.filter(e => e[0] === dim).map(e =>
     `<li><span class="tp ${dim}">${esc(DIM[dim])}</span><span>${e[5] ? '<span class="priv">Indício</span>' : ''}${esc(e[2])}: ${e[4] ? `<a href="${esc(e[4])}" target="_blank" rel="noopener noreferrer">${esc(e[3])}</a>` : esc(e[3])}${e[1] ? `<span class="pt">${e[1] > 0 ? '+' : ''}${e[1]}</span>` : ''}</span></li>`)).join('');
@@ -233,7 +244,7 @@ function cartao([k, p]) {
   const sug = x.sug ? ` <span class="selo s-sug ${esc(x.sug)}${sugDiv ? ' diverge' : ''}" title="${esc(x.sm || '')}">Sugestão: ${esc(CAT[x.sug])}${sugDiv ? ' (diverge)' : ''}</span>` : '';
   const bt = v => `<button type="button" class="${v}" data-d="${v}" aria-pressed="${d && d.d === v}">${CAT[v]}</button>`;
   return `<div class="cartao ${esc(final)} ${chave(k, b) in pend.decisoes ? 'pendente' : ''}" data-k="${esc(k)}">
-    <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''} · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a></span><span class="lado">${estado}${sug}</span></div>
+    <div class="topo"><span class="num">${esc(p.n)}</span><span class="meta">${esc(p.s)}/${esc(p.uf || '')}, ${CASA[p.c] || ''}${p.g ? ', ' + esc(GRUPO[p.g] || p.g) : ''}${p.cat58 ? ' · ' + esc(CAT58[p.cat58] || p.cat58) : ''}${oficial ? ` · <a href="${esc(oficial)}" target="_blank" rel="noopener">perfil oficial</a>` : ''}</span><span class="lado">${estado}${sug}</span></div>
     <p class="pontos">Vínculo <b>${x.V}</b> · Atuação <b>${x.A}</b> (específica ${x.E})${x.C ? ` · Contra a pauta <b>${x.C}</b>` : ''}</p>
     ${membros(k, p).length >= 2 ? `<div class="outras"><span>Está em ${membros(k, p).length} bancadas. Para mudar em outra, clique nela:</span> ${membros(k, p).map(([bid, f]) => `<button type="button" class="ir-b${bid === b ? ' atual' : ''}" data-irb="${esc(bid)}" data-k="${esc(k)}" ${bid === b ? 'aria-current="true"' : ''}>${esc((dados.bancadas.find(z => z.id === bid) || {}).nome || bid)} · ${f === 'nucleo' ? 'núcleo' : 'aliado'}</button>`).join(' ')}</div>` : ''}
     ${x.sug ? `<p class="pontos">Sugestão da regra: <b>${esc(CAT[x.sug])}</b> (${esc(x.sm || '')}). Confirme ou mude abaixo.</p>` : ''}

@@ -3,10 +3,12 @@
 //   bancadas/bancadas.json   gerado pelo robô robo/bancadas.py
 //   bancadas/decisoes.json   decisões e votações-chave da equipe
 //   bancadas/historico/...   uma cópia de cada gravação, com autor e data
+//   legislatura/bancadas_58.json  prévia da 58ª legislatura (eleitos de 2026), aberta com ?leg=58
 import PAGINA from './index.html';
 
 const DADOS = 'bancadas/bancadas.json';
 const DECISOES = 'bancadas/decisoes.json';
+const DADOS_58 = 'legislatura/bancadas_58.json';
 const json = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
 const SEG = { 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex, nofollow', 'cache-control': 'no-store' };
 
@@ -108,7 +110,8 @@ export default {
     if (url.pathname === '/' || url.pathname === '/index.html') return new Response(PAGINA, { headers: { 'content-type': 'text/html; charset=utf-8', ...SEG } });
     if (url.pathname === '/api/eu') return json({ email: u.email, equipe: u.team });
     if (url.pathname === '/api/dados') {
-      const o = await env.R2.get(DADOS);
+      // ?leg=58: prévia da 58ª legislatura (eleitos de 2026), de robo/analises/bancadas_eleitos_58.py, para a triagem de janeiro.
+      const o = await env.R2.get(url.searchParams.get('leg') === '58' ? DADOS_58 : DADOS);
       if (!o) return json({ erro: 'Os dados ainda não foram gerados pelo robô.' }, 404);
       return new Response(o.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }
