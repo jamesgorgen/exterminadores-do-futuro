@@ -132,7 +132,7 @@ Feito em 7/12 (etapa b):
 - Triagem: link "Prévia da 58ª legislatura" (`?leg=58`) com a lista "Novatos da 58ª não conferidos", que inclui também os enquadrados pela regra, porque ela só viu vínculo. Testada com dados simulados; o Worker foi publicado.
 - Pendente para janeiro: familiares e terceiros dos novatos; trocar a chave provisória `E…` pelo identificador oficial na posse (as decisões da equipe gravadas com `E…` precisam ser migradas).
 
-Etapas seguintes (agendadas): (a) feita em 3/12; (b) feita em 7/12; (b) enquadramento automático dos novatos nas bancadas com a Receita e o TSE 2026; (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
+Etapas seguintes (agendadas): (a) feita em 3/12; (b) feita em 7/12 (refazer com os 8 do Amapá na etapa c); (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
 
 ## Pendências do James
 - Critério escrito do núcleo de plataformas, para o método da página de bancadas.
