@@ -113,7 +113,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 1
 <div class="filtros"><div class="wrap">
   <select id="fBancada" aria-label="Bancada"></select>
   <select id="fLista" aria-label="Lista">
-    <option value="novatos" id="optNovatos" hidden>Novatos da 58ª a conferir</option>
+    <option value="novatos" id="optNovatos" hidden>Novatos da 58ª não conferidos (regra e dúvidas)</option>
     <option value="triar">A conferir (dúvidas e discrepâncias)</option>
     <option value="regra">Enquadrados por regra</option>
     <option value="retidos">Retidos no site: núcleo pela regra sem vínculo público</option>
@@ -219,7 +219,9 @@ function linhas() {
     if (tipo && !x.ev.some(e => e[2] === tipo && (e[1] || e[0] === 'contra'))) return false;
     if (q && !norm(`${p.n} ${p.s} ${p.uf}`).includes(q)) return false;
     const d = salvas.decisoes[chave(k, b)];
-    if (lista === 'novatos') return p.cat58 && p.cat58 !== 'reeleito' && x.t && !d;
+    // Novatos, quem troca de Casa e quem volta: todos os não conferidos, inclusive os enquadrados pela regra, porque a
+    // regra só viu sinais de vínculo (ainda não há atuação na 58ª).
+    if (lista === 'novatos') return p.cat58 && p.cat58 !== 'reeleito' && !d && !(x.por === 'equipe');
     if (lista === 'triar') return x.t && !d;
     if (lista === 'regra') return !x.t && !d;
     // Mesma salvaguarda da página pública (robo/bancadas.py): núcleo pela regra sem evidência pública de vínculo

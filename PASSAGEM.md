@@ -126,7 +126,13 @@ Feito em 3/12 (etapa a):
 - Site: `legislatura.js` em index, bancadas, dossiê, posições e emendas. `LEG.dados(nome)` aponta para `dados/` (atual) ou `dados/leg<n>/` (legislatura encerrada, aberta com `?leg=<n>`). A barra com o seletor só aparece quando alguma legislatura tem `"arquivo"` em `legislaturas.json`; ela mantém `?leg` nos links internos e nos endereços que as páginas reescrevem, e um `?leg` sem cópia volta para a página normal. Testado com uma cópia simulada da 57ª. Arquivos por ano (`proposicoes-AAAA`, `votacoes-AAAA`) e o mapa ficam em `dados/`. A página de bancadas não mostra as novidades do setor na legislatura encerrada.
 - Pendências para janeiro: etiqueta "vem da 57ª" nos projetos antigos em tramitação e textos fixos como "desde 2023" na faixa e no método; balanço do governo por mandato presidencial (MPs editadas em janeiro de 2027 caem na 57ª pela data); páginas de revisão e da área do usuário ficam sempre na legislatura atual.
 
-Etapas seguintes (agendadas): (a) feita em 3/12; (b) enquadramento automático dos novatos nas bancadas com a Receita e o TSE 2026; (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
+Feito em 7/12 (etapa b):
+- As execuções diárias depois da etapa (a) passaram sem erro; os totais só cresceram com dados novos (29.548 → 29.601 proposições, 2.497 → 2.501 votações).
+- `robo/analises/bancadas_eleitos_58.py` (run 47826789375) gravou `legislatura/bancadas_58.json` no R2 para 559 eleitos titulares: 312 reeleitos, 219 novatos, 19 que trocam de Casa e 9 que voltam. Reeleitos herdaram 698 decisões da equipe (249 núcleo, 360 aliado, 89 não pertence) e 81 enquadramentos da regra; só 1 caso herdado ainda pendente. Novatos (com os que voltam): 162 com empresas no quadro de sócios, 222 com bens declarados; pela regra, 55 núcleo e 14 aliado automáticos, 22 para triagem (16 em educação), 13 fora por partido (PT/PSOL). Doações de 2026: nenhuma lida (a prestação de contas de 2026 no R2 parece ainda sem as receitas; a próxima execução registra os arquivos do zip).
+- Triagem: link "Prévia da 58ª legislatura" (`?leg=58`) com a lista "Novatos da 58ª não conferidos", que inclui também os enquadrados pela regra, porque ela só viu vínculo. Testada com dados simulados; o Worker foi publicado.
+- Pendente para janeiro: familiares e terceiros dos novatos; trocar a chave provisória `E…` pelo identificador oficial na posse (as decisões da equipe gravadas com `E…` precisam ser migradas).
+
+Etapas seguintes (agendadas): (a) feita em 3/12; (b) feita em 7/12; (b) enquadramento automático dos novatos nas bancadas com a Receita e o TSE 2026; (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
 
 ## Pendências do James
 - Critério escrito do núcleo de plataformas, para o método da página de bancadas.

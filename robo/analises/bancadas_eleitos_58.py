@@ -148,6 +148,7 @@ CPF_K = {dig(e.get('cpf')): k for k, e in NOVOS}
 z = baixar('tse/prestacao_de_contas_eleitorais_candidatos_2026.zip')
 if z:
     with zipfile.ZipFile(z) as zf:
+        log('prestação de contas 2026:', [n for n in zf.namelist() if 'BRASIL' in n][:8])
         for n in zf.namelist():
             if not (n.startswith('receitas_candidatos') and 'BRASIL' in n and 'originario' not in n and n.endswith('.csv')): continue
             with zf.open(n) as f:
