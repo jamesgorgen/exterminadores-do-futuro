@@ -1,5 +1,5 @@
 {
- "inicio": "2026-12-07T22:59:49.303Z",
+ "inicio": "2026-12-08T21:26:49.415Z",
  "modo": "diario",
  "amostras": {
   "camara_deputado": {
@@ -43,7 +43,7 @@
    "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2458742-137",
    "siglaOrgao": "PLEN",
    "descricao": "Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 34, de 2024. Sim: 465; Total: 465.",
-   "siglaBancada": "Bl UniPpPsd...",
+   "siglaBancada": "Fdr PT-PCdoB-PV",
    "uriBancada": "",
    "orientacao": "Sim"
   },
@@ -91,73 +91,73 @@
    "siglaVotoParlamentar": "Não"
   },
   "senado_comissao_votacao": {
-   "CodigoVotacao": "42027",
+   "CodigoVotacao": "42406",
    "SiglaCasaColegiado": "SF",
-   "CodigoReuniao": "14969",
-   "DataHoraInicioReuniao": "2026-11-11T09:26:00",
-   "NumeroReuniaoColegiado": "52",
-   "TipoReuniao": "Extraordinária",
-   "CodigoColegiado": "40",
-   "SiglaColegiado": "CAS",
-   "NomeColegiado": "Comissão de Assuntos Sociais",
-   "CodigoParlamentarPresidente": "742",
-   "NomeParlamentarPresidente": "Marcelo Castro",
-   "IdentificacaoMateria": "PL 4366/2024",
-   "DescricaoIdentificacaoMateria": "Projeto de Lei n° 4366, de 2024",
-   "DescricaoVotacao": "PL 4366/2024 e emenda, nos termos do relatório apresentado",
-   "Votos": "{\"Voto\":[{\"CodigoParlamentar\":\"4531\",\"NomeParlamentar\":\"Jayme Campos\",\"SiglaPartidoParlamentar\":\"UNIÃO\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5386\",\"NomeParlamentar\":\"Professora Dorinha Seabra\",\"SiglaPartidoParlamentar\":\"UNIÃO\",\"SiglaCasaParl",
+   "CodigoReuniao": "15096",
+   "DataHoraInicioReuniao": "2026-12-08T10:05:00",
+   "NumeroReuniaoColegiado": "29",
+   "TipoReuniao": "Ordinária",
+   "CodigoColegiado": "38",
+   "SiglaColegiado": "CAE",
+   "NomeColegiado": "Comissão de Assuntos Econômicos",
+   "CodigoParlamentarPresidente": "70",
+   "NomeParlamentarPresidente": "Renan Calheiros",
+   "IdentificacaoMateria": "PL 3040/2025",
+   "DescricaoIdentificacaoMateria": "Projeto de Lei n° 3040, de 2025",
+   "DescricaoVotacao": "PL 3040/2025, nos termos do Relatório.",
+   "Votos": "{\"Voto\":[{\"CodigoParlamentar\":\"5982\",\"NomeParlamentar\":\"Alessandro Vieira\",\"SiglaPartidoParlamentar\":\"MDB\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5502\",\"NomeParlamentar\":\"Plínio Valério\",\"SiglaPartidoParlamentar\":\"PSDB\",\"SiglaCasaParlamentar\":",
    "TotalVotosSim": "13",
-   "TotalVotosNao": "0",
+   "TotalVotosNao": "1",
    "TotalVotosAbstencao": "0"
   },
   "senado_comissao_voto": {
-   "CodigoParlamentar": "4531",
-   "NomeParlamentar": "Jayme Campos",
-   "SiglaPartidoParlamentar": "UNIÃO",
+   "CodigoParlamentar": "5982",
+   "NomeParlamentar": "Alessandro Vieira",
+   "SiglaPartidoParlamentar": "MDB",
    "SiglaCasaParlamentar": "SF",
    "QualidadeVoto": "S",
    "VotoPresidente": "false"
   },
   "camara_proposicao": {
-   "id": 2645042,
-   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2645042",
-   "siglaTipo": "PL",
-   "codTipo": 139,
-   "numero": 5239,
+   "id": 2604173,
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2604173",
+   "siglaTipo": "PEC",
+   "codTipo": 136,
+   "numero": 3,
    "ano": 2026,
-   "ementa": "Altera o artigo 6.º da Lei n.º 14.601, de 19 de junho de 2023, para prever a manutenção das famílias beneficiárias do Programa Bolsa Família na regra de proteção pelo período de vinte e quatro meses, contados da obtenção de emprego formal por um ou mais de seus integrantes, com a assinatura da Carteira de Trabalho e Previdência Social, garantida, durante todo o período, a percepção de cem por cento do valor do benefício a que a família teria direito, independentemente do valor da renda gerada pelo novo vínculo empregatício.",
-   "dataApresentacao": "2026-08-31T20:10"
+   "ementa": "Altera o art. 155 da Constituição Federal para estabelecer alíquota máxima e base de cálculo exclusiva do Imposto sobre a Propriedade de Veículos Automotores – IPVA, e acrescenta dispositivos ao Ato das Disposições Constitucionais Transitórias para limitar despesas com publicidade institucional e com o Poder Legislativo.",
+   "dataApresentacao": "2026-02-24T15:48"
   },
   "senado_proposicao": {
-   "autoria": "Câmara dos Deputados",
+   "autoria": "Senador Plínio Valério (PSDB/AM)",
    "casaIdentificadora": "SF",
-   "codigoMateria": 176084,
-   "dataApresentacao": "2026-10-23",
-   "dataSituacaoAtual": "2026-10-26",
-   "dataUltimaAtualizacao": "2026-10-29T18:15:14.134",
-   "ementa": "Institui o Dia Nacional dos Consórcios Públicos.",
+   "codigoMateria": 176100,
+   "dataApresentacao": "2026-10-27",
+   "dataSituacaoAtual": "2026-10-27",
+   "dataUltimaAtualizacao": "2026-11-03T16:15:01.161",
+   "ementa": "Altera a Lei nº 9.250, de 26 de dezembro de 1995, para prever a dedução, da base de cálculo do Imposto sobre a Renda das Pessoas Físicas, até o limite anual que especifica, de pagamentos efetuados, no ano-calendário, a médicos veterinários, clínicas e hospitais veterinários destinados à cobertura de despesas com tratamento de animais domésticos de companhia ou estimação registrados no Cadastro Nacional de Animais Domésticos.",
    "enteIdentificador": "SF",
-   "id": 9116818,
-   "identificacao": "PL 1975/2024",
-   "objetivo": "Revisora",
+   "id": 9117720,
+   "identificacao": "PL 5668/2026",
+   "objetivo": "Iniciadora",
    "situacaoAtual": "AGUARDANDO DESPACHO",
    "tipoConteudo": "Norma Geral",
    "tipoDocumento": "Projeto de Lei Ordinária",
    "tramitando": "Sim",
    "ultimaInformacaoAtualizada": "PUBLICACAO_OFICIAL",
-   "urlDocumento": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/7188f859-86e8-47f4-ac44-3e64da9c41c1"
+   "urlDocumento": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/5b63fb2d-785c-470f-8f10-f9af7b787e7a"
   },
   "camara_arq_autor": {
-   "idProposicao": 2662405,
-   "uriProposicao": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662405",
-   "idDeputadoAutor": 204526,
-   "uriAutor": "https://dadosabertos.camara.leg.br/api/v2/deputados/204526",
+   "idProposicao": 2662639,
+   "uriProposicao": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+   "idDeputadoAutor": 74400,
+   "uriAutor": "https://dadosabertos.camara.leg.br/api/v2/deputados/74400",
    "codTipoAutor": 10000,
    "tipoAutor": "Deputado(a)",
-   "nomeAutor": "Luiz Philippe de Orleans e Bragança",
-   "siglaPartidoAutor": "PL",
-   "uriPartidoAutor": "https://dadosabertos.camara.leg.br/api/v2/partidos/37906",
-   "siglaUFAutor": "SP",
+   "nomeAutor": "Paulo Pimenta",
+   "siglaPartidoAutor": "PT",
+   "uriPartidoAutor": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+   "siglaUFAutor": "RS",
    "ordemAssinatura": "1",
    "proponente": "1"
   },
@@ -204,31 +204,34 @@
   "votacoes_C_plenario": 146,
   "votacoes_C_comissao": 36,
   "votacoes_sem_sim_nao": 1,
-  "camara_dias_completados_pela_api": 3,
+  "camara_dias_completados_pela_api": 4,
   "senado_semanas_sem_votacao": 2,
   "senado_janelas_divididas": 1,
   "senado_plenario_votacoes_achadas": 15,
   "votacoes_S_plenario": 15,
-  "senado_comissao_votacoes_achadas": 33,
-  "votacoes_S_comissao": 33,
-  "proposicoes_camara_registros": 9589,
+  "senado_comissao_votacoes_achadas": 37,
+  "votacoes_S_comissao": 37,
+  "proposicoes_camara_registros": 9643,
   "proposicoes_data_corrigida": 5,
-  "senado_processo_registros": 258,
-  "proposicoes_senado": 71,
+  "senado_processo_registros": 227,
+  "proposicoes_senado": 73,
   "proposicoes_senado_sem_autor_parlamentar": 1,
-  "relatorias_senado": 2499,
+  "relatorias_senado": 2509,
   "numeracao_lacunas_PL": 9,
   "numeracao_lacunas_PLP": 1,
   "numeracao_lacunas_PDL": 0,
   "rotina_outorga": 2407,
   "rotina_administrativa": 33,
   "votacoes_com_materia_recuperada": 57,
-  "votacoes_ligadas_a_materia_principal": 1362,
-  "classificados": 25,
-  "grau_certeza_alta": 5,
-  "graduados": 5,
-  "legislatura_57_votacoes": 2501,
-  "legislatura_57_proposicoes": 29626,
+  "votacoes_ligadas_a_materia_principal": 1366,
+  "classificados": 47,
+  "grau_segunda_leitura": 2,
+  "grau_para_revisao": 1,
+  "grau_duvida_so_de_grau": 1,
+  "grau_certeza_alta": 2,
+  "graduados": 4,
+  "legislatura_57_votacoes": 2505,
+  "legislatura_57_proposicoes": 29673,
   "confirmacoes_em_bloco": 2703,
   "correcoes_aplicadas": 4410,
   "grupo_pelos_votos_diferente": 175,
@@ -240,26 +243,26 @@
   "senado_atual": {
    "url": "https://legis.senado.leg.br/dadosabertos/senador/lista/atual.json",
    "tamanho": 129043,
-   "inicio": "{\"ListaParlamentarEmExercicio\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/ListaParlamentarEmExerciciov4.xsd\",\"Metadados\":{\"Versao\":\"07/12/2026 19:53:49\",\"VersaoServico\":\"4\",\"DataVersaoServico\":\"2020-07-15\",\"DescricaoDataSet\":\"Lista dos Parlamentares que estão atualmente em Exercício. Informações atuais sobre o Parlamentar.\"},\"Parlamentares\":{\"Parlamentar\":[{\"IdentificacaoParlamentar\":{\"CodigoParlamentar\":\"5672\",\"CodigoPublicoNaLegAtual\":\"800\",\"NomeParlamentar\":\"Alan Rick\",\"NomeCompletoParlamentar\":\"Alan Rick Miranda\",\"SexoParlamentar\":\"Masculino\",\"FormaTratamento\":\"Senador \",\"UrlFotoParlamentar\":\"http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5672.jpg\",\"UrlPaginaParlamentar\":\"http://www25.senado.leg.br/web/senadores/senador/-/perfil/5672\",\"EmailParlamentar\":\"sen.alanrick@senado.leg.br\",\"Telefones\":{\"Telefone\":[{\"NumeroTelefone\":\"33036333\",\"OrdemPublicacao\":\"1\",\"IndicadorFax\":\"Não\"}]},\"SiglaPartidoParlamentar\":\"REPUBLICANOS\",\"UfParlamentar\":\"AC\",\"Bloco\":{\"CodigoBloco\":\"346\",\"NomeBloco\":\"Bloco Parlamentar Aliança\",\"NomeApelido\":\"BLALIANÇA\",\"DataCriacao\":\"2023-03-20\"},\"MembroMesa\":\"Não\",\"MembroLideranca\":\"Sim\"},\"Mandato\":{\"CodigoMandato\":\"596\",\"UfParlamentar\":\"AC\",\"PrimeiraLegislaturaDoMandato\":{\"NumeroLegislatura\":\"57\",\"DataInicio\":\"2023-02-01\",\"DataFim\":\"2027-01-31\"},\"SegundaLegislaturaDoMandato\":{\"NumeroLegislatura\":\"58\",\"DataInicio\":\"2027-02-01\",\"DataFim\":\"2031-01-31\"},\"DescricaoParticipacao\":\"Titular\",\"Suplentes\":{\"Suplente\":["
+   "inicio": "{\"ListaParlamentarEmExercicio\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/ListaParlamentarEmExerciciov4.xsd\",\"Metadados\":{\"Versao\":\"08/12/2026 18:23:15\",\"VersaoServico\":\"4\",\"DataVersaoServico\":\"2020-07-15\",\"DescricaoDataSet\":\"Lista dos Parlamentares que estão atualmente em Exercício. Informações atuais sobre o Parlamentar.\"},\"Parlamentares\":{\"Parlamentar\":[{\"IdentificacaoParlamentar\":{\"CodigoParlamentar\":\"5672\",\"CodigoPublicoNaLegAtual\":\"800\",\"NomeParlamentar\":\"Alan Rick\",\"NomeCompletoParlamentar\":\"Alan Rick Miranda\",\"SexoParlamentar\":\"Masculino\",\"FormaTratamento\":\"Senador \",\"UrlFotoParlamentar\":\"http://www.senado.leg.br/senadores/img/fotos-oficiais/senador5672.jpg\",\"UrlPaginaParlamentar\":\"http://www25.senado.leg.br/web/senadores/senador/-/perfil/5672\",\"EmailParlamentar\":\"sen.alanrick@senado.leg.br\",\"Telefones\":{\"Telefone\":[{\"NumeroTelefone\":\"33036333\",\"OrdemPublicacao\":\"1\",\"IndicadorFax\":\"Não\"}]},\"SiglaPartidoParlamentar\":\"REPUBLICANOS\",\"UfParlamentar\":\"AC\",\"Bloco\":{\"CodigoBloco\":\"346\",\"NomeBloco\":\"Bloco Parlamentar Aliança\",\"NomeApelido\":\"BLALIANÇA\",\"DataCriacao\":\"2023-03-20\"},\"MembroMesa\":\"Não\",\"MembroLideranca\":\"Sim\"},\"Mandato\":{\"CodigoMandato\":\"596\",\"UfParlamentar\":\"AC\",\"PrimeiraLegislaturaDoMandato\":{\"NumeroLegislatura\":\"57\",\"DataInicio\":\"2023-02-01\",\"DataFim\":\"2027-01-31\"},\"SegundaLegislaturaDoMandato\":{\"NumeroLegislatura\":\"58\",\"DataInicio\":\"2027-02-01\",\"DataFim\":\"2031-01-31\"},\"DescricaoParticipacao\":\"Titular\",\"Suplentes\":{\"Suplente\":["
   },
   "senado_afastados": {
    "url": "https://legis.senado.leg.br/dadosabertos/senador/afastados.json",
    "tamanho": 56886,
-   "inicio": "{\"AfastamentoAtual\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/AfastamentoAtualv4.xsd\",\"Metadados\":{\"Versao\":\"07/12/2026 19:18:43\",\"VersaoServico\":\"4\",\"DataVersaoServico\":\"2021-09-09\",\"DescricaoDataSet\":\"Lista dos Senadores atualmente afastados (Fora de Exercício).\"},\"Parlamentares\":{\"Parlamentar\":[{\"IdentificacaoParlamentar\":{\"CodigoParlamentar\":\"6366\",\"NomeParlamentar\":\"André Amaral\",\"NomeCompletoParlamentar\":\"Andre Augusto Castro do Amaral\",\"SexoParlamentar\":\"Masculino\",\"FormaTratamento\":\"Senador\",\"UrlFotoParlamentar\":\"http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6366.jpg\",\"UrlPaginaParlamentar\":\"http://www25.senado.leg.br/web/senadores/senador/-/perfil/6366\",\"EmailParlamentar\":\"sen.andreamaral@senado.leg.br\",\"SiglaPartidoParlamentar\":\"UNIÃO\"},\"Mandato\":{\"CodigoMandato\":\"605\",\"UfParlamentar\":\"PB\",\"PrimeiraLegislaturaDoMandato\":{\"NumeroLegislatura\":\"57\",\"DataInicio\":\"2023-02-01\",\"DataFim\":\"2027-01-31\"},\"SegundaLegislaturaDoMandato\":{\"NumeroLegislatura\":\"58\",\"DataInicio\":\"2027-02-01\",\"DataFim\":\"2031-01-31\"},\"DescricaoParticipacao\":\"1º Suplente\",\"Titular\":{\"DescricaoParticipacao\":\"Titular\",\"CodigoParlamentar\":\"4642\",\"NomeParlamentar\":\"Efraim Filho\"},\"Suplentes\":{\"Suplente\":[{\"DescricaoParticipacao\":\"2º Suplente\",\"CodigoParlamentar\":\"6367\",\"NomeParlamentar\":\"Erik Marinho\"}]},\"Exercicios\":{\"Exercicio\":[{\"CodigoExercicio\":\"3063\",\"DataInicio\":\"2024-06-20\",\"DataFim\":\"2024-10-17\",\"SiglaCausaAfastamento\":\"RET\",\"DescricaoCausaAfastame"
+   "inicio": "{\"AfastamentoAtual\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/AfastamentoAtualv4.xsd\",\"Metadados\":{\"Versao\":\"08/12/2026 18:18:43\",\"VersaoServico\":\"4\",\"DataVersaoServico\":\"2021-09-09\",\"DescricaoDataSet\":\"Lista dos Senadores atualmente afastados (Fora de Exercício).\"},\"Parlamentares\":{\"Parlamentar\":[{\"IdentificacaoParlamentar\":{\"CodigoParlamentar\":\"6366\",\"NomeParlamentar\":\"André Amaral\",\"NomeCompletoParlamentar\":\"Andre Augusto Castro do Amaral\",\"SexoParlamentar\":\"Masculino\",\"FormaTratamento\":\"Senador\",\"UrlFotoParlamentar\":\"http://www.senado.leg.br/senadores/img/fotos-oficiais/senador6366.jpg\",\"UrlPaginaParlamentar\":\"http://www25.senado.leg.br/web/senadores/senador/-/perfil/6366\",\"EmailParlamentar\":\"sen.andreamaral@senado.leg.br\",\"SiglaPartidoParlamentar\":\"UNIÃO\"},\"Mandato\":{\"CodigoMandato\":\"605\",\"UfParlamentar\":\"PB\",\"PrimeiraLegislaturaDoMandato\":{\"NumeroLegislatura\":\"57\",\"DataInicio\":\"2023-02-01\",\"DataFim\":\"2027-01-31\"},\"SegundaLegislaturaDoMandato\":{\"NumeroLegislatura\":\"58\",\"DataInicio\":\"2027-02-01\",\"DataFim\":\"2031-01-31\"},\"DescricaoParticipacao\":\"1º Suplente\",\"Titular\":{\"DescricaoParticipacao\":\"Titular\",\"CodigoParlamentar\":\"4642\",\"NomeParlamentar\":\"Efraim Filho\"},\"Suplentes\":{\"Suplente\":[{\"DescricaoParticipacao\":\"2º Suplente\",\"CodigoParlamentar\":\"6367\",\"NomeParlamentar\":\"Erik Marinho\"}]},\"Exercicios\":{\"Exercicio\":[{\"CodigoExercicio\":\"3063\",\"DataInicio\":\"2024-06-20\",\"DataFim\":\"2024-10-17\",\"SiglaCausaAfastamento\":\"RET\",\"DescricaoCausaAfastame"
   },
   "senado_votacao_iso": {
-   "url": "https://legis.senado.leg.br/dadosabertos/votacao?dataInicio=2026-10-23&dataFim=2026-10-31",
+   "url": "https://legis.senado.leg.br/dadosabertos/votacao?dataInicio=2026-10-24&dataFim=2026-10-31",
    "tamanho": 2,
    "inicio": "[]"
   },
   "senado_comissao": {
-   "url": "https://legis.senado.leg.br/dadosabertos/votacaoComissao/comissao/CAE?dataInicio=20261023&dataFim=20261207",
-   "tamanho": 220,
-   "inicio": "{\"VotacoesComissao\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/VotacoesComissaov1.xsd\",\"Metadados\":{\"Versao\":\"07/12/2026 20:00:06\",\"VersaoServico\":\"1\",\"DataVersaoServico\":\"2019-04-17\"}}}"
+   "url": "https://legis.senado.leg.br/dadosabertos/votacaoComissao/comissao/CAE?dataInicio=20261024&dataFim=20261208",
+   "tamanho": 3226,
+   "inicio": "{\"VotacoesComissao\":{\"noNamespaceSchemaLocation\":\"https://legis.senado.leg.br/dadosabertos/dados/VotacoesComissaov1.xsd\",\"Metadados\":{\"Versao\":\"08/12/2026 18:27:05\",\"VersaoServico\":\"1\",\"DataVersaoServico\":\"2019-04-17\"},\"Votacoes\":{\"Votacao\":{\"CodigoVotacao\":\"42406\",\"SiglaCasaColegiado\":\"SF\",\"CodigoReuniao\":\"15096\",\"DataHoraInicioReuniao\":\"2026-12-08T10:05:00\",\"NumeroReuniaoColegiado\":\"29\",\"TipoReuniao\":\"Ordinária\",\"CodigoColegiado\":\"38\",\"SiglaColegiado\":\"CAE\",\"NomeColegiado\":\"Comissão de Assuntos Econômicos\",\"CodigoParlamentarPresidente\":\"70\",\"NomeParlamentarPresidente\":\"Renan Calheiros\",\"IdentificacaoMateria\":\"PL 3040/2025\",\"DescricaoIdentificacaoMateria\":\"Projeto de Lei n° 3040, de 2025\",\"DescricaoVotacao\":\"PL 3040/2025, nos termos do Relatório.\",\"Votos\":{\"Voto\":[{\"CodigoParlamentar\":\"5982\",\"NomeParlamentar\":\"Alessandro Vieira\",\"SiglaPartidoParlamentar\":\"MDB\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5502\",\"NomeParlamentar\":\"Plínio Valério\",\"SiglaPartidoParlamentar\":\"PSDB\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5988\",\"NomeParlamentar\":\"Soraya Thronicke\",\"SiglaPartidoParlamentar\":\"PSB\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5748\",\"NomeParlamentar\":\"Veneziano Vital do Rêgo\",\"SiglaPartidoParlamentar\":\"MDB\",\"SiglaCasaParlamentar\":\"SF\",\"QualidadeVoto\":\"S\",\"VotoPresidente\":\"false\"},{\"CodigoParlamentar\":\"5917\",\"Nome"
   },
   "senado_processo": {
    "url": "https://legis.senado.leg.br/dadosabertos/processo?sigla=PL&dataInicioApresentacao=2026-11-01&dataFimApresentacao=2026-11-15",
-   "tamanho": 23020,
+   "tamanho": 23007,
    "inicio": "[{\"autoria\":\"Senadora Damares Alves (REPUBLICANOS/DF)\",\"casaIdentificadora\":\"SF\",\"codigoMateria\":176161,\"dataApresentacao\":\"2026-11-03\",\"dataSituacaoAtual\":\"2026-12-01\",\"dataUltimaAtualizacao\":\"2026-12-02T20:30:32.075\",\"ementa\":\"Acrescenta o art. 88-A à Lei nº 13.146, de 6 de julho de 2015 (Lei Brasileira de Inclusão da Pessoa com Deficiência - Estatuto da Pessoa com Deficiência), para tipificar a produção, a divulgação e a manutenção de conteúdo sexual degradante, gerado ou alterado por inteligência artificial ou outro meio de simulação, que retrate pessoa com deficiência.\",\"enteIdentificador\":\"SF\",\"id\":9119276,\"identificacao\":\"PL 5726/2026\",\"objetivo\":\"Iniciadora\",\"situacaoAtual\":\"AGUARDANDO RECEBIMENTO DE EMENDAS\",\"tipoConteudo\":\"Norma Geral\",\"tipoDocumento\":\"Projeto de Lei Ordinária\",\"tramitando\":\"Sim\",\"ultimaInformacaoAtualizada\":\"DOCUMENTO\",\"urlDocumento\":\"https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/07c4a170-2679-4693-877b-b1c3a5cac385\"},{\"autoria\":\"Senador Jader Barbalho (MDB/PA)\",\"casaIdentificadora\":\"SF\",\"codigoMateria\":176164,\"dataApresentacao\":\"2026-11-03\",\"dataSituacaoAtual\":\"2026-12-01\",\"dataUltimaAtualizacao\":\"2026-12-01T17:02:15.312\",\"ementa\":\"Institui a Política Nacional de Coerência da Transição Ecológica e da Descarbonização (PNCTE); estabelece diretrizes para o alinhamento entre o Plano Nacional sobre Mudança do Clima e seus Planos Setoriais de Mitigação e de Adaptação, a Estratégia Nacional de Descarbonização Industrial e a política ind"
   },
   "senado_relatoria": {
@@ -269,13 +272,13 @@
   }
  },
  "avisos": [
-  "votações Senado 2026-10-23 a 2026-10-29: a API respondeu 400, em geral sinal de semana sem votação",
-  "votações Senado 2026-10-30 a 2026-10-31: a API respondeu 400, em geral sinal de semana sem votação"
+  "votações Senado 2026-10-24 a 2026-10-30: a API respondeu 400, em geral sinal de semana sem votação",
+  "votações Senado 2026-10-31 a 2026-10-31: a API respondeu 400, em geral sinal de semana sem votação"
  ],
  "numeracao": {
   "PL": {
-   "de": 5918,
-   "ate": 6154,
+   "de": 5946,
+   "ate": 6196,
    "faltam": 9,
    "numeros": [
     5987,
@@ -290,19 +293,19 @@
    ]
   },
   "PLP": {
-   "de": 315,
-   "ate": 334,
+   "de": 318,
+   "ate": 338,
    "faltam": 1,
    "numeros": [
     326
    ]
   },
   "PDL": {
-   "de": 1246,
-   "ate": 1355,
+   "de": 1249,
+   "ate": 1356,
    "faltam": 0,
    "numeros": []
   }
  },
- "fim": "2026-12-07T23:09:37.030Z"
+ "fim": "2026-12-08T21:34:57.279Z"
 }

@@ -27,7 +27,7 @@ C141398,Carlos Zarattini,Câmara,PT,SP,sim,Esquerda,Esquerda,votos,-0.83,0.8,1,6
 C141408,Cleber Verde,Câmara,MDB,MA,sim,Centro-direita,Centro-direita,votos,-0.04,28.5,87.1,659,194,vota com a direita,74,8,6
 C141411,Dagoberto Nogueira,Câmara,PP,MS,sim,Centro-direita,Direita,votos,-0.38,9.3,32.6,664,175,,49,8,4
 C141416,Edgar Moury,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
-C141421,Eduardo da Fonte,Câmara,PP,PE,sim,Direita,Direita,votos,0.01,30.1,95,584,159,,131,11,3
+C141421,Eduardo da Fonte,Câmara,PP,PE,sim,Direita,Direita,votos,0.01,30.1,95,584,159,,132,11,3
 C141422,Efraim Filho,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
 C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,sim,Direita,Direita,votos,0,30.6,96.2,532,158,,9,3,1
 C141445,Pepe Vargas,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
@@ -43,7 +43,7 @@ C141487,Luiz Fernando Faria,Câmara,UNIÃO,MG,sim,Centro-direita,Direita,votos,-
 C141488,Paulo Teixeira,Câmara,PT,SP,sim,Esquerda,Esquerda,votos,-0.81,0,0,59,25,,34,0,0
 C141515,Otavio Leite,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
 C141516,Paulo Abi-Ackel,Câmara,PSDB,MG,sim,Direita,Centro-direita,votos,0.07,35.5,91.6,524,155,,22,6,2
-C141518,Paulinho da Força,Câmara,SOLIDARIEDADE,SP,sim,Direita,Centro-direita,votos,0.11,42.5,91.8,275,85,,20,5,2
+C141518,Paulinho da Força,Câmara,SOLIDARIEDADE,SP,sim,Direita,Centro-direita,votos,0.11,42.5,91.8,275,85,,21,5,2
 C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,sim,Direita,Direita,votos,0.01,30.8,92.9,603,170,,20,1,0
 C141533,Rodrigo Rollemberg,Câmara,PSB,DF,sim,Esquerda,Esquerda,votos,-0.37,8.2,18.4,231,76,,37,0,0
 C141555,Vinicius Carvalho,Câmara,PL,SP,sim,Direita,Extrema-direita,votos,0.21,42.9,95.2,482,146,,55,8,6
@@ -51,7 +51,7 @@ C143084,Tiago Dimas,Câmara,PODE,TO,sim,Direita,Direita,votos,0,37.2,90.2,226,82
 C143632,Domingos Neto,Câmara,PSD,CE,sim,Centro-direita,Direita,votos,-0.17,24.6,74,403,123,vota próximo da direita,86,14,11
 C143942,Caio Vianna,Câmara,PSD,RJ,não,Centro-direita,Direita,votos,-0.08,23.7,80.6,397,103,vota com a direita,21,5,3
 C150418,Márcio Marinho,Câmara,REPUBLICANOS,BA,sim,Direita,Direita,votos,0.19,33.5,96.8,591,158,,49,7,4
-C152605,Glauber Braga,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.23,11.8,1.9,534,162,,59,2,2
+C152605,Glauber Braga,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.23,11.8,1.9,534,162,,60,2,2
 C153423,Renilce Nicodemos,Câmara,MDB,PA,sim,Centro-direita,Centro-direita,votos,-0.06,27.7,82.5,487,137,vota com a direita,61,6,3
 C154178,Milton Vieira,Câmara,REPUBLICANOS,SP,sim,Direita,Direita,votos,0.16,43.8,89.3,80,28,,17,2,2
 C154700,Paulo Soares,Câmara,PODE,SP,não,Direita,,partido,,60,,10,5,,16,4,1
@@ -69,7 +69,7 @@ C160535,Marcon,Câmara,PT,RS,sim,Esquerda,Esquerda,votos,-0.58,3.1,4,648,175,,68
 C160538,Bohn Gass,Câmara,PT,RS,sim,Esquerda,Esquerda,votos,-0.91,0.1,0.5,676,191,,45,0,0
 C160541,Arthur Lira,Câmara,PP,AL,sim,Direita,Direita,votos,0.04,51.3,100,76,39,,3,1,0
 C160545,Alexandre Leite,Câmara,UNIÃO,SP,sim,Direita,Direita,votos,0.22,41,93.2,271,74,,15,4,3
-C160548,Jonas Donizette,Câmara,PSB,SP,sim,Esquerda,Esquerda,votos,-0.32,12.7,36,648,178,,525,31,7
+C160548,Jonas Donizette,Câmara,PSB,SP,sim,Esquerda,Esquerda,votos,-0.32,12.7,36,648,178,,526,31,7
 C160552,Danrlei de Deus Hinterholz,Câmara,PSD,RS,sim,Direita,Direita,votos,0.27,69.4,89.1,340,110,,12,2,0
 C160553,Antonio Brito,Câmara,PSD,BA,sim,Centro-direita,Direita,votos,-0.18,16.7,79.1,227,43,vota próximo da direita,19,3,2
 C160556,Padre João,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-1.07,0.1,0.5,696,205,,69,1,1
@@ -114,7 +114,7 @@ C171617,Paulão,Câmara,PT,AL,sim,Esquerda,Esquerda,votos,-1.02,0.3,0.5,634,187,
 C171623,Fabio Reis,Câmara,PSD,SE,sim,Centro-direita,Direita,votos,-0.06,25.7,82.5,288,80,vota com a direita,3,2,1
 C171786,Miguel Ângelo,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.89,0.7,1.2,590,162,,35,1,1
 C175765,Ribamar Silva,Câmara,PODE,SP,sim,Direita,Direita,votos,0,34.4,79.6,340,108,,24,4,2
-C178829,Capitão Augusto,Câmara,PL,SP,sim,Extrema-direita,Extrema-direita,votos,0.71,95.2,98.4,663,191,,255,52,40
+C178829,Capitão Augusto,Câmara,PL,SP,sim,Extrema-direita,Extrema-direita,votos,0.71,95.2,98.4,663,191,,258,52,40
 C178831,André Abdon,Câmara,PP,AP,sim,Direita,Direita,votos,0,34.8,98.7,230,78,,5,2,1
 C178832,Leandre,Câmara,PSD,PR,sim,Direita,Direita,votos,0.16,62.5,94.7,48,19,,5,2,1
 C178835,Afonso Motta,Câmara,PDT,RS,sim,Esquerda,Esquerda,votos,-0.2,19.3,59,693,195,,65,4,2
@@ -131,7 +131,7 @@ C178881,Aluisio Mendes,Câmara,REPUBLICANOS,MA,sim,Direita,Direita,votos,0.23,42
 C178882,André Fufuca,Câmara,PP,MA,sim,Centro-direita,Direita,votos,-0.02,32,95.8,75,24,vota com a direita,9,2,0
 C178884,Hildo Rocha,Câmara,MDB,MA,sim,Centro-direita,Centro-direita,votos,-0.08,27.8,69.5,417,118,vota próximo da direita,51,4,2
 C178886,Juscelino Filho,Câmara,PSDB,MA,sim,Centro-direita,Centro-direita,votos,-0.2,26.8,85.1,291,87,vota com a direita,6,1,0
-C178887,Rubens Pereira Júnior,Câmara,PT,MA,sim,Esquerda,Esquerda,votos,-0.97,0.6,1.6,795,255,,281,10,4
+C178887,Rubens Pereira Júnior,Câmara,PT,MA,sim,Esquerda,Esquerda,votos,-0.97,0.6,1.6,795,255,,282,10,4
 C178895,Misael Varella,Câmara,PSD,MG,sim,Direita,Direita,votos,0.01,30.8,85.9,548,149,,24,7,5
 C178896,Newton Cardoso Jr,Câmara,MDB,MG,sim,Direita,Centro-direita,votos,0.15,42.8,92.7,334,110,,25,6,4
 C178905,Fabio Garcia,Câmara,UNIÃO,MT,sim,Direita,Direita,votos,0.48,81.4,95.6,118,45,,8,1,1
@@ -176,7 +176,7 @@ C191923,Flávio Nogueira,Câmara,PT,PI,sim,Esquerda,Esquerda,votos,-0.72,2,4.3,8
 C194260,Nivaldo Albuquerque,Câmara,UNIÃO,AL,não,Direita,,partido,,,,5,3,,2,1,1
 C198197,Greyce Elias,Câmara,PL,MG,sim,Direita,Extrema-direita,votos,0.38,72.9,98.8,506,161,,60,19,16
 C198783,Emanuel Pinheiro Neto,Câmara,PSD,MT,sim,Centro-direita,Direita,votos,-0.21,17.6,57.8,516,135,,47,4,2
-C204351,Dr. Luiz Ovando,Câmara,PP,MS,sim,Direita,Direita,votos,0.39,69,99.5,649,193,,65,22,17
+C204351,Dr. Luiz Ovando,Câmara,PP,MS,sim,Direita,Direita,votos,0.39,69,99.5,649,193,,67,23,18
 C204353,Aline Gurgel,Câmara,UNIÃO,AP,sim,Direita,Direita,votos,0.08,31.5,100,92,27,,11,0,0
 C204355,Da Vitoria,Câmara,PP,ES,sim,Direita,Direita,votos,0.22,45.3,99,669,198,,66,14,11
 C204356,Amaro Neto,Câmara,PP,ES,sim,Direita,Direita,votos,0.16,34.8,98.5,702,204,,44,13,6
@@ -199,18 +199,18 @@ C204388,Bibo Nunes,Câmara,PL,RS,sim,Extrema-direita,Extrema-direita,votos,0.87,
 C204390,Professor Alcides,Câmara,PSDB,GO,sim,Extrema-direita,Centro-direita,votos,0.63,90.4,97.3,602,183,,58,17,11
 C204391,José Nelto,Câmara,UNIÃO,GO,sim,Centro-direita,Direita,votos,-0.01,31.5,85.5,457,138,vota com a direita,84,8,5
 C204394,Gervásio Maia,Câmara,PCdoB,PB,sim,Esquerda,Esquerda,votos,-0.48,5.8,17.6,765,216,,44,3,1
-C204395,Pedro Lupion,Câmara,REPUBLICANOS,PR,sim,Extrema-direita,Direita,votos,0.51,84.6,98.3,500,229,,69,26,19
+C204395,Pedro Lupion,Câmara,REPUBLICANOS,PR,sim,Extrema-direita,Direita,votos,0.51,84.6,98.3,500,229,,70,26,19
 C204396,Vermelho,Câmara,PL,PR,sim,Extrema-direita,Extrema-direita,votos,0.52,73.6,97.9,443,142,,77,20,14
 C204398,Felipe Francischini,Câmara,PODE,PR,sim,Extrema-direita,Direita,votos,0.52,83.1,97.1,741,243,,51,12,8
 C204404,Lucas Redecker,Câmara,PSD,RS,sim,Direita,Direita,votos,0.38,79.8,93,846,299,,58,10,9
 C204406,Pedro Westphalen,Câmara,PP,RS,sim,Direita,Direita,votos,0.45,80,99.5,611,194,,70,15,10
-C204407,Fernanda Melchionna,Câmara,PSOL,RS,sim,Esquerda,Esquerda,votos,-1.08,7.5,1.3,638,223,,180,4,2
+C204407,Fernanda Melchionna,Câmara,PSOL,RS,sim,Esquerda,Esquerda,votos,-1.08,7.5,1.3,638,223,,181,4,2
 C204408,Gustinho Ribeiro,Câmara,PP,SE,sim,Direita,Direita,votos,0.01,30.6,97.2,631,181,,17,4,3
 C204409,Daniel Trzeciak,Câmara,PSDB,RS,sim,Direita,Centro-direita,votos,0.26,66.4,92,613,174,,51,15,10
 C204410,Luisa Canziani,Câmara,UNIÃO,PR,sim,Direita,Direita,votos,0.24,60.8,96.5,418,143,,76,13,9
 C204411,Filipe Barros,Câmara,PL,PR,sim,Extrema-direita,Extrema-direita,votos,0.89,98.7,98.1,447,154,,48,15,13
 C204412,Dr. Zacharias Calil,Câmara,MDB,GO,sim,Direita,Centro-direita,votos,0.4,76,97.5,634,197,,149,22,14
-C204416,Sanderson,Câmara,PL,RS,sim,Extrema-direita,Extrema-direita,votos,0.93,99.1,97.9,667,194,,146,41,31
+C204416,Sanderson,Câmara,PL,RS,sim,Extrema-direita,Extrema-direita,votos,0.93,99.1,97.9,667,194,,147,41,31
 C204419,Glaustin da Fokus,Câmara,PODE,GO,sim,Direita,Direita,votos,0.15,38.1,87.7,417,114,,24,5,3
 C204422,Ossesio Silva,Câmara,REPUBLICANOS,PE,não,Direita,Direita,votos,0.17,32.1,97.3,535,150,,33,3,2
 C204423,André Ferreira,Câmara,PL,PE,sim,Extrema-direita,Extrema-direita,votos,0.78,92,98.5,477,132,,35,7,6
@@ -273,7 +273,7 @@ C204528,Adriana Ventura,Câmara,NOVO,SP,sim,Extrema-direita,Extrema-direita,voto
 C204531,Guilherme Derrite,Câmara,PP,SP,sim,Extrema-direita,Direita,votos,0.63,96.2,100,105,36,,9,4,2
 C204533,Idilvan Alencar,Câmara,PSB,CE,sim,Esquerda,Esquerda,votos,-0.41,8.9,20.2,350,99,,25,1,1
 C204534,Tabata Amaral,Câmara,PSB,SP,sim,Esquerda,Esquerda,votos,-0.34,13.4,12.3,701,219,,129,1,0
-C204535,Sâmia Bomfim,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-1.01,8.8,2.7,681,226,,156,5,4
+C204535,Sâmia Bomfim,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-1.01,8.8,2.7,681,226,,157,5,4
 C204536,Kim Kataguiri,Câmara,MISSÃO,SP,sim,Extrema-direita,Extrema-direita,votos,0.54,87.4,88.8,697,241,,352,115,80
 C204539,Hercílio Coelho Diniz,Câmara,MDB,MG,sim,Direita,Centro-direita,votos,0.08,34.3,89.9,507,149,,45,9,6
 C204540,Maria Rosas,Câmara,REPUBLICANOS,SP,sim,Direita,Direita,votos,0.25,41,98.9,649,189,,56,4,4
@@ -296,7 +296,7 @@ C204574,Junior Lourenço,Câmara,MDB,MA,sim,Centro-direita,Centro-direita,votos,
 C205476,Charles Fernandes,Câmara,PSD,BA,sim,Centro-direita,Direita,votos,-0.11,21.5,70.7,595,150,vota próximo da direita,40,9,6
 C205550,Jorge Braz,Câmara,REPUBLICANOS,RJ,sim,Direita,Direita,votos,0.24,36,97.5,683,200,,17,5,3
 C205865,Reinhold Stephanes,Câmara,PL,PR,não,Extrema-direita,Extrema-direita,votos,0.55,81.2,98.8,532,170,,47,16,12
-C206018,Célia Xakriabá,Câmara,PSOL,MG,sim,Esquerda,Esquerda,votos,-1.14,8.4,2.6,604,194,,135,6,4
+C206018,Célia Xakriabá,Câmara,PSOL,MG,sim,Esquerda,Esquerda,votos,-1.14,8.4,2.6,604,194,,136,6,4
 C208297,Katia Dias,Câmara,REPUBLICANOS,MG,não,Direita,Direita,votos,0.12,22,100,91,12,,11,0,0
 C209189,Joseildo Ramos,Câmara,PT,BA,sim,Esquerda,Esquerda,votos,-0.73,1.2,2.3,601,173,,40,0,0
 C209787,Nikolas Ferreira,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,1,99.2,97.8,739,231,,105,31,25
@@ -323,12 +323,12 @@ C220536,Zé Haroldo Cathedral,Câmara,UNIÃO,RR,sim,Centro-direita,Direita,votos
 C220537,Helena Lima,Câmara,PSD,RR,sim,Centro-direita,Direita,votos,-0.1,25.6,77.8,433,126,vota próximo da direita,44,12,6
 C220538,Albuquerque,Câmara,REPUBLICANOS,RR,sim,Direita,Direita,votos,0.09,32.9,97.8,601,178,,54,9,8
 C220539,Defensor Stélio Dener,Câmara,UNIÃO,RR,sim,Centro-direita,Direita,votos,-0.1,30.4,83.2,750,238,vota com a direita,102,14,9
-C220540,Duda Ramos,Câmara,PODE,RR,sim,Direita,Direita,votos,0.04,32.3,81.9,458,127,,1189,22,9
+C220540,Duda Ramos,Câmara,PODE,RR,sim,Direita,Direita,votos,0.04,32.3,81.9,458,127,,1194,22,9
 C220542,Alexandre Guimarães,Câmara,MDB,TO,sim,Direita,Centro-direita,votos,0.26,49.4,94.5,539,165,,84,14,9
 C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,sim,Direita,Direita,votos,0.03,35.9,92.5,863,293,,156,23,10
 C220544,Antonio Andrade,Câmara,PSDB,TO,sim,Direita,Centro-direita,votos,0.16,35.7,98.5,680,201,,20,9,7
 C220545,Filipe Martins,Câmara,PL,TO,sim,Extrema-direita,Extrema-direita,votos,0.93,98.1,99.5,681,204,,76,27,20
-C220546,Rodolfo Nogueira,Câmara,PL,MS,sim,Extrema-direita,Extrema-direita,votos,1,99.1,99.2,752,244,,150,57,54
+C220546,Rodolfo Nogueira,Câmara,PL,MS,sim,Extrema-direita,Extrema-direita,votos,1,99.1,99.2,752,244,,151,57,54
 C220547,Marcos Pollon,Câmara,PL,MS,sim,Extrema-direita,Extrema-direita,votos,1.06,99.4,99.4,844,317,,289,120,105
 C220548,Camila Jara,Câmara,PT,MS,sim,Esquerda,Esquerda,votos,-0.72,1.4,3,630,168,,141,1,0
 C220549,Any Ortiz,Câmara,PP,RS,sim,Extrema-direita,Direita,votos,0.52,88.4,94.4,655,197,,101,21,12
@@ -350,12 +350,12 @@ C220565,Delegada Adriana Accorsi,Câmara,PT,GO,sim,Esquerda,Esquerda,votos,-0.8,
 C220566,Lêda Borges,Câmara,REPUBLICANOS,GO,sim,Direita,Direita,votos,0.06,33.7,87.9,498,140,,72,6,3
 C220567,Jeferson Rodrigues,Câmara,PSDB,GO,sim,Direita,Centro-direita,votos,0.18,35.8,97.5,545,161,,51,14,10
 C220568,Gustavo Gayer,Câmara,PL,GO,sim,Extrema-direita,Extrema-direita,votos,1.14,99.9,99,672,198,,117,30,24
-C220569,Silvye Alves,Câmara,UNIÃO,GO,sim,Direita,Direita,votos,0.22,59.3,87.8,558,164,,153,26,18
+C220569,Silvye Alves,Câmara,UNIÃO,GO,sim,Direita,Direita,votos,0.22,59.3,87.8,558,164,,155,26,18
 C220570,Dr. Ismael Alexandrino,Câmara,PSD,GO,sim,Direita,Direita,votos,0.17,44,90.3,520,155,,60,18,15
 C220571,Daniel Agrobom,Câmara,PSD,GO,sim,Direita,Direita,votos,0.43,81.3,96.3,723,214,,86,19,10
 C220572,Marussa Boldrin,Câmara,REPUBLICANOS,GO,sim,Direita,Direita,votos,0.25,55,97.5,407,160,,52,16,10
 C220573,Dorinaldo Malafaia,Câmara,PDT,AP,sim,Esquerda,Esquerda,votos,-0.37,8.7,16.2,573,154,,69,3,0
-C220574,Cabo Gilberto Silva,Câmara,PL,PB,sim,Extrema-direita,Extrema-direita,votos,0.86,97.6,98.3,750,235,,306,72,45
+C220574,Cabo Gilberto Silva,Câmara,PL,PB,sim,Extrema-direita,Extrema-direita,votos,0.86,97.6,98.3,750,235,,311,72,45
 C220575,Sonize Barbosa,Câmara,PL,AP,não,Direita,Extrema-direita,votos,0.45,72.4,87.5,246,64,,30,5,1
 C220576,Alfredo Gaspar,Câmara,PL,AL,sim,Extrema-direita,Extrema-direita,votos,0.53,90,94.9,771,272,,116,29,19
 C220577,Augusto Puppio,Câmara,MDB,AP,não,Centro-direita,Centro-direita,votos,-0.1,23.7,84.3,405,102,vota com a direita,40,1,1
@@ -379,12 +379,12 @@ C220594,Coronel Assis,Câmara,PL,MT,sim,Extrema-direita,Extrema-direita,votos,0.
 C220595,Coronel Fernanda,Câmara,PL,MT,sim,Extrema-direita,Extrema-direita,votos,0.78,96.8,99,760,287,,114,34,26
 C220596,Amália Barros,Câmara,PL,MT,não,Extrema-direita,Extrema-direita,votos,1.01,99.5,96,186,50,,29,9,7
 C220597,Thiago Flores,Câmara,UNIÃO,RO,sim,Direita,Direita,votos,0.41,75.7,96.4,605,166,,77,23,16
-C220598,Tarcísio Motta,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.15,8.3,0.9,748,226,,119,4,3
+C220598,Tarcísio Motta,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.15,8.3,0.9,748,226,,120,4,3
 C220599,Marcelo Crivella,Câmara,REPUBLICANOS,RJ,sim,Direita,Direita,votos,0.16,38.1,93.8,687,210,,123,16,8
 C220600,Lebrão,Câmara,UNIÃO,RO,não,Direita,Direita,votos,0.1,36.3,95.9,342,97,,45,4,3
 C220601,Washington Quaquá,Câmara,PT,RJ,não,Esquerda,Esquerda,votos,-0.94,0.6,2.6,180,38,,18,0,0
 C220602,Dimas Gadelha,Câmara,PT,RJ,sim,Esquerda,Esquerda,votos,-0.9,0.6,0.6,621,164,,74,2,2
-C220603,Dani Cunha,Câmara,PL,RJ,sim,Direita,Extrema-direita,votos,0.22,42.6,96.5,611,172,,49,8,4
+C220603,Dani Cunha,Câmara,PL,RJ,sim,Direita,Extrema-direita,votos,0.22,42.6,96.5,611,172,,50,8,4
 C220604,Marcos Tavares,Câmara,PDT,RJ,sim,Esquerda,Esquerda,votos,-0.26,15.8,45.1,596,175,,575,23,9
 C220605,Bandeira de Mello,Câmara,PV,RJ,sim,Esquerda,Esquerda,votos,-0.53,4.5,9.2,694,196,,50,5,2
 C220606,Reimont,Câmara,PT,RJ,sim,Esquerda,Esquerda,votos,-0.91,0.4,0.5,671,196,,117,1,1
@@ -396,21 +396,21 @@ C220611,General Pazuello,Câmara,PL,RJ,sim,Extrema-direita,Extrema-direita,votos
 C220612,Bebeto,Câmara,PP,RJ,sim,Direita,Direita,votos,0.04,31.4,97.1,725,205,,61,12,9
 C220613,Roberto Monteiro Pai,Câmara,PL,RJ,sim,Extrema-direita,Extrema-direita,votos,0.93,94.5,98.3,634,180,,77,20,13
 C220614,Dr. Daniel Soranz,Câmara,PSD,RJ,sim,Centro-direita,Direita,votos,-0.2,22.4,49.1,147,55,,48,3,2
-C220615,Pastor Henrique Vieira,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.36,7.1,1.4,728,215,,116,4,3
+C220615,Pastor Henrique Vieira,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.36,7.1,1.4,728,215,,117,4,3
 C220616,Luciano Vieira,Câmara,PSDB,RJ,sim,Direita,Centro-direita,votos,0.22,38.8,95,557,159,,49,4,3
 C220617,Murillo Gouvea,Câmara,PSDB,RJ,sim,Direita,Centro-direita,votos,0.03,32.7,95.9,669,196,,49,10,4
 C220618,Sargento Portugal,Câmara,PODE,RJ,sim,Direita,Direita,votos,0.27,55.4,90.9,650,187,,179,55,44
 C220619,Delegado Ramagem,Câmara,PL,RJ,não,Extrema-direita,Extrema-direita,votos,0.95,98.4,99.1,694,235,,86,25,22
-C220620,Rosângela Reis,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,0.54,83.3,98,701,205,,65,14,10
+C220620,Rosângela Reis,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,0.54,83.3,98,701,205,,66,15,11
 C220621,Sargento Gonçalves,Câmara,PL,RN,sim,Extrema-direita,Extrema-direita,votos,1,99.3,98.1,712,214,,127,48,42
 C220622,Nely Aquino,Câmara,PODE,MG,sim,Centro-direita,Direita,votos,-0.09,24.9,81.6,555,152,vota com a direita,64,9,3
-C220623,Duda Salabert,Câmara,PSOL,MG,sim,Esquerda,Esquerda,votos,-0.61,7.7,5.6,614,177,,202,3,1
+C220623,Duda Salabert,Câmara,PSOL,MG,sim,Esquerda,Esquerda,votos,-0.61,7.7,5.6,614,177,,203,3,1
 C220624,Robinson Faria,Câmara,PP,RN,sim,Direita,Direita,votos,0.23,39.5,95.3,751,215,,32,6,3
 C220625,Delegada Ione,Câmara,PL,MG,sim,Direita,Extrema-direita,votos,0.19,51.9,93.3,570,179,,74,16,11
 C220626,Rafael Simoes,Câmara,UNIÃO,MG,sim,Direita,Direita,votos,0.31,59.5,99.6,649,225,,44,10,5
 C220627,Paulinho Freire,Câmara,UNIÃO,RN,não,Direita,Direita,votos,0.28,57.2,93.8,236,64,,39,9,6
 C220628,Mauricio do Vôlei,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,0.91,98.4,99,624,191,,101,27,17
-C220629,Dandara,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.79,1.7,2.9,537,170,,111,2,1
+C220629,Dandara,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.79,1.7,2.9,537,170,,112,2,1
 C220630,Pedro Aihara,Câmara,PP,MG,sim,Direita,Direita,votos,0.09,42.5,82.1,650,196,,194,20,10
 C220631,Samuel Viana,Câmara,UNIÃO,MG,sim,Direita,Direita,votos,0.23,39.7,96.3,617,189,,35,3,2
 C220632,Ana Pimentel,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.87,0.8,1.1,665,187,,81,1,1
@@ -423,17 +423,17 @@ C220639,Guilherme Boulos,Câmara,PSOL,SP,não,Esquerda,Esquerda,votos,-1.16,7.8,
 C220640,Juliana Cardoso,Câmara,PT,SP,sim,Esquerda,Esquerda,votos,-0.66,2.2,2.9,598,172,,105,0,0
 C220641,Rodrigo Gambale,Câmara,PODE,SP,sim,Centro-direita,Direita,votos,-0.05,26.7,82.3,662,181,vota com a direita,76,13,4
 C220642,Delegado Bruno Lima,Câmara,PODE,SP,sim,Direita,Direita,votos,0.02,34,73.1,453,119,,148,21,16
-C220643,Sônia Guajajara,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-0.8,4.3,0,47,18,,10,0,0
+C220643,Sônia Guajajara,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-0.8,4.3,0,47,18,,11,0,0
 C220644,Rosangela Moro,Câmara,PL,SP,sim,Extrema-direita,Extrema-direita,votos,0.57,89.9,95,713,222,,147,21,14
 C220645,Erika Hilton,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-1.18,7.9,1.2,543,168,,138,5,4
 C220646,Felipe Becari,Câmara,PODE,SP,sim,Centro-direita,Direita,votos,-0.1,26.2,71.7,492,152,vota próximo da direita,65,6,4
-C220647,Mauricio Neves,Câmara,PP,SP,sim,Direita,Direita,votos,0.19,39,99.2,423,128,,69,12,9
+C220647,Mauricio Neves,Câmara,PP,SP,sim,Direita,Direita,votos,0.19,39,99.2,423,128,,70,12,9
 C220648,Marangoni,Câmara,PODE,SP,sim,Direita,Direita,votos,0.06,34.1,96.2,557,158,,156,16,9
 C220649,Delegado da Cunha,Câmara,UNIÃO,SP,sim,Direita,Direita,votos,0.27,55.4,97.2,527,176,,50,24,17
 C220650,Paulo Alexandre Barbosa,Câmara,PSD,SP,sim,Direita,Direita,votos,0.06,39.3,80.1,659,181,,36,3,2
 C220651,Simone Marquetto,Câmara,PP,SP,sim,Direita,Direita,votos,0.26,54.2,94.7,487,151,,52,14,11
 C220652,Delegado Palumbo,Câmara,PODE,SP,sim,Extrema-direita,Direita,votos,0.62,93.3,92.8,730,208,,132,41,31
-C220653,Fábio Teruel,Câmara,MDB,SP,sim,Direita,Centro-direita,votos,0.14,49.1,68.1,642,182,,84,3,1
+C220653,Fábio Teruel,Câmara,MDB,SP,sim,Direita,Centro-direita,votos,0.14,49.1,68.1,642,182,,85,3,1
 C220654,Delegado Paulo Bilynskyj,Câmara,PL,SP,sim,Extrema-direita,Extrema-direita,votos,0.93,98.5,98.3,846,293,,181,45,40
 C220655,Mario Frias,Câmara,PL,SP,sim,Extrema-direita,Extrema-direita,votos,1,99.1,98.2,563,166,,128,36,31
 C220656,Fernanda Pessoa,Câmara,PSD,CE,sim,Direita,Direita,votos,0.09,38,97,700,236,,88,6,2
@@ -444,12 +444,12 @@ C220660,Yury Bruno,Câmara,MDB,CE,sim,Centro-direita,Centro-direita,votos,-0.05,
 C220661,Matheus Noronha,Câmara,PL,CE,sim,Extrema-direita,Extrema-direita,votos,0.53,82.3,98.8,555,164,,15,4,4
 C220662,Lucas Ramos,Câmara,PSB,PE,sim,Esquerda,Esquerda,votos,-0.41,8.7,26.2,679,195,,30,1,0
 C220663,Eriberto Medeiros,Câmara,PSB,PE,sim,Esquerda,Esquerda,votos,-0.35,10.5,34,601,159,,50,6,2
-C220664,Guilherme Uchoa,Câmara,PSD,PE,sim,Centro-direita,Direita,votos,-0.23,19.9,59.4,617,165,,33,4,2
+C220664,Guilherme Uchoa,Câmara,PSD,PE,sim,Centro-direita,Direita,votos,-0.23,19.9,59.4,617,165,,34,5,2
 C220665,Clarissa Tércio,Câmara,PP,PE,sim,Extrema-direita,Direita,votos,0.77,96.5,97.9,627,191,,93,26,21
 C220666,Coronel Meira,Câmara,PL,PE,sim,Extrema-direita,Extrema-direita,votos,0.85,97.6,98.8,739,241,,128,33,26
 C220667,Pedro Campos,Câmara,PSB,PE,sim,Esquerda,Esquerda,votos,-0.53,4.2,8.9,695,213,,99,4,0
 C220668,Maria Arraes,Câmara,PSB,PE,sim,Esquerda,Esquerda,votos,-0.61,3.1,9.4,740,233,,72,2,2
-C220669,Lula da Fonte,Câmara,PP,PE,sim,Centro-direita,Direita,votos,-0.02,29.2,91.5,554,153,vota com a direita,96,11,6
+C220669,Lula da Fonte,Câmara,PP,PE,sim,Centro-direita,Direita,votos,-0.02,29.2,91.5,554,153,vota com a direita,97,11,6
 C220670,Iza Arruda,Câmara,MDB,PE,sim,Centro-direita,Centro-direita,votos,-0.21,21.7,67.9,545,159,vota próximo da direita,49,2,1
 C220671,Dilvanda Faro,Câmara,PT,PA,sim,Esquerda,Esquerda,votos,-1,1.6,5.9,667,188,,46,0,0
 C220672,Henderson Pinto,Câmara,UNIÃO,PA,sim,Direita,Direita,votos,0.08,35.3,95.4,589,174,,52,9,6
@@ -487,7 +487,7 @@ C220706,Padovani,Câmara,PP,PR,sim,Direita,Direita,votos,0.48,78.2,100,357,120,,
 C220707,Amanda Gentil,Câmara,PP,MA,sim,Centro-direita,Direita,votos,-0.1,25.9,87.9,432,116,vota com a direita,31,2,1
 C220708,Gabriel Nunes,Câmara,PSD,BA,sim,Centro-direita,Direita,votos,-0.24,19.6,69,688,187,vota próximo da direita,29,3,1
 C220712,Fausto Jr.,Câmara,UNIÃO,AM,sim,Direita,Direita,votos,0.04,33.5,97.4,517,156,,68,17,12
-C220713,Saullo Vianna,Câmara,MDB,AM,sim,Centro-direita,Centro-direita,votos,-0.02,27.4,90.2,318,82,vota com a direita,76,9,8
+C220713,Saullo Vianna,Câmara,MDB,AM,sim,Centro-direita,Centro-direita,votos,-0.02,27.4,90.2,318,82,vota com a direita,87,9,8
 C220714,Adail Filho,Câmara,MDB,AM,sim,Direita,Centro-direita,votos,0.04,31.8,95.5,692,201,,57,5,3
 C220715,Amom Mandel,Câmara,REPUBLICANOS,AM,sim,Centro-direita,Direita,votos,-0.01,34.8,60,488,125,vota próximo da direita,1314,32,11
 C221148,Alfredinho,Câmara,PT,SP,sim,Esquerda,Esquerda,votos,-0.9,1.3,3.5,699,200,,70,1,1
@@ -608,7 +608,7 @@ C74158,Mário Heringer,Câmara,PDT,MG,sim,Esquerda,Esquerda,votos,-0.29,13.2,53.
 C74159,Odair Cunha,Câmara,PT,MG,não,Esquerda,Esquerda,votos,-0.76,1.8,5.3,612,151,,38,4,2
 C74160,Patrus Ananias,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.76,1.1,2.1,794,285,,60,1,1
 C74161,Reginaldo Lopes,Câmara,PT,MG,sim,Esquerda,Esquerda,votos,-0.78,1.1,1.5,463,131,,55,5,3
-C74171,Chico Alencar,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.14,8.5,1.9,787,269,,125,2,2
+C74171,Chico Alencar,Câmara,PSOL,RJ,sim,Esquerda,Esquerda,votos,-1.14,8.5,1.9,787,269,,126,2,2
 C74253,Julio Lopes,Câmara,PP,RJ,sim,Direita,Direita,votos,0,28.3,96.3,502,135,,76,11,4
 C74262,Carlos Sampaio,Câmara,PSD,SP,sim,Direita,Direita,votos,0.21,57.3,88.5,595,183,,36,8,5
 C74267,Edna Macedo,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,1,1
@@ -621,12 +621,12 @@ C74299,Leônidas Cristino,Câmara,PDT,CE,não,Esquerda,Esquerda,votos,-0.38,9.4,
 C74317,Júlio Cesar,Câmara,PSD,PI,sim,Centro-direita,Direita,votos,-0.15,22.8,75.9,526,141,vota próximo da direita,35,5,2
 C74356,Silas Câmara,Câmara,REPUBLICANOS,AM,sim,Direita,Direita,votos,0.14,35,94.1,408,118,,59,12,10
 C74371,Rubens Otoni,Câmara,PT,GO,sim,Esquerda,Esquerda,votos,-0.83,0.6,0.7,529,139,,86,1,1
-C74374,Geraldo Resende,Câmara,UNIÃO,MS,sim,Centro-direita,Direita,votos,-0.11,24.6,66.9,638,181,vota próximo da direita,71,8,3
+C74374,Geraldo Resende,Câmara,UNIÃO,MS,sim,Centro-direita,Direita,votos,-0.11,24.6,66.9,638,181,vota próximo da direita,72,8,3
 C74376,Vander Loubet,Câmara,PT,MS,sim,Esquerda,Esquerda,votos,-0.7,1.7,1.8,600,170,,57,5,3
 C74383,Giacobo,Câmara,PSD,PR,não,Extrema-direita,Direita,votos,0.66,92.1,97.5,315,121,,27,6,5
 C74386,Adelor Vieira,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
 C74398,Maria do Rosário,Câmara,PT,RS,sim,Esquerda,Esquerda,votos,-0.67,1.7,1.7,586,180,,110,4,2
-C74400,Paulo Pimenta,Câmara,PT,RS,sim,Esquerda,Esquerda,votos,-0.73,1.6,1,375,104,,37,0,0
+C74400,Paulo Pimenta,Câmara,PT,RS,sim,Esquerda,Esquerda,votos,-0.73,1.6,1,375,104,,38,0,0
 C74428,Mendonça Filho,Câmara,PL,PE,sim,Direita,Extrema-direita,votos,0.39,78.7,96,648,227,,76,17,11
 C74454,Eunício Oliveira,Câmara,MDB,CE,não,Centro-direita,Centro-direita,votos,-0.01,25.1,83.8,358,80,vota com a direita,14,2,1
 C74467,Damião Feliciano,Câmara,UNIÃO,PB,sim,Centro-direita,Direita,votos,-0.02,31.3,90.4,562,167,vota com a direita,35,7,3
@@ -640,7 +640,7 @@ C74585,Lincoln Portela,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,0
 C74646,Aécio Neves,Câmara,PSDB,MG,sim,Direita,Centro-direita,votos,0.04,37.4,84.2,361,120,,15,2,1
 C74665,Jaime Martins,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
 C74696,Alberto Mourão,Câmara,MDB,SP,não,Centro-direita,Centro-direita,votos,-0.02,32.2,87.9,180,58,vota com a direita,19,3,1
-C74784,Luiza Erundina,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-1.12,4.7,1.8,576,169,,80,2,2
+C74784,Luiza Erundina,Câmara,PSOL,SP,sim,Esquerda,Esquerda,votos,-1.12,4.7,1.8,576,169,,81,2,2
 C74848,Jandira Feghali,Câmara,PCdoB,RJ,sim,Esquerda,Esquerda,votos,-0.83,0.7,1.5,710,203,,70,2,1
 C74856,Laura Carneiro,Câmara,PSD,RJ,sim,Centro-direita,Direita,votos,-0.25,15,48,722,204,,349,23,10
 C74858,Lindbergh Farias,Câmara,PT,RJ,sim,Esquerda,Esquerda,votos,-0.93,0.6,0.9,697,224,,105,2,1
@@ -673,7 +673,7 @@ S4605,Flávio Dino,Senado,PSB,MA,não,Esquerda,,partido,,,,0,0,,7,2,2
 S4639,Beto Faro,Senado,PT,PA,sim,Esquerda,,partido,,0,0,85,32,,31,1,1
 S4642,Efraim Filho,Senado,PL,PB,sim,Extrema-direita,,partido,,57.3,94.6,96,37,,57,12,9
 S4694,Rogerio Marinho,Senado,PL,RN,sim,Extrema-direita,,partido,,98,100,99,37,,76,22,19
-S470,Chico Rodrigues,Senado,PSB,RR,sim,Esquerda,,partido,,26.5,76.2,68,21,vota próximo da direita,87,16,14
+S470,Chico Rodrigues,Senado,PSB,RR,sim,Esquerda,,partido,,26.5,76.2,68,21,vota próximo da direita,88,16,14
 S475,Confúcio Moura,Senado,MDB,RO,sim,Centro-direita,,partido,,6.1,18.2,66,22,,96,9,5
 S4770,Izalci Lucas,Senado,PL,DF,sim,Extrema-direita,,partido,,83.9,96.6,87,29,,171,35,26
 S4811,Laércio Oliveira,Senado,PP,SE,sim,Direita,,partido,,58.1,90.9,86,33,,87,13,11
@@ -688,7 +688,7 @@ S5322,Romário,Senado,S/Partido,RJ,sim,Sem partido,,partido,,65.1,55.6,63,18,vot
 S5352,Rogério Carvalho,Senado,PT,SE,sim,Esquerda,,partido,,1.8,4.1,111,49,,101,2,1
 S5376,Mara Gabrilli,Senado,PSD,SP,sim,Direita,,partido,,25.9,40.9,58,22,,74,0,0
 S5385,Irajá,Senado,PSD,TO,sim,Direita,,partido,,50,85.7,38,14,,24,5,5
-S5386,Professora Dorinha Seabra,Senado,UNIÃO,TO,sim,Direita,,partido,,32.3,76.3,99,38,,73,7,4
+S5386,Professora Dorinha Seabra,Senado,UNIÃO,TO,sim,Direita,,partido,,32.3,76.3,99,38,,74,7,4
 S5411,Weverton,Senado,PDT,MA,sim,Esquerda,,partido,,20.4,54.8,93,31,,71,3,3
 S5422,Marcos Rogério,Senado,PL,RO,sim,Extrema-direita,,partido,,98.9,100,88,41,,91,25,21
 S5502,Plínio Valério,Senado,PSDB,AM,sim,Centro-direita,,partido,,78,97.9,109,47,vota com a direita,132,30,23
@@ -718,7 +718,7 @@ S5967,Angelo Coronel,Senado,REPUBLICANOS,BA,sim,Direita,,partido,,35.8,71.4,95,3
 S5973,Cid Gomes,Senado,PSB,CE,sim,Esquerda,,partido,,18.8,50,48,16,,17,2,2
 S5974,Sargento Reginauro,Senado,PSDB,CE,sim,Centro-direita,,partido,,,,8,1,,7,1,1
 S5976,Eduardo Girão,Senado,NOVO,CE,não,Extrema-direita,,partido,,93.8,87.5,96,40,,175,48,42
-S5977,Leany Lemos,Senado,PSB,DF,sim,Esquerda,,partido,,,,7,1,,8,1,1
+S5977,Leany Lemos,Senado,PSB,DF,sim,Esquerda,,partido,,,,7,1,,9,1,1
 S5979,Leila Barros,Senado,PDT,DF,não,Esquerda,,partido,,5.6,7.7,71,26,,60,1,1
 S5982,Alessandro Vieira,Senado,MDB,SE,sim,Centro-direita,,partido,,30.1,47.6,103,42,,117,12,7
 S5985,Nelsinho Trad,Senado,PSD,MS,sim,Direita,,partido,,37.1,95.5,62,22,,59,8,6
