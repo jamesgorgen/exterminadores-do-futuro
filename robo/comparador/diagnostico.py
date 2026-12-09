@@ -33,6 +33,10 @@ def main():
     arts = motor.artigos(texto_a)
     print(f'===== VERSÃO A: {nome_a}: {len(arts)} artigos: ' + ', '.join(a['label'] for a in arts))
     print('Títulos encontrados:', [m.group(1) for m in motor.TITULOS.finditer(texto_a)][:40])
+    sem_nr = re.sub(r'[”"]?\s*\((?:NR|AC)\)', '', texto_a)
+    print('Artigos no modo emenda (sem "(NR)"):', ', '.join(a['label'] for a in motor.artigos(sem_nr)))
+    for m in re.finditer(r'.{0,160}Art\. ?1[67]\b.{0,80}', texto_a, re.S):
+        print('CONTEXTO:', repr(m.group(0)))
     for ref in refs_b:
         print('\n' + '=' * 80)
         try:
