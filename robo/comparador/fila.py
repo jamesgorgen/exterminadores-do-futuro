@@ -6,7 +6,8 @@ R2 (bucket privado exterminadores-dados), prefixo comparador/:
   fontes/<ref>.pdf       PDFs baixados da Câmara e do Senado (cache)
   resultados/<id>.json   comparação pronta (quadro, análise, metadados)
   indice.json            lista das comparações prontas, lida pela página
-  cota/AAAA-MM/<ip>      uso mensal por IP (o Worker grava; o robô devolve a cota quando o pedido falha)
+  lotes/<id>.json        lote de comparações (uma versão A, várias versões B), gravado pelo Worker
+  cota/semana-…/u-<id>   uso semanal por conta (o Worker grava; o robô devolve a cota quando o pedido avulso falha)
 
 Também cria os pedidos de robo/comparador/semente.json e remove as comparações listadas em robo/comparador/remover.txt.
 Uso: python robo/comparador/fila.py   (variáveis R2_* e ANTHROPIC_API_KEY)
@@ -142,7 +143,7 @@ def fonte(ref, pedido_lado):
 # ---------------------------------------------------------------- processamento
 def processar(ped):
     with tempfile.TemporaryDirectory() as tmp:
-        metas, textos, ocr = {}, {}, []
+        metas, brutos, ocr = {}, {}, []
         for lado in ('a', 'b'):
             pdf, meta = fonte(ped[lado]['ref'], ped[lado])
             if pdf[:4] != b'%PDF':
@@ -151,19 +152,30 @@ def processar(ped):
             open(arq, 'wb').write(pdf)
             txt, usou_ocr = motor.extrair(arq)
             if usou_ocr: ocr.append(meta['nome'])
-            textos[lado] = motor.articulado(txt)
+            brutos[lado] = txt
             metas[lado] = meta
-    comp = motor.comparar(textos['a'], textos['b'])
+    # versão B emenda pontual ("Dê-se ao art. 5º…"): compara só o que ela altera
+    indicada = bool(ped['b'].get('emenda')) or bool(re.search(r'emenda', f"{metas['b'].get('tipo', '')} {metas['b'].get('nome', '')}", re.I))
+    pontual = motor.eh_pontual(brutos['b'], indicada)
+    texto_a = motor.articulado(brutos['a'])
+    if pontual:
+        texto_b, supr = motor.trecho_emenda(brutos['b'])
+        comp = motor.comparar(texto_a, texto_b, pontual=True, supr=supr)
+    else:
+        comp = motor.comparar(texto_a, motor.articulado(brutos['b']))
     if not any(i['cls'] != 'igual' for i in comp['itens']):
-        avisos_iguais = ['Os dois textos são iguais.']
+        avisos_iguais = ['A emenda não muda o texto da versão A: a redação que ela propõe já é a que está lá.' if pontual else 'Os dois textos são iguais.']
     else:
         avisos_iguais = []
     meta_ia = {'proposicao': ped.get('proposicao'), 'A': metas['a'], 'B': metas['b']}
     avisos = list(avisos_iguais)
+    if pontual:
+        avisos.append(f"A versão B é uma emenda que altera só parte do texto. O quadro mostra os artigos que ela muda; os outros {comp['naoTocados']} "
+                      f"artigo{'s' if comp['naoTocados'] != 1 else ''} da versão A ficam como estão. Os dispositivos marcados como \"mantido\" não são mencionados pela emenda.")
     if ocr:
         avisos.append('Texto obtido por leitura óptica (PDF escaneado): pode haver erros de leitura em ' + ', '.join(ocr) + '.')
     try:
-        ia, uso = analise.analisar(meta_ia, comp) if not avisos_iguais else ({'conclusao': 'Os dois textos são iguais', 'resumo': [], 'balanco': '', 'itens': {}}, {})
+        ia, uso = analise.analisar(meta_ia, comp) if not avisos_iguais else ({'conclusao': 'A emenda não muda o texto' if pontual else 'Os dois textos são iguais', 'resumo': [], 'balanco': '', 'itens': {}}, {})
     except Exception as e:
         if ped.get('tentativas', 0) + 1 < MAX_TENTATIVAS:
             raise
@@ -186,13 +198,15 @@ def processar(ped):
     return {'id': ped['id'], 'titulo': titulo, 'proposicao': ped.get('proposicao') or '', 'conclusao': ia['conclusao'],
             'versaoA': metas['a'], 'versaoB': metas['b'], 'resumo': ia['resumo'], 'balanco': ia['balanco'],
             'renomeacoes': comp['renomeacoes'], 'itens': itens, 'contagem': contagem, 'avisos': avisos,
-            'gerado': agora(), 'ia': uso}
+            'pontual': pontual, 'naoTocados': comp.get('naoTocados', 0), 'gerado': agora(), 'ia': uso}
 
 def entrada_indice(res):
     return {'id': res['id'], 'titulo': res['titulo'], 'proposicao': res['proposicao'], 'conclusao': res['conclusao'],
             'a': {'nome': res['versaoA']['nome'], 'data': res['versaoA'].get('data', ''), 'casa': res['versaoA'].get('casa', '')},
             'b': {'nome': res['versaoB']['nome'], 'data': res['versaoB'].get('data', ''), 'casa': res['versaoB'].get('casa', '')},
-            'contagem': res['contagem'], 'gerado': res['gerado']}
+            'contagem': res['contagem'], 'gerado': res['gerado'], 'pontual': bool(res.get('pontual')),
+            # artigos que mudaram: o painel de um lote de emendas mostra quais emendas mexem em cada artigo
+            'tocados': [i['b'] or i['a'] for i in res['itens'] if i['cls'] != 'igual'][:60]}
 
 def atualizar_indice(novos=(), remover=()):
     ind = ler('indice.json') or {'itens': []}

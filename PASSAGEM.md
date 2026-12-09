@@ -101,6 +101,8 @@ Esta seção resume a sessão de 30/10 a 17/11. O histórico anterior está no a
 - Decisões do James: qualquer visitante pode gerar comparações; uma nova por semana por IP, de graça (era uma por mês até a tarde de 25/11); resultados entram direto na lista pública com alerta de revisão humana. Teto geral de 300 por mês, a confirmar com o James.
 - Piloto que originou a ferramenta: PL 4675/2025, original × PRLP 1 (julho). O PRLP 2 (substitutivo de novembro) foi protocolado em 23/11, id 2659062; as três comparações estão em `semente.json`.
 
+- 9/12: comparador aceita várias versões B contra a mesma versão A (lote de até 50, painel `?l=`, conta como uma comparação da semana) e tem modo próprio para emendas pontuais (só os artigos que a emenda altera). Pedido do James: comparar várias emendas com o mesmo projeto de uma vez. Detalhes no LEIA-ME.
+
 ## Minha área (25/11)
 - Etapa 1 no ar: `conta.html`, `privacidade.html`, rotas `/api/conta/*` no Worker do comparador; comparação nova só com cadastro (uma por semana por conta). Decisões do James: login só por link no e-mail; IA só para cadastrados; push e e-mail desde o início; cadastro aberto.
 - Pendente do James: habilitar o envio de e-mail do domínio no painel da Cloudflare (Email Service > Email Sending > exterminadores.com.br) e conferir o texto da política de privacidade (encarregado, operadores, transferência internacional).

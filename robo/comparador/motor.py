@@ -118,17 +118,17 @@ def artigos(trecho):
         b = b.split('§§TIT')[0]
         b = re.sub(r'\s*\n\s*', ' ', b).strip()
         b = re.sub(r'[ \t]+', ' ', b)
-        m = re.match(r'[“"]?Art\. ?(\d+(?:-[A-Z])?)', b)
+        m = re.match(r'[“"]?Art\. ?(\d+)\s*[º°o]?\s*(?:-\s*([A-Z])\b)?', b)
         if not m:
             continue
-        lab = 'Art. ' + m.group(1)
+        lab = 'Art. ' + m.group(1) + ('-' + m.group(2) if m.group(2) else '')
         vistos[lab] += 1
         if vistos[lab] > 1:
             lab = f'{lab} ({vistos[lab]}ª ocorrência)'
         corpo = DISP1.sub('\n', b)
         corpo = DISP2.sub('\n', corpo)
         corpo = DISP3.sub('\n', corpo)
-        corpo = re.sub(r'\(\.\.\.\)\s(?=[IVXLC]+ ?[-–] )', '(...)\n', corpo)
+        corpo = re.sub(r'\(\.\.\.\)\s(?=' + DISP + ')', '(...)\n', corpo)
         corpo = re.sub(r':\s*\(\.\.\.\)\s*', ':\n(...)\n', corpo)
         out.append({'label': lab, 'text': corpo.strip()})
     if len(out) < 1:
@@ -191,7 +191,7 @@ def alinhar_artigos(oa, ob):
             pares.insert(pos, (i, None))
     return pares
 
-ROTULO = re.compile(r'^([“"]?Art\. ?\d+(?:-[A-Z])?[º°o]?\.?|§ ?\d+[º°o]?\.?|Parágrafo único\.|[IVXLC]+ ?[-–]|[a-z]\)|\d+(?:\.|\)| ?[-–])|\(\.\.\.\))\s*')
+ROTULO = re.compile(r'^([“"]?Art\. ?\d+[º°o]?(?:-[A-Z])?[º°o]?\.?|§ ?\d+[º°o]?\.?|Parágrafo único\.|[IVXLC]+ ?[-–]|[a-z]\)|\d+(?:\.|\)| ?[-–])|\(\.\.\.\))\s*')
 
 def dispositivos(text):
     out = []
@@ -342,16 +342,42 @@ def _assinatura(ops, k):
     dir_ = ops[k + 1][1][:1] if k + 1 < len(ops) and ops[k + 1][0] == 'equal' else []
     return (tuple(a), tuple(b), tuple(esq), tuple(dir_))
 
-def comparar(texto_a, texto_b):
-    """Recebe os textos articulados (saída de articulado) e devolve o quadro e as estatísticas."""
-    oa, ob = artigos(texto_a), artigos(texto_b)
-    pares = alinhar_artigos(oa, ob)
+def comparar(texto_a, texto_b, pontual=False, supr=None):
+    """Recebe os textos articulados (saída de articulado) e devolve o quadro e as estatísticas.
+    pontual=True: a versão B é uma emenda que altera só alguns dispositivos (saída de trecho_emenda);
+    o que a emenda não menciona continua como na versão A e fica fora do quadro."""
+    if pontual:
+        # marcas de citação e de redação nova ("(NR)") não são conteúdo
+        texto_a, texto_b = (re.sub(r'[”"]?\s*\((?:NR|AC)\)', '', t) for t in (texto_a, texto_b))
+    oa = artigos(texto_a)
+    supr_art, supr_disp = set(), {}
+    if pontual:
+        try:
+            ob = artigos(texto_b) if texto_b.strip() else []
+        except ValueError:
+            ob = []
+        ob, supr_art, supr_disp = _aplicar_supressoes(oa, ob, supr or [])
+        if not ob and not supr_art:
+            raise ValueError('Não foi possível identificar os artigos que a emenda altera. O comparador lê emendas que '
+                             'trazem a nova redação dos artigos ou que suprimem artigos, parágrafos ou incisos.')
+        pares = alinhar_emenda(oa, ob, supr_art)
+        if not pares:
+            raise ValueError('Os artigos alterados pela emenda não foram encontrados na versão A. Confira se a emenda se refere a este texto.')
+    else:
+        ob = artigos(texto_b)
+        pares = alinhar_artigos(oa, ob)
     # 1ª passada: diferenças de todos os dispositivos emparelhados, para achar trocas de nome repetidas
     base = []
     for i, j in pares:
         ua = dispositivos(oa[i]['text']) if i is not None else []
         ub = dispositivos(ob[j]['text']) if j is not None else []
+        if pontual:
+            # o "(...)" que fecha um dispositivo da emenda só indica que o resto do artigo segue como está
+            ub = [{**d, 'body': re.sub(r'(\s*\(\.\.\.\))+\s*$', '', d['body'])} if not _vazio(d['body']) else d for d in ub]
         linhas = alinhar_dispositivos(ua, ub) if ua and ub else [('del', x, None) for x in range(len(ua))] + [('ins', None, x) for x in range(len(ub))]
+        if pontual:
+            # emendas não mudam dispositivos de lugar; o rótulo indicado na emenda manda
+            linhas = _parear_rotulos([({'mov': 'par', 'div-mov': 'div'}.get(k, k), x, y) for k, x, y in linhas], ua, ub)
         base.append((i, j, ua, ub, linhas))
     cont = collections.Counter()
     for i, j, ua, ub, linhas in base:
@@ -379,6 +405,17 @@ def comparar(texto_a, texto_b):
                 if kind == 'div-mov': tags.append('↕ mudou de posição')
                 tags.append(f'dividido em {len(js)} dispositivos · antes {html.escape(a["label"])}')
                 trechos.append(('alterado', a['label'] + ' ' + a['body'], catb))
+            elif pontual and kind == 'par' and _vazio(ub[y]['body']):
+                # "Art. 5º ......" na emenda: o texto deste dispositivo fica como está
+                a = ua[x]; k = 'igual'
+                ca = cb = _rot(a['label']) + render([(t, 'eq') for t in palavras(a['body'])])
+            elif pontual and kind == 'ins' and (ub[y]['label'].startswith('(') or _vazio(ub[y]['body'])):
+                continue
+            elif pontual and kind == 'del' and i not in supr_art and _nr(ua[x]['label']) not in supr_disp.get(i, ()):
+                # dispositivo que a emenda não menciona: continua valendo
+                a = ua[x]; k = 'igual'
+                ca = cb = _rot(a['label']) + render([(t, 'eq') for t in palavras(a['body'])])
+                tags.append('mantido')
             elif kind in ('par', 'mov'):
                 a, b = ua[x], ub[y]
                 ops = ops_palavras(a['body'], b['body'])
@@ -426,7 +463,178 @@ def comparar(texto_a, texto_b):
         itens.append({'a': la, 'b': lb, 'cls': cls, 'rows': ''.join(rows), 'st': dict(st), 'trechos': trechos,
                       'tamanho': len((ob[j]['text'] if j is not None else oa[i]['text']))})
     renomeacoes = [{'de': a, 'para': b, 'vezes': c} for (a, b), c in exemplos.most_common(12) if max(len(a), len(b)) > 8]
-    return {'itens': itens, 'renomeacoes': renomeacoes, 'artigosA': len(oa), 'artigosB': len(ob)}
+    out = {'itens': itens, 'renomeacoes': renomeacoes, 'artigosA': len(oa), 'artigosB': len(ob)}
+    if pontual:
+        out['pontual'] = True
+        out['naoTocados'] = len(oa) - len({i for i, _ in pares if i is not None})
+    return out
+
+# ---------------------------------------------------------------- 5. emendas pontuais
+# Comandos de emenda ("Dê-se ao art. 5º a seguinte redação:", "Acrescente-se…", "Suprima-se…").
+CMD = re.compile(r'\b(D[êe]-se|Acrescent\w*-se|Inclu\w*-se|Insir\w*-se|Adicion\w*-se|Modifi\w*-se|Alter\w*-se|Renumer\w*-se|'
+                 r'Suprim\w*-se|Substitu\w*-se|Exclu\w*-se|Fica(?:m)?\s+(?:acrescid|alterad|suprimid|inclu[íi]d)\w*|passa(?:m)? a vigorar)\b', re.I)
+SUBST = re.compile(r'emenda\s+substitutiva|substitutivo\s+global|D[êe]-se\s+(?:ao|[àa])\s+(?:presente\s+)?'
+                   r'(?:projeto|proposi[çc][ãa]o|mat[ée]ria|PL\b|PLP\b|PEC\b)[^:]{0,160}a\s+seguinte\s+reda[çc][ãa]o', re.I)
+JUSTIF = re.compile(r'^\s*JUSTIFICA[ÇC][ÃA]O|^\s*JUSTIFICATIVA', re.M | re.I)
+
+def _corpo_emenda(txt):
+    t = limpar(txt)
+    m = JUSTIF.search(t)
+    return t[:m.start()] if m else t
+
+def eh_pontual(txt, indicada):
+    """True quando o documento é uma emenda que altera só parte do texto (e não um substitutivo inteiro).
+    indicada: a página ou os metadados dizem que é uma emenda."""
+    corpo = _corpo_emenda(txt)
+    if SUBST.search(corpo):
+        return False
+    cmd = CMD.search(corpo)
+    if not cmd:
+        return False
+    art = ART_LINHA.search(corpo)
+    antes = not art or cmd.start() < art.start()
+    if indicada:
+        return not INICIO.search(corpo) or antes
+    return not INICIO.search(corpo) and antes
+
+def _fim_comando(t, ini):
+    """Fim do comando que começa em ini: os dois-pontos que antecedem a nova redação ou o fim da frase."""
+    janela = t[ini:ini + 600]
+    prox = ART_LINHA.search(janela, 1)
+    lim = prox.start() if prox else len(janela)
+    q = re.search(r'[“"]', janela)
+    if q and q.start() < lim:
+        lim = q.start()
+    dp = janela.rfind(':', 0, lim)
+    if dp >= 0:
+        return ini + dp + 1
+    fr = re.search(r'[.;]\s*(\n|$)', janela[:lim + 1] if lim < len(janela) else janela)
+    return ini + (fr.end() if fr else lim)
+
+def supressoes(corpo):
+    """Lê "Suprima-se o art. 7º", "Suprimam-se os arts. 7º e 8º", "Suprima-se o inciso II do art. 5º" e
+    "Suprima-se o § 2º do art. 5º". Devolve [(número do artigo, {rótulos normalizados} ou None)].
+    Supressões de alíneas e de palavras ou expressões não são lidas."""
+    out = []
+    for m in re.finditer(r'Suprim\w*-se\s+(.{0,260}?)(?:[.;]\s*(?:\n|$)|\n\s*\n|:)', corpo, re.S | re.I):
+        cl = re.sub(r'\s+', ' ', m.group(1))
+        if re.search(r'al[íi]nea|express[ãa]o|palavra|trecho|termo|refer[êe]ncia', cl, re.I):
+            continue
+        ma = re.search(r'\bart(?:igo)?s?\.?\s*((?:\d+(?:-[A-Z])?\s*[º°o]?\s*(?:,|e)?\s*)+)', cl, re.I)
+        if not ma:
+            continue
+        nums = re.findall(r'\d+(?:-[A-Z])?', ma.group(1))
+        antes = cl[:ma.start()]
+        disps = set()
+        mi = re.search(r'\bincisos?\s+((?:[IVXLC]+\s*(?:,|e)?\s*)+)', antes)
+        if mi:
+            disps |= {r.lower() for r in re.findall(r'[IVXLC]+', mi.group(1))}
+        mp = re.search(r'§§?\s*((?:\d+\s*[º°o]?\s*(?:,|e)?\s*)+)', antes)
+        if mp:
+            disps |= {'§' + n for n in re.findall(r'\d+', mp.group(1))}
+        if re.search(r'par[áa]grafo\s+[úu]nico', antes, re.I):
+            disps.add(_nr('Parágrafo único.'))
+        if re.search(r'\bpar[áa]grafos?\s+\d', antes, re.I):
+            disps |= {'§' + n for n in re.findall(r'par[áa]grafos?\s+((?:\d+\s*[º°o]?\s*(?:,|e)?\s*)+)', antes, re.I) for n in re.findall(r'\d+', n)}
+        if disps:
+            out.append((nums[0], disps))
+        else:
+            out += [(n, None) for n in nums]
+    return out
+
+def trecho_emenda(txt):
+    """Texto articulado de uma emenda pontual, sem os comandos, e as supressões que ela pede."""
+    corpo = _corpo_emenda(txt)
+    supr = supressoes(corpo)
+    # tira os comandos ("Dê-se ao art. 5º do projeto a seguinte redação:")
+    partes, pos = [], 0
+    for m in CMD.finditer(corpo):
+        if m.start() < pos:
+            continue
+        ini = corpo.rfind('\n', 0, m.start()) + 1
+        if ART_LINHA.match(corpo, ini) and not re.match(r'\s*[“"]?Art\. ?\d+[^\n]{0,120}passa', corpo[ini:]):
+            ini = m.start()
+        partes.append(corpo[pos:ini]); partes.append('\n')
+        pos = _fim_comando(corpo, m.start())
+    partes.append(corpo[pos:])
+    t = ''.join(partes)
+    art = ART_LINHA.search(t)
+    if not art:
+        return '', supr
+    t = t[art.start():]
+    fim = FIM.search(t)
+    if fim:
+        t = t[:fim.start()]
+    return t.strip(), supr
+
+def _vazio(body):
+    return re.sub(r'[\s.…”"]|\(\.\.\.\)|\(NR\)', '', body) == ''
+
+def _nr(l):
+    return norm_rotulo(l.lstrip('“"')).rstrip('-–').lower()
+
+def _base(label):
+    return label.split(' (')[0]
+
+def _ordem(label):
+    m = re.match(r'Art\. (\d+)(?:-([A-Z]))?', label)
+    return (int(m.group(1)), m.group(2) or '') if m else (10 ** 6, label)
+
+def _aplicar_supressoes(oa, ob, supr):
+    """Marca os artigos suprimidos e, para os dispositivos suprimidos, monta na versão B o artigo sem eles."""
+    supr_art, supr_disp = set(), {}
+    for num, disps in supr:
+        alvo = next((i for i, o in enumerate(oa) if _base(o['label']) == f'Art. {num}'), None)
+        if alvo is None:
+            continue
+        if disps is None:
+            supr_art.add(alvo)
+            continue
+        supr_disp.setdefault(alvo, set()).update(disps)
+    for i, disps in supr_disp.items():
+        if not any(_base(s['label']) == _base(oa[i]['label']) for s in ob):
+            def rot(ln):
+                m = ROTULO.match(ln.strip())
+                return _nr(m.group(1)) if m else ''
+            linhas = [ln for ln in oa[i]['text'].split('\n') if rot(ln) not in disps]
+            ob.append({'label': oa[i]['label'], 'text': '\n'.join(linhas)})
+    return ob, supr_art, supr_disp
+
+def alinhar_emenda(oa, ob, supr_art):
+    """Na emenda, o número do artigo indicado manda: artigo com o mesmo número é o alterado; número que não existe
+    na versão A é artigo novo. Artigos que a emenda não menciona ficam de fora."""
+    usados, pares = set(), []
+    for j, s in enumerate(ob):
+        cands = [i for i, o in enumerate(oa) if i not in usados and _base(o['label']) == _base(s['label'])]
+        i = max(cands, key=lambda i: _sim_art(oa[i]['text'], s['text'])) if cands else None
+        if i is not None:
+            usados.add(i)
+        pares.append((i, j))
+    pares += [(i, None) for i in sorted(supr_art) if i not in usados]
+    return sorted(pares, key=lambda p: _ordem(ob[p[1]]['label'] if p[1] is not None else oa[p[0]]['label']))
+
+def _parear_rotulos(linhas, ua, ub):
+    """Dispositivo da emenda com o mesmo rótulo de um dispositivo da versão A é a nova redação dele, mesmo que o texto mude muito;
+    dispositivo com rótulo diferente nunca é a nova redação de outro (o § 3º acrescentado não substitui o § 2º)."""
+    sep = []
+    for k, x, y in linhas:
+        if k == 'par' and ua[x]['label'] and ub[y]['label'] and _nr(ua[x]['label']) != _nr(ub[y]['label']):
+            sep += [('del', x, None), ('ins', None, y)]
+        else:
+            sep.append((k, x, y))
+    linhas = sep
+    dels = {}
+    for k, x, y in linhas:
+        if k == 'del' and ua[x]['label'] and not ua[x]['label'].startswith('('):
+            dels.setdefault(_nr(ua[x]['label']), x)
+    usados, out = set(), []
+    for k, x, y in linhas:
+        if k == 'ins' and ub[y]['label'] and not ub[y]['label'].startswith('('):
+            x2 = dels.get(_nr(ub[y]['label']))
+            if x2 is not None and x2 not in usados:
+                usados.add(x2); out.append(('par', x2, y)); continue
+        out.append((k, x, y))
+    return [l for l in out if not (l[0] == 'del' and l[1] in usados)]
 
 def _renomes(ops, renomes, cont):
     """Trocas de nome repetidas: a troca longa e os pedaços curtos colados a ela que também se repetem."""

@@ -187,6 +187,13 @@ async function mostrarDentro() {
   $('cota').textContent = c.isento ? 'Sua conta não tem limite de comparações nem de acompanhamento.' : c.cota.disponivel ? 'Você pode pedir uma comparação nova nesta semana.' : `Você já usou a comparação desta semana. A próxima libera na segunda-feira, ${dt(c.cota.renova)}.`;
   if (!c.pedidos.length) { $('pedidos').innerHTML = '<li class="mini">Nenhuma comparação pedida ainda.</li>'; return; }
   const linhas = await Promise.all(c.pedidos.map(async p => {
+    if (p.lote) {
+      // lote de emendas: uma versão A comparada com várias versões B
+      let l = null; try { l = await api('/api/lote?id=' + p.lote); } catch (_) {}
+      const n = l ? l.itens.length : p.n || 0, prontas = l ? l.itens.filter(x => x.estado === 'pronta').length : 0;
+      const est = !l ? '' : prontas === n ? 'pronta' : l.itens.some(x => x.estado === 'fila' || x.estado === 'processando') ? 'processando' : 'erro';
+      return `<li><span class="estado ${esc(est)}">${l ? `${prontas} de ${n} prontas` : '…'}</span> <a href="comparador.html?l=${esc(p.lote)}">${esc(p.titulo || 'Lote de comparações')}</a> <span class="mini">· ${esc(dt(p.criado))}</span></li>`;
+    }
     let e = {}; try { e = await api('/api/pedido?id=' + p.id); } catch (_) {}
     const rot = { fila: 'na fila', processando: 'processando', pronta: 'pronta', erro: 'não foi possível', removida: 'retirada' }[e.estado] || '…';
     return `<li><span class="estado ${esc(e.estado)}">${esc(rot)}</span> ${e.estado === 'pronta' ? `<a href="comparador.html?c=${esc(p.id)}">${esc(p.titulo || p.id)}</a>` : esc(p.titulo || p.id)} <span class="mini">· ${esc(dt(p.criado))}</span>${e.erro ? ` <span class="mini">— ${esc(e.erro)}</span>` : ''}</li>`;

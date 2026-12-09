@@ -8,6 +8,9 @@
 // GET  /api/cota                  se a pessoa (com sessão) ainda pode pedir uma comparação nova nesta semana
 // PUT  /api/envio?sha=…           envio de um PDF (corpo = o arquivo; exige sessão); devolve a referência arquivo:<sha256>
 // POST /api/comparar              cria o pedido {a:{ref,…}, b:{ref,…}, titulo, proposicao}
+// POST /api/comparar-lote         compara uma versão A com várias versões B de uma vez {a:{…}, bs:[{…}], proposicao}
+//                                 (ex.: o projeto e as suas emendas); cada par vira um pedido comum, agrupado em comparador/lotes/<id>.json
+// GET  /api/lote?id=…             o lote, com a situação e o resumo de cada comparação
 //
 // Área do usuário (login por link no e-mail, sem senha; sessão no cabeçalho Authorization: Bearer <token>):
 // POST   /api/conta/link          {email, consentimento:true} envia o link de acesso (vale 20 minutos, uma vez)
@@ -200,7 +203,9 @@ const ID = /^[0-9a-f]{16}$/;
 
 function lado(x) {
   if (!x || typeof x !== 'object' || !REF.test(String(x.ref || ''))) return null;
-  return { ref: String(x.ref), nome: limpa(x.nome, 120), autor: limpa(x.autor, 120), data: limpa(x.data, 10) };
+  const o = { ref: String(x.ref), nome: limpa(x.nome, 120), autor: limpa(x.autor, 120), data: limpa(x.data, 10) };
+  if (x.emenda === true) o.emenda = true;   // a página indica que é emenda: o robô compara só o que ela altera
+  return o;
 }
 
 async function comparar(req, env) {
@@ -236,6 +241,84 @@ async function comparar(req, env) {
   const { sessaoHash, sessaoExpira, ...semSessao } = u;
   await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []), { id, titulo: pedido.titulo || pedido.proposicao, criado: agora }].slice(-100) });
   return json(req, { id, estado: 'fila' }, 201);
+}
+
+// ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
+// Cada par é um pedido comum (mesmo identificador de /api/comparar, então o que já existe é reaproveitado).
+// Cota: o lote inteiro conta como a comparação nova da semana. Teto mensal: cada comparação nova do lote conta uma.
+const MAX_LOTE = 50;
+async function situacaoPar(env, id) {
+  if (await env.R2.head(`${P}resultados/${id}.json`)) return 'pronta';
+  const o = await env.R2.get(`${P}pedidos/${id}.json`);
+  if (!o) return 'nova';
+  const p = await o.json();
+  return p.estado === 'fila' || p.estado === 'processando' || p.estado === 'removida' ? p.estado : 'nova';
+}
+
+async function compararLote(req, env) {
+  let corpo;
+  try { corpo = await req.json(); } catch { return erro(req, 'Pedido inválido.'); }
+  const a = lado(corpo.a);
+  const vistos = new Set();
+  const bs = (Array.isArray(corpo.bs) ? corpo.bs : []).map(lado);
+  if (!a || !bs.length || bs.some(x => !x)) return erro(req, 'Escolha a versão A e ao menos uma versão B válidas.');
+  const lista = bs.filter(b => b.ref !== a.ref && !vistos.has(b.ref) && vistos.add(b.ref));
+  if (!lista.length) return erro(req, 'Escolha versões B diferentes da versão A.');
+  if (lista.length > MAX_LOTE) return erro(req, `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
+  if (a.ref.startsWith('arquivo:') && !(await env.R2.head(`${P}envios/${a.ref.slice(8)}.pdf`))) return erro(req, 'O PDF da versão A não chegou. Envie de novo.');
+  const itens = await Promise.all(lista.map(async b => { const id = (await sha256(`${a.ref}|${b.ref}`)).slice(0, 16); return { id, b, estado: await situacaoPar(env, id) }; }));
+  const novas = itens.filter(x => x.estado === 'nova');
+  const loteId = (await sha256('lote|' + a.ref + '|' + lista.map(b => b.ref).sort().join('|'))).slice(0, 16);
+  const proposicao = limpa(corpo.proposicao, 60);
+  const agora = agoraIso();
+  let u = null;
+  if (novas.length) {
+    u = await sessao(req, env);
+    const prontas = itens.length - novas.length;
+    if (!u) return erro(req, `${prontas ? `${prontas} das ${itens.length} comparações já existem. ` : ''}Para pedir comparações novas, entre com o seu e-mail na Minha área. As comparações prontas continuam abertas a todos.`, 401);
+    const livre_ = isento(u) ? { k: null, livre: true } : await cotaLivre(u, env);
+    if (!livre_.livre) return erro(req, 'Você já usou a sua comparação desta semana. Um lote de emendas conta como uma comparação. As comparações prontas continuam abertas.', 429, { renova: proximaSemana() });
+    const dono = isento(u);
+    const teto = Number((dono ? env.LIMITE_DONO_MES : env.LIMITE_GLOBAL_MES) || 300);
+    const resta = teto - await totalMes(env, dono);
+    if (novas.length > resta) return erro(req, resta > 0
+      ? `Este lote pede ${novas.length} comparações novas, mas ${dono ? 'o seu teto' : 'o teto geral'} deste mês só tem espaço para ${resta}. Escolha menos versões B.`
+      : (dono ? 'Você atingiu o seu teto de comparações novas deste mês. Ele renova no dia 1º.' : 'O limite geral de comparações novas deste mês foi atingido. Tente no mês que vem.'), 429);
+    if (livre_.k) await env.R2.put(P + livre_.k, JSON.stringify({ lote: loteId, criado: agora }));
+    for (const x of novas) {
+      await env.R2.put(prefixoMes(dono) + x.id, agora);
+      const titulo = limpa(`${proposicao ? proposicao + ': ' : ''}${a.nome || 'versão A'} × ${x.b.nome || 'versão B'}`, 140);
+      // sem "cota": se um pedido do lote falhar, a cota da semana não volta (o resto do lote foi feito)
+      await env.R2.put(`${P}pedidos/${x.id}.json`, JSON.stringify({ id: x.id, estado: 'fila', criado: agora, atualizado: agora, origem: 'site', lote: loteId,
+        a, b: x.b, titulo, proposicao, tentativas: 0, usuario: u.id }), { httpMetadata: { contentType: 'application/json' } });
+      x.estado = 'fila';
+    }
+  }
+  const antigo = await lerJ(env, `${P}lotes/${loteId}.json`);
+  const titulo = limpa(corpo.titulo, 140) || `${proposicao ? proposicao + ': ' : ''}${a.nome || 'versão A'} × ${itens.length} versões`;
+  await gravarJ(env, `${P}lotes/${loteId}.json`, { id: loteId, criado: antigo ? antigo.criado : agora, atualizado: agora, titulo, proposicao, a,
+    itens: itens.map(x => ({ id: x.id, ref: x.b.ref, nome: x.b.nome, data: x.b.data })) });
+  if (u && novas.length) {
+    const { sessaoHash, sessaoExpira, ...semSessao } = u;
+    await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []), { lote: loteId, titulo, criado: agora, n: itens.length }].slice(-100) });
+  }
+  return json(req, { lote: loteId, total: itens.length, novas: novas.length, existentes: itens.length - novas.length }, novas.length ? 201 : 200);
+}
+
+async function verLote(req, env, url) {
+  const id = url.searchParams.get('id') || '';
+  if (!ID.test(id)) return erro(req, 'Identificador inválido.');
+  const l = await lerJ(env, `${P}lotes/${id}.json`);
+  if (!l) return erro(req, 'Lote não encontrado.', 404);
+  const ind = (await lerJ(env, P + 'indice.json')) || { itens: [] };
+  const porId = new Map(ind.itens.map(x => [x.id, x]));
+  const itens = await Promise.all(l.itens.map(async x => {
+    const r = porId.get(x.id);
+    if (r) return { ...x, estado: 'pronta', conclusao: r.conclusao || '', contagem: r.contagem || {}, tocados: r.tocados || null, pontual: !!r.pontual };
+    const p = await lerJ(env, `${P}pedidos/${x.id}.json`);
+    return { ...x, estado: p ? p.estado : 'desconhecido', erro: p && p.estado === 'erro' ? p.erro || null : null };
+  }));
+  return json(req, { ...l, itens });
 }
 
 async function envio(req, env, url) {
@@ -312,6 +395,8 @@ export default {
       }
       if (req.method === 'PUT' && url.pathname === '/api/envio') return envio(req, env, url);
       if (req.method === 'POST' && url.pathname === '/api/comparar') return comparar(req, env);
+      if (req.method === 'POST' && url.pathname === '/api/comparar-lote') return compararLote(req, env);
+      if (req.method === 'GET' && url.pathname === '/api/lote') return verLote(req, env, url);
       return erro(req, 'Não encontrado.', 404);
     } catch (e) {
       return erro(req, 'Erro interno. Tente de novo em instantes.', 500);

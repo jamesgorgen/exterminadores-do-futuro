@@ -38,6 +38,10 @@ def montar_entrada(meta, comp):
               f"Versão A: {meta['A']['nome']} ({meta['A'].get('autor') or 'autor não informado'}, {meta['A'].get('data') or 'sem data'})",
               f"Versão B: {meta['B']['nome']} ({meta['B'].get('autor') or 'autor não informado'}, {meta['B'].get('data') or 'sem data'})",
               f"Artigos: {comp['artigosA']} na versão A, {comp['artigosB']} na versão B.", '']
+    if comp.get('pontual'):
+        linhas[-1:-1] = [f"A versão B é uma EMENDA PONTUAL à versão A: altera só os artigos listados abaixo; os outros {comp.get('naoTocados', 0)} "
+                         "artigos da versão A continuam como estão. Descreva o que a emenda muda no texto da versão A. "
+                         "Neste caso, o resumo pode ter de 1 a 3 itens, e o balanço, de duas a três frases."]
     if comp['renomeacoes']:
         linhas.append('Trocas de nome repetidas em todo o texto (já descontadas):')
         for r in comp['renomeacoes']:

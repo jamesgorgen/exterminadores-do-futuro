@@ -93,7 +93,19 @@ h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;ma
 .versoes th{font-size:12px;text-align:left;color:var(--ink-3);font-weight:700;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
 .versoes td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
 .versoes td.r{width:44px;text-align:center}
-.versoes input[type=radio]{width:20px;height:20px;accent-color:var(--night)}
+.versoes input[type=radio],.versoes input[type=checkbox]{width:20px;height:20px;accent-color:var(--night)}
+.selb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:14px}
+.selb .btn.sec{min-height:38px;font-size:14px;padding:0 12px}
+.lote-prog{font-size:15px;color:var(--ink-2);margin:8px 0 0}
+.lote-prog b{color:var(--ink)}
+.barra{height:8px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px;margin-top:8px}
+.barra i{display:block;height:100%;background:var(--cam)}
+.mapa{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+.mapa th{font-size:12px;text-align:left;color:var(--ink-3);padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mapa td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.mapa td:first-child{white-space:nowrap;font-weight:700;width:1%}
+.mapa .ref{margin-right:10px}
+.card .toc{font-size:13px;color:var(--ink-2)}
 .versoes tr.grupo td{background:var(--paper);font-weight:700;font-size:13px;color:var(--ink-2)}
 .versoes .data{white-space:nowrap;color:var(--ink-3)}
 .casa{display:inline-block;font-size:11.5px;font-weight:700;border-radius:3px;padding:0 7px;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);vertical-align:1px}
@@ -219,7 +231,7 @@ h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;ma
 
 <section id="nova"><div class="wrap">
   <h2>Nova comparação</h2>
-  <p class="intro">Busque a proposição e escolha as duas versões, ou envie os PDFs. Se a comparação já existir, ela abre na hora, sem cadastro e sem contar para o seu limite.</p>
+  <p class="intro">Busque a proposição e escolha as versões, ou envie os PDFs. Para analisar várias emendas de uma vez, marque o projeto como versão A e todas as emendas que quiser como versão B. Se a comparação já existir, ela abre na hora, sem cadastro e sem contar para o seu limite.</p>
   <div class="painel">
     <p class="cota" id="cota">Verificando o limite de comparações…</p>
     <div class="modos" role="group" aria-label="Como escolher os textos">
@@ -272,9 +284,10 @@ h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;ma
 <section id="como" class="como"><div class="wrap">
   <h2>Como funciona</h2>
   <ol>
-    <li><b>Escolha dos textos.</b> A busca pelo número consulta, no seu navegador, os dados abertos da Câmara e do Senado. Como o projeto mantém o mesmo número nas duas Casas, a opção "Câmara e Senado" junta numa só lista as versões das duas, em ordem de data, e permite comparar, por exemplo, o texto aprovado numa Casa com o substitutivo do relator na outra. Cada versão traz a Casa de origem, e os textos que uma Casa recebeu da outra vêm marcados, porque costumam ser iguais ao aprovado lá. A busca por palavras procura nas ementas dos projetos apresentados desde 2023, na base da plataforma, e não dentro dos textos. Escolhido o projeto, a página lista as versões que têm texto publicado: o projeto, os pareceres e substitutivos, as emendas e a redação final. Também é possível enviar dois PDFs.</li>
+    <li><b>Escolha dos textos.</b> A busca pelo número consulta, no seu navegador, os dados abertos da Câmara e do Senado. Como o projeto mantém o mesmo número nas duas Casas, a opção "Câmara e Senado" junta numa só lista as versões das duas, em ordem de data, e permite comparar, por exemplo, o texto aprovado numa Casa com o substitutivo do relator na outra. Cada versão traz a Casa de origem, e os textos que uma Casa recebeu da outra vêm marcados, porque costumam ser iguais ao aprovado lá. A busca por palavras procura nas ementas dos projetos apresentados desde 2023, na base da plataforma, e não dentro dos textos. Escolhido o projeto, a página lista as versões que têm texto publicado: o projeto, os pareceres e substitutivos, as emendas e a redação final. Também é possível enviar dois PDFs. Para analisar várias emendas de uma vez, marque o projeto (ou o substitutivo) como versão A e as emendas como versão B: cada emenda é comparada com a versão A, e um painel reúne os resultados e mostra quais emendas mexem em cada artigo.</li>
     <li><b>Extração.</b> Um robô da plataforma baixa os PDFs, extrai o texto (com leitura óptica, quando o PDF é uma imagem), retira cabeçalhos, rodapés e assinaturas e localiza o trecho com os artigos. Num parecer, por exemplo, ele separa o substitutivo do relatório.</li>
     <li><b>Emparelhamento, sem IA.</b> Cada artigo é emparelhado com o correspondente da outra versão, mesmo que tenha mudado de número. Dentro do artigo, cada parágrafo, inciso e alínea é emparelhado do mesmo jeito. Trechos que só mudaram de lugar aparecem como deslocados; dispositivos divididos aparecem numa linha só; trocas de nome repetidas no texto todo são identificadas e marcadas à parte, para não esconder as mudanças de conteúdo.</li>
+    <li><b>Emendas.</b> Quando a versão B é uma emenda que muda só parte do texto ("Dê-se ao art. 5º a seguinte redação", "Acrescente-se", "Suprima-se"), o quadro mostra apenas os artigos que ela altera. O resto da versão A fica como está, e os dispositivos que a emenda não menciona aparecem como mantidos. Emendas substitutivas, que trazem o texto inteiro, são comparadas por completo.</li>
     <li><b>Diferenças, sem IA.</b> As palavras que saíram aparecem riscadas e as que entraram, marcadas.</li>
     <li><b>Análise, com IA.</b> Só as diferenças, nunca os textos inteiros, vão para um modelo de inteligência artificial, que separa mudanças de mérito de mudanças de redação e escreve o resumo e uma nota por artigo.</li>
     <li><b>Lista pública.</b> A comparação pronta entra na lista desta página e fica guardada. Quem pedir a mesma comparação depois recebe o resultado na hora.</li>
@@ -282,11 +295,12 @@ h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;ma
   <p class="alerta" role="note"><b>O resultado não substitui a revisão humana.</b> A extração de PDFs pode falhar em documentos mal formatados ou escaneados, o emparelhamento pode errar quando o texto é muito reescrito e a análise de IA pode simplificar ou interpretar mal uma mudança. Use o comparador como ponto de partida e confira o texto oficial, cujo link aparece em cada comparação, antes de publicar ou citar.</p>
   <h3 style="margin-top:28px">Limites</h3>
   <ul>
-    <li>Abrir as comparações prontas e pedir uma que já existe é livre para todos. Comparações novas e envio de PDFs exigem o cadastro gratuito na <a href="conta.html">Minha área</a>, só com o e-mail: uma comparação nova por semana (de segunda a domingo) por conta. Há também um teto geral mensal.</li>
+    <li>Abrir as comparações prontas e pedir uma que já existe é livre para todos. Comparações novas e envio de PDFs exigem o cadastro gratuito na <a href="conta.html">Minha área</a>, só com o e-mail: uma comparação nova por semana (de segunda a domingo) por conta. Um lote de até 50 versões B comparadas com a mesma versão A conta como uma comparação da semana. Há também um teto geral mensal, em que cada comparação nova do lote conta uma vez.</li>
     <li>Só funciona com textos articulados (com "Art. 1º"). Atas, notas técnicas e ofícios não são aceitos.</li>
     <li>PDFs de até 15 MB. Os PDFs enviados e as comparações ficam públicos na lista.</li>
     <li>O cadastro guarda só o e-mail. Veja a <a href="privacidade.html">política de privacidade</a>.</li>
     <li>Mudanças em títulos de capítulos e seções não aparecem no quadro, só nos artigos.</li>
+    <li>Nas emendas, supressões de alíneas, palavras ou expressões ("Suprima-se a expressão…") ainda não são lidas. Confira o texto da emenda.</li>
   </ul>
 </div></section>
 </div>
@@ -498,7 +512,7 @@ function desenharVersoes() {
   const principais = v.filter(x => x.grupo !== 'Emendas'), emendas = v.filter(x => x.grupo === 'Emendas');
   const rotulo = x => atual.duas ? `${x.nome} (${x.casa})` : x.nome;
   const ia = 0, ib = principais.length > 1 ? principais.length - 1 : 1;
-  const linha = (x, i) => `<tr class="r-${CASA(x.casa)}"><td class="r"><input type="radio" name="va" value="${i}" aria-label="Versão A: ${esc(x.nome)}" ${i === ia ? 'checked' : ''}></td><td class="r"><input type="radio" name="vb" value="${i}" aria-label="Versão B: ${esc(x.nome)}" ${i === ib ? 'checked' : ''}></td>
+  const linha = (x, i) => `<tr class="r-${CASA(x.casa)}"><td class="r"><input type="radio" name="va" value="${i}" aria-label="Versão A: ${esc(x.nome)}" ${i === ia ? 'checked' : ''}></td><td class="r"><input type="checkbox" name="vb" value="${i}" data-emenda="${x.grupo === 'Emendas' ? 1 : ''}" aria-label="Versão B: ${esc(x.nome)}" ${i === ib ? 'checked' : ''}></td>
     <td>${tagCasa(x.casa)} <b>${esc(x.nome)}</b> <span class="mini">${esc(x.tipo)}</span>${x.aviso ? ` <span class="aviso-v">${esc(x.aviso)}</span>` : ''}${x.desc && !String(atual.ementa || '').startsWith(x.desc.slice(0, 60)) ? `<br><span class="mini">${esc(x.desc)}</span>` : ''}</td><td class="data">${esc(x.data)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">PDF ↗</a></td></tr>`;
   const todas = [...principais, ...emendas];
   atual.lista = todas;
@@ -506,13 +520,24 @@ function desenharVersoes() {
     <p><button class="btn sec" id="seguir" type="button">Acompanhar este projeto</button> <span class="mini" id="seguir-msg"></span></p>
     ${atual.soUma ? `<p class="mini">Este projeto só tem tramitação ${atual.soUma === 'Câmara' ? 'na Câmara' : 'no Senado'} até agora.</p>` : ''}
     ${atual.duas ? '<p class="leg-casas"><span><span class="casa c-cam">Câmara</span> versões da Câmara dos Deputados</span><span><span class="casa c-sen">Senado</span> versões do Senado Federal</span></p>' : ''}
+    <p class="mini">Marque uma versão A (o texto de referência) e uma ou mais versões B. Com várias versões B, cada uma é comparada com a A, e o resultado sai num painel que reúne todas.</p>
+    ${emendas.length ? `<div class="selb"><button class="btn sec" type="button" id="todas-emendas">Marcar todas as emendas como B (${emendas.length})</button><button class="btn sec" type="button" id="limpar-b">Desmarcar as versões B</button></div>` : ''}
     <div class="versoes"><table><thead><tr><th>A</th><th>B</th><th>Versão</th><th>Data</th><th>Texto</th></tr></thead><tbody>
     ${principais.map((x, i) => linha(x, i)).join('')}
     ${emendas.length ? `<tr class="grupo"><td colspan="5">Emendas (${emendas.length})</td></tr>` + emendas.map((x, k) => linha(x, principais.length + k)).join('') : ''}
     </tbody></table></div>
     <div class="linha" style="margin-top:12px"><label class="campo grande">Título da comparação (opcional)<input id="tb" maxlength="140" placeholder="${esc(atual.proposicao)}: ${esc(principais[ia] ? rotulo(principais[ia]) : '')} × ${esc(principais[ib] ? rotulo(principais[ib]) : '')}"></label>
     <button class="btn" id="ir">Comparar as versões A e B</button></div></div>`;
+  contarB();
 }
+const MAX_LOTE = 50;
+function marcadasB() { return [...document.querySelectorAll('input[name=vb]:checked')]; }
+function contarB() {
+  const n = marcadasB().length, ir = $('ir'); if (!ir) return;
+  ir.textContent = n > 1 ? `Comparar a versão A com as ${n} versões B` : 'Comparar as versões A e B';
+  const tb = $('tb'); if (tb) tb.closest('label').hidden = n > 1;
+}
+$('r-busca').addEventListener('change', e => { if (e.target.name === 'vb' || e.target.name === 'va') contarB(); });
 $('r-busca').addEventListener('click', async e => {
   if (e.target.id === 'seguir') {
     const m = $('seguir-msg'); m.textContent = 'Salvando…';
@@ -520,11 +545,20 @@ $('r-busca').addEventListener('click', async e => {
     catch (err) { m.innerHTML = `${esc(err.message)} <a href="conta.html#acompanhamento">Configurar o acompanhamento na Minha área</a>`; }
     return;
   }
+  if (e.target.id === 'todas-emendas' || e.target.id === 'limpar-b') {
+    const a = document.querySelector('input[name=va]:checked');
+    document.querySelectorAll('input[name=vb]').forEach(c => { c.checked = e.target.id === 'todas-emendas' && !!c.dataset.emenda && (!a || c.value !== a.value); });
+    contarB(); return;
+  }
   if (e.target.id !== 'ir') return;
-  const a = document.querySelector('input[name=va]:checked'), b = document.querySelector('input[name=vb]:checked');
-  if (!a || !b || a.value === b.value) { msg('Escolha duas versões diferentes, uma como A e outra como B.', true); return; }
-  const A = atual.lista[+a.value], B = atual.lista[+b.value];
-  await pedir({ a: { ref: A.ref, nome: A.nome, data: A.data }, b: { ref: B.ref, nome: B.nome, data: B.data }, proposicao: atual.proposicao,
+  const a = document.querySelector('input[name=va]:checked'), bs = marcadasB().filter(c => !a || c.value !== a.value);
+  if (!a || !bs.length) { msg('Escolha uma versão A e ao menos uma versão B diferente dela.', true); return; }
+  if (bs.length > MAX_LOTE) { msg(`Escolha no máximo ${MAX_LOTE} versões B por vez.`, true); return; }
+  const A = atual.lista[+a.value];
+  const ladoB = B => ({ ref: B.ref, nome: B.nome, data: B.data, ...(B.grupo === 'Emendas' ? { emenda: true } : {}) });
+  if (bs.length > 1) { await pedirLote({ a: { ref: A.ref, nome: A.nome, data: A.data }, bs: bs.map(c => ladoB(atual.lista[+c.value])), proposicao: atual.proposicao }, e.target); return; }
+  const B = atual.lista[+bs[0].value];
+  await pedir({ a: { ref: A.ref, nome: A.nome, data: A.data }, b: ladoB(B), proposicao: atual.proposicao,
     titulo: $('tb').value.trim() || `${atual.proposicao}: ${A.nome}${A.casa !== B.casa ? ' (' + A.casa + ')' : ''} × ${B.nome}${A.casa !== B.casa ? ' (' + B.casa + ')' : ''}` }, e.target);
 });
 
@@ -571,6 +605,18 @@ async function pedir(corpo, btn) {
   } catch (err) { msg(err.message, true); if (err.status === 401) linkEntrar(); }
   if (btn) btn.disabled = false;
 }
+async function pedirLote(corpo, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    msg(`Enviando ${corpo.bs.length} comparações…`);
+    const r = await api('/api/comparar-lote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+    const minhas = loja.get('cmp-minhas', []).filter(m => m.lote !== r.lote);
+    minhas.unshift({ lote: r.lote, titulo: `${corpo.proposicao}: ${corpo.a.nome} × ${r.total} versões`, criado: Date.now() });
+    loja.set('cmp-minhas', minhas.slice(0, 10));
+    msg('Abrindo o painel do lote…'); location.search = '?l=' + r.lote; return;
+  } catch (err) { msg(err.message, true); if (err.status === 401) linkEntrar(); }
+  if (btn) btn.disabled = false;
+}
 function linkEntrar() {
   const a = document.createElement('a'); a.href = 'conta.html'; a.textContent = ' Entrar ou criar a conta →';
   a.addEventListener('click', e => { e.preventDefault(); irParaConta(); }); $('msg').appendChild(a);
@@ -581,6 +627,12 @@ async function acompanhar() {
   $('acomp').hidden = !minhas.length; if (!minhas.length) return;
   let pendente = false;
   const linhas = await Promise.all(minhas.map(async m => {
+    if (m.lote) {
+      let l = null; try { l = await api('/api/lote?id=' + m.lote); } catch (_) {}
+      const n = l ? l.itens.length : 0, prontas = l ? l.itens.filter(x => x.estado === 'pronta').length : 0;
+      if (l && l.itens.some(x => x.estado === 'fila' || x.estado === 'processando')) pendente = true;
+      return `<li><span class="estado ${l && prontas === n ? 'pronta' : ''}">${l ? `${prontas} de ${n} prontas` : '…'}</span> <a href="?l=${esc(m.lote)}">${esc(m.titulo)}</a></li>`;
+    }
     let est = { estado: 'desconhecido' };
     try { est = await api('/api/pedido?id=' + m.id); } catch (_) {}
     if (est.estado === 'fila' || est.estado === 'processando') pendente = true;
@@ -682,9 +734,66 @@ async function visor(id) {
   });
 }
 
+// ---------------- painel de um lote (uma versão A, várias versões B)
+const ordemArt = r => { const m = String(r || '').match(/Art\.\s*(\d+)(?:-([A-Z]))?/); return m ? [+m[1], m[2] || ''] : [1e6, String(r)]; };
+const cmpArt = (x, y) => { const a = ordemArt(x), b = ordemArt(y); return a[0] - b[0] || a[1].localeCompare(b[1]); };
+let relogioLote = null;
+async function visorLote(id, recarga) {
+  const v = $('visor'); v.hidden = false; $('paginas').hidden = true; document.body.classList.add('vendo');
+  if (!recarga) v.innerHTML = '<div class="wrap"><p class="vazio">Carregando o lote…</p></div>';
+  let L;
+  try { L = await api('/api/lote?id=' + encodeURIComponent(id)); }
+  catch (e) { if (!recarga) v.innerHTML = `<div class="wrap"><p class="msg erro">${esc(e.message)}</p><p><a href="comparador.html">← Voltar ao comparador</a></p></div>`; return; }
+  document.title = L.titulo + ' · Comparador de textos';
+  const n = L.itens.length, prontas = L.itens.filter(x => x.estado === 'pronta'), fila = L.itens.filter(x => x.estado === 'fila' || x.estado === 'processando');
+  const falhas = L.itens.filter(x => x.estado === 'erro' || x.estado === 'removida' || x.estado === 'desconhecido');
+  const filtroAntes = recarga && $('ql') ? $('ql').value : '';
+  // artigo → versões B que mexem nele
+  const mapa = new Map();
+  prontas.forEach(x => (x.tocados || []).forEach(t => { const k = String(t).replace(/\s*\(\d+ª ocorrência\)/, ''); if (!mapa.has(k)) mapa.set(k, []); if (!mapa.get(k).includes(x)) mapa.get(k).push(x); }));
+  const arts = [...mapa.keys()].sort(cmpArt);
+  const AL = L.a || {};
+  const ordenados = [...L.itens].sort((x, y) => ordemData(x.data).localeCompare(ordemData(y.data)) || String(x.nome).localeCompare(String(y.nome), 'pt', { numeric: true }));
+  const rotEst = { fila: 'na fila', processando: 'processando', erro: 'não foi possível', removida: 'retirada', desconhecido: '…' };
+  v.innerHTML = `
+  <div class="vtopo"><div class="wrap">
+    <p class="kick"><a href="comparador.html">← Comparador</a> · ${esc(L.proposicao || 'Lote de comparações')} · ${n} comparações com a mesma versão A</p>
+    <h2>${esc(L.titulo)}</h2>
+    <div class="vers" style="grid-template-columns:minmax(0,1fr)"><div class="ver v-${CASA(AL.ref && AL.ref.startsWith('senado') ? 'S' : 'C')}"><span>Versão A, comparada com cada versão B</span><b>${esc(AL.nome || '')}</b><span>${esc(AL.data || '')}</span></div></div>
+    <p class="lote-prog"><b>${prontas.length} de ${n}</b> prontas${fila.length ? ` · ${fila.length} na fila` : ''}${falhas.length ? ` · ${falhas.length} não puderam ser feitas` : ''}</p>
+    <div class="barra" aria-hidden="true"><i style="width:${Math.round(100 * prontas.length / Math.max(n, 1))}%"></i></div>
+    ${fila.length ? '<p class="mini">O robô confere a fila a cada cinco minutos e faz as comparações uma a uma. Esta página se atualiza sozinha.</p>' : ''}
+    <div class="acoes"><button class="btn sec" id="copiar-link">Copiar o link</button></div>
+    <p class="alerta" role="note"><b>Resultado automático.</b> Os quadros e as análises foram gerados por um programa e por inteligência artificial e <b>não substituem a revisão humana</b>. Confira o texto oficial de cada emenda antes de publicar ou citar.</p>
+  </div></div>
+  ${arts.length ? `<section><div class="wrap"><h2>Artigos alterados</h2>
+    <p class="intro">Em que artigos da versão A cada versão B mexe, nas comparações já prontas. Clique numa versão para abrir a comparação.</p>
+    <table class="mapa"><thead><tr><th>Artigo</th><th>Versões que o alteram</th></tr></thead><tbody>
+    ${arts.map(a => `<tr><td>${esc(a)} <span class="mini">(${mapa.get(a).length})</span></td><td>${mapa.get(a).map(x => `<a class="ref" href="?c=${esc(x.id)}">${esc(x.nome)}</a>`).join('')}</td></tr>`).join('')}
+    </tbody></table></div></section>` : ''}
+  <section><div class="wrap"><h2>Comparações</h2>
+    <div class="linha" style="margin-bottom:14px"><label class="campo grande">Filtrar<input id="ql" type="search" placeholder="Nome da versão, artigo ou palavra" autocomplete="off"></label></div>
+    <div class="cards" id="lote-cards">${ordenados.map(x => {
+      const busca = [x.nome, x.data, x.conclusao, ...(x.tocados || [])].join(' ').toLowerCase();
+      const corpo = `<span class="rot">${esc(x.nome)}${x.data ? ' · ' + esc(x.data) : ''}</span>
+        ${x.estado === 'pronta' ? `<b>${esc(x.conclusao || x.nome)}</b><span class="conts">${contagens(x.contagem)}</span>${x.tocados && x.tocados.length ? `<span class="toc">Mexe em: ${esc(x.tocados.slice(0, 8).join(', '))}${x.tocados.length > 8 ? '…' : ''}</span>` : ''}`
+          : `<b><span class="estado ${esc(x.estado)}">${esc(rotEst[x.estado] || x.estado)}</span></b>${x.erro ? `<p>${esc(x.erro)}</p>` : ''}`}`;
+      return x.estado === 'pronta' ? `<a class="card" href="?c=${esc(x.id)}" data-q="${esc(busca)}">${corpo}</a>` : `<div class="card" data-q="${esc(busca)}">${corpo}</div>`;
+    }).join('')}</div>
+    <p class="vazio" id="nada-l" hidden>Nenhuma comparação corresponde ao filtro.</p>
+  </div></section>`;
+  const filtrar = () => { const q = $('ql').value.trim().toLowerCase().replace(/^art\.?\s*/, 'art. '); let k = 0;
+    v.querySelectorAll('#lote-cards .card').forEach(c => { const ok = !q || c.dataset.q.includes(q); c.hidden = !ok; if (ok) k++; }); $('nada-l').hidden = k > 0; };
+  $('ql').value = filtroAntes; $('ql').addEventListener('input', filtrar); filtrar();
+  $('copiar-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copiado.'); } catch (_) { toast('Não foi possível copiar.'); } });
+  clearTimeout(relogioLote);
+  if (fila.length) relogioLote = setTimeout(() => visorLote(id, true), 60000);
+}
+
 // ---------------- início
-const c = new URLSearchParams(location.search).get('c');
+const c = new URLSearchParams(location.search).get('c'), l = new URLSearchParams(location.search).get('l');
 if (c && /^[0-9a-f]{16}$/.test(c)) visor(c);
+else if (l && /^[0-9a-f]{16}$/.test(l)) visorLote(l);
 else { verCota(); carregarLista(); acompanhar(); }
 }
 </script>
