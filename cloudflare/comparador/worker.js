@@ -240,7 +240,23 @@ async function comparar(req, env) {
   await env.R2.put(`${P}pedidos/${id}.json`, JSON.stringify(pedido), { httpMetadata: { contentType: 'application/json' } });
   const { sessaoHash, sessaoExpira, ...semSessao } = u;
   await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []), { id, titulo: pedido.titulo || pedido.proposicao, criado: agora }].slice(-100) });
+  await acionarRobo(env);
   return json(req, { id, estado: 'fila' }, 201);
+}
+
+// Aciona o robô (workflow "Comparador") na hora, em vez de esperar o agendamento do GitHub, que atrasa horas.
+// Exige o segredo GH_TOKEN (gravado pelo workflow de publicação). No máximo um acionamento a cada 2 minutos.
+async function acionarRobo(env) {
+  if (!env.GH_TOKEN) return;
+  try {
+    const k = P + 'config/acionado', o = await env.R2.head(k);
+    if (o && Date.now() - o.uploaded.getTime() < 120e3) return;
+    await env.R2.put(k, new Date().toISOString());
+    const r = await fetch('https://api.github.com/repos/jamesgorgen/exterminadores-do-futuro/actions/workflows/comparador.yml/dispatches', {
+      method: 'POST', body: JSON.stringify({ ref: 'main' }),
+      headers: { authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'comparador-exterminadores', 'content-type': 'application/json' } });
+    if (!r.ok) console.log('acionar o robô falhou:', r.status);
+  } catch (e) { console.log('acionar o robô falhou:', String(e).slice(0, 200)); }
 }
 
 // ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
@@ -294,6 +310,7 @@ async function compararLote(req, env) {
       x.estado = 'fila';
     }
   }
+  if (novas.length) await acionarRobo(env);
   const antigo = await lerJ(env, `${P}lotes/${loteId}.json`);
   const titulo = limpa(corpo.titulo, 140) || `${proposicao ? proposicao + ': ' : ''}${a.nome || 'versão A'} × ${itens.length} versões`;
   await gravarJ(env, `${P}lotes/${loteId}.json`, { id: loteId, criado: antigo ? antigo.criado : agora, atualizado: agora, titulo, proposicao, a,

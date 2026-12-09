@@ -22,6 +22,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 P = 'comparador/'
 MAX_TENTATIVAS = 3
 ORCAMENTO_S = int(os.environ.get('COMPARADOR_ORCAMENTO_S', '1500'))
+# depois de esvaziar a fila, o robô continua olhando por mais alguns minutos, para pegar pedidos que chegam em seguida
+ESPERA_S = int(os.environ.get('COMPARADOR_ESPERA_S', '480'))
 UA = {'User-Agent': 'exterminadores.com.br (comparador de textos; contato@exterminadores.com.br)'}
 
 def agora():
@@ -283,6 +285,28 @@ def main():
         limpar_contas()
     except Exception as e:
         print('limpeza das contas falhou:', e)
+    ocioso = time.time()
+    while time.time() - inicio < ORCAMENTO_S:
+        pend = pendentes()
+        if not pend:
+            if time.time() - ocioso > ESPERA_S:
+                break
+            time.sleep(30)
+            continue
+        print(f'{len(pend)} pedido(s) na fila')
+        for ped in pend:
+            if time.time() - inicio > ORCAMENTO_S:
+                print('tempo esgotado; o resto fica para a próxima execução'); break
+            processar_pedido(ped)
+        ocioso = time.time()
+    # sobrou fila: o workflow chama a si mesmo de novo, sem esperar o agendamento do GitHub (que atrasa horas)
+    resta = len(pendentes())
+    print(f'{resta} pedido(s) ainda na fila')
+    if resta and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write('resta=1\n')
+
+def pendentes():
     pend = []
     for k in listar('pedidos/'):
         ped = ler(k)
@@ -292,33 +316,32 @@ def main():
         if ped.get('estado') == 'fila' or parado:
             pend.append(ped)
     pend.sort(key=lambda p: p['criado'])
-    print(f'{len(pend)} pedido(s) na fila')
-    for ped in pend:
-        if time.time() - inicio > ORCAMENTO_S:
-            print('tempo esgotado; o resto fica para a próxima execução'); break
-        pid = ped['id']
-        ped.update(estado='processando', atualizado=agora())
-        gravar(f'pedidos/{pid}.json', ped)
-        try:
-            t0 = time.time()
-            res = processar(ped)
-            gravar(f'resultados/{pid}.json', res)
-            atualizar_indice(novos=[entrada_indice(res)])
-            ped.update(estado='pronta', atualizado=agora(), erro=None)
-            print(f'pronta {pid} em {time.time() - t0:.0f}s', res.get('ia'))
-        except Exception as e:
-            ped['tentativas'] = ped.get('tentativas', 0) + 1
-            definitivo = isinstance(e, ValueError) or ped['tentativas'] >= MAX_TENTATIVAS
-            msg = str(e) if isinstance(e, ValueError) else 'Falha temporária ao processar; tente de novo mais tarde.'
-            ped.update(estado='erro' if definitivo else 'fila', atualizado=agora(), erro=msg if definitivo else None)
-            print(f'erro {pid} (tentativa {ped["tentativas"]}):', type(e).__name__, str(e)[:300])
-            traceback.print_exc()
-            if definitivo and ped.get('cota'):
-                try:
-                    apagar(ped['cota']); print('cota devolvida')
-                except Exception:
-                    pass
-        gravar(f'pedidos/{pid}.json', ped)
+    return pend
+
+def processar_pedido(ped):
+    pid = ped['id']
+    ped.update(estado='processando', atualizado=agora())
+    gravar(f'pedidos/{pid}.json', ped)
+    try:
+        t0 = time.time()
+        res = processar(ped)
+        gravar(f'resultados/{pid}.json', res)
+        atualizar_indice(novos=[entrada_indice(res)])
+        ped.update(estado='pronta', atualizado=agora(), erro=None)
+        print(f'pronta {pid} em {time.time() - t0:.0f}s', res.get('ia'))
+    except Exception as e:
+        ped['tentativas'] = ped.get('tentativas', 0) + 1
+        definitivo = isinstance(e, ValueError) or ped['tentativas'] >= MAX_TENTATIVAS
+        msg = str(e) if isinstance(e, ValueError) else 'Falha temporária ao processar; tente de novo mais tarde.'
+        ped.update(estado='erro' if definitivo else 'fila', atualizado=agora(), erro=msg if definitivo else None)
+        print(f'erro {pid} (tentativa {ped["tentativas"]}):', type(e).__name__, str(e)[:300])
+        traceback.print_exc()
+        if definitivo and ped.get('cota'):
+            try:
+                apagar(ped['cota']); print('cota devolvida')
+            except Exception:
+                pass
+    gravar(f'pedidos/{pid}.json', ped)
 
 if __name__ == '__main__':
     main()
