@@ -813,6 +813,15 @@ async function visorLote(id, recarga) {
   if (fila.length) relogioLote = setTimeout(() => visorLote(id, true), 60000);
 }
 
+// ---------------- menu de seções
+// Com uma comparação ou um lote aberto (?c= ou ?l=), as seções da página ficam escondidas: os links do menu
+// voltam à página principal do comparador, já na seção escolhida.
+document.querySelector('nav.secoes').addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || $('paginas').hidden === false) return;
+  e.preventDefault(); location.href = 'comparador.html' + a.getAttribute('href');
+});
+
 // ---------------- início
 const c = new URLSearchParams(location.search).get('c'), l = new URLSearchParams(location.search).get('l');
 if (c && /^[0-9a-f]{16}$/.test(c)) visor(c);
