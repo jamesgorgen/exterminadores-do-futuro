@@ -35,7 +35,7 @@ function dia(s) {
 const dataBr = s => { const m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function criarVigia({ lerJ, gravarJ, tokenSaida }) {
+export function criarVigia({ lerJ, gravarJ, tokenSaida, seguindo = async () => false }) {
   async function getJ(url, cont) {
     cont.n++;
     const r = await fetch(url, { headers: UA });
@@ -154,6 +154,8 @@ export function criarVigia({ lerJ, gravarJ, tokenSaida }) {
           await gravarJ(env, kl, { novos, avisados: [...new Set([...avisados, ...novos.map(n => n.ref)])].slice(-500), verificado: new Date(quando).toISOString() });
           if (!ineditos.length) continue;
           resumo.textosNovos += ineditos.length;
+          // lote acompanhado até a votação (seguir.js): os textos novos são comparados sozinhos, sem e-mail de aviso
+          if (await seguindo(env, L.id)) continue;
           // e-mail: acumula para cada conta que pediu o lote
           if (!(L.usuarios || []).length) { L.usuarios = await donos(env, L); await gravarJ(env, o.key, L); }
           for (const uid of L.usuarios) {
@@ -222,5 +224,5 @@ export function criarVigia({ lerJ, gravarJ, tokenSaida }) {
     return { novos: (st.novos || []).filter(n => !feitas.has(n.ref)), verificado: st.verificado || null };
   }
 
-  return { rodar, novosParaPainel };
+  return { rodar, novosParaPainel, lerProjeto, novosDoLote };
 }

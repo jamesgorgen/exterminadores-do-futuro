@@ -11,8 +11,9 @@ name = "EMAIL"
 
 # Acompanhamento de projetos e textos novos dos lotes do comparador: confere a cada hora e manda os e-mails às 19h de Brasília.
 # A mesma tarefa dispara em horário fixo as rotinas do GitHub sem IA (ROTINAS em worker.js; usa o segredo GH_TOKEN).
+# Nos minutos 2, 32 e 47 roda só a parte rápida (seguir.js): fila parada do robô e lotes acompanhados até a votação.
 [triggers]
-crons = ["17 * * * *"]
+crons = ["17 * * * *", "2,32,47 * * * *"]
 
 [[r2_buckets]]
 binding = "R2"

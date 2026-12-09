@@ -21,7 +21,11 @@
 // POST   /api/conta/sair          encerra a sessão
 // GET    /api/conta/dados         tudo o que a plataforma guarda sobre a conta (LGPD)
 // DELETE /api/conta               apaga a conta e as sessões
+// POST /api/lote/seguir           {lote, ligar:true|false} liga ou desliga o acompanhamento do lote até a votação
+//                                 (seguir.js; por enquanto só para as contas isentas)
 // Acompanhamento de projetos (acomp.js): /api/acomp/*, /api/push/*, /api/avisos e a tarefa agendada (a cada hora).
+// A cada 15 minutos (seguir.js): confere se há pedido parado na fila e aciona o robô; compara os textos novos dos lotes
+// acompanhados até a votação.
 // R2 (privado), prefixo contas/: usuarios/<id>.json, links/<hash>.json, sessoes/<hash>.json, limite/…
 //
 // Limites: comparação nova só com cadastro, uma por semana (segunda a domingo, horário de Brasília) por conta.
@@ -31,6 +35,7 @@
 
 import { criarAcomp } from './acomp.js';
 import { criarVigia } from './vigia.js';
+import { criarSeguir } from './seguir.js';
 
 const P = 'comparador/';
 const ORIGENS = ['https://exterminadores.com.br', 'https://www.exterminadores.com.br', 'https://jamesgorgen.github.io'];
@@ -91,6 +96,7 @@ async function idDoEmail(email) { return (await sha256('conta|' + email)).slice(
 // separado do teto dos demais usuários (LIMITE_GLOBAL_MES), pelo id da conta, que é um hash do e-mail.
 const ISENTOS = new Set(['c296536fce9b354fca37feacb296beea']);
 const isento = u => !!u && ISENTOS.has(u.id);
+const isentoId = id => ISENTOS.has(id);
 
 async function sessao(req, env) {
   const m = (req.headers.get('authorization') || '').match(/^Bearer ([0-9a-f]{64})$/);
@@ -241,6 +247,7 @@ async function comparar(req, env) {
   await env.R2.put(prefixoMes(dono) + id, agora);
   const pedido = { id, estado: 'fila', criado: agora, atualizado: agora, origem: 'site', a, b, titulo: limpa(corpo.titulo, 140), proposicao: limpa(corpo.proposicao, 60), tentativas: 0, cota: k, usuario: u.id };
   await env.R2.put(`${P}pedidos/${id}.json`, JSON.stringify(pedido), { httpMetadata: { contentType: 'application/json' } });
+  await seguir.marcarFila(env, id);
   const { sessaoHash, sessaoExpira, ...semSessao } = u;
   await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []), { id, titulo: pedido.titulo || pedido.proposicao, criado: agora }].slice(-100) });
   await acionarRobo(env);
@@ -365,6 +372,7 @@ async function compararLote(req, env) {
       // sem "cota": se um pedido do lote falhar, a cota da semana não volta (o resto do lote foi feito)
       await env.R2.put(`${P}pedidos/${x.id}.json`, JSON.stringify({ id: x.id, estado: 'fila', criado: agora, atualizado: agora, origem: 'site', lote: loteId,
         a, b: x.b, titulo, proposicao, tentativas: 0, usuario: u.id }), { httpMetadata: { contentType: 'application/json' } });
+      await seguir.marcarFila(env, x.id);
       x.estado = 'fila';
     }
   }
@@ -403,9 +411,10 @@ async function verLote(req, env, url) {
     return { ...x, estado: p ? p.estado : 'desconhecido', erro: p && p.estado === 'erro' ? p.erro || null : null };
   }));
   const { novos, verificado } = await vigia.novosParaPainel(env, l);
+  const acompanhamento = await seguir.estado(env, l.id);
   // não expõe as contas que pediram o lote nem a lista interna de versões conhecidas
   const { usuarios, conhecidas, semProjeto, ...publico } = l;
-  return json(req, { ...publico, itens, novos, novosVerificado: verificado });
+  return json(req, { ...publico, itens, novos, novosVerificado: verificado, seguir: acompanhamento });
 }
 
 async function envio(req, env, url) {
@@ -425,14 +434,40 @@ async function envio(req, env, url) {
 }
 
 const acomp = criarAcomp({ json, erro, sha256, lerJ, gravarJ, agoraIso, limpa, sessao, isento });
-const vigia = criarVigia({ lerJ, gravarJ, tokenSaida: acomp.tokenSaida });
+// o robô do comparador está rodando ou na fila do GitHub?
+async function roboRodando(env) {
+  if (!env.GH_TOKEN) return false;
+  try {
+    const q = await fetch(`${GH_WF}comparador.yml/runs?per_page=5`, { headers: ghCab(env) });
+    if (!q.ok) return false;
+    return ((await q.json()).workflow_runs || []).some(x => x.status !== 'completed');
+  } catch { return false; }
+}
+let seguir;
+const vigia = criarVigia({ lerJ, gravarJ, tokenSaida: acomp.tokenSaida, seguindo: (env, id) => seguir.ativo(env, id) });
+seguir = criarSeguir({ lerJ, gravarJ, sha256, limpa, agoraIso, acionarRobo, roboRodando, situacaoPar, totalMes, prefixoMes, isentoId, vigia });
+
+async function seguirLote(req, env) {
+  let corpo;
+  try { corpo = await req.json(); } catch { return erro(req, 'Pedido inválido.'); }
+  const u = await sessao(req, env);
+  if (!u) return erro(req, 'Entre com o seu e-mail na Minha área.', 401);
+  const r = await seguir.ligar(env, String(corpo.lote || ''), u, corpo.ligar !== false);
+  if (r.erro) return erro(req, r.erro, r.status || 400);
+  return json(req, r);
+}
 
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
-      try { await rotinasFixas(env, event.scheduledTime); } catch (e) { console.log('rotinas falharam:', String(e).slice(0, 200)); }
-      try { await acomp.rodar(env, event.scheduledTime); } catch (e) { console.log('acompanhamento falhou:', String(e).slice(0, 200)); }
-      try { await vigia.rodar(env, event.scheduledTime); } catch (e) { console.log('textos novos falhou:', String(e).slice(0, 200)); }
+      // minuto 17: tudo; minutos 2, 32 e 47: só a fila do robô e os lotes acompanhados até a votação
+      if (!event.cron || event.cron === '17 * * * *') {
+        try { await rotinasFixas(env, event.scheduledTime); } catch (e) { console.log('rotinas falharam:', String(e).slice(0, 200)); }
+        try { await acomp.rodar(env, event.scheduledTime); } catch (e) { console.log('acompanhamento falhou:', String(e).slice(0, 200)); }
+        try { await vigia.rodar(env, event.scheduledTime); } catch (e) { console.log('textos novos falhou:', String(e).slice(0, 200)); }
+      }
+      try { await seguir.rodar(env, event.scheduledTime); } catch (e) { console.log('lotes acompanhados falharam:', String(e).slice(0, 200)); }
+      try { await seguir.conferirFila(env, event.scheduledTime); } catch (e) { console.log('conferência da fila falhou:', String(e).slice(0, 200)); }
     })());
   },
   async fetch(req, env) {
@@ -493,6 +528,7 @@ export default {
       if (req.method === 'POST' && url.pathname === '/api/comparar') return comparar(req, env);
       if (req.method === 'POST' && url.pathname === '/api/comparar-lote') return compararLote(req, env);
       if (req.method === 'GET' && url.pathname === '/api/lote') return verLote(req, env, url);
+      if (req.method === 'POST' && url.pathname === '/api/lote/seguir') return seguirLote(req, env);
       return erro(req, 'Não encontrado.', 404);
     } catch (e) {
       return erro(req, 'Erro interno. Tente de novo em instantes.', 500);

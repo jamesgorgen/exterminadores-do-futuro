@@ -741,6 +741,21 @@ async function visor(id) {
 }
 
 // ---------------- painel de um lote (uma versão A, várias versões B)
+// Acompanhar até a votação (por enquanto só a conta isenta pode ligar; o estado aparece para todos quando ligado)
+const FIM_SEGUIR = { encerrada: 'a discussão foi encerrada ou o texto foi votado', prazo: 'passaram 48 horas', desligado: 'foi desligado', teto: 'o teto mensal de comparações acabou', 'sem-projeto': 'o lote não tem projeto para conferir' };
+const hora = s => { try { return new Date(s).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }); } catch (_) { return ''; } };
+function caixaSeguir(L) {
+  let isento_ = false; try { isento_ = !!(JSON.parse(localStorage.getItem('ext-sessao')) || {}).isento; } catch (_) {}
+  const S = L.seguir;
+  if (!isento_ && !(S && S.ativo)) return '';
+  const feitos = S && S.comparados ? ` Até agora, ${S.comparados} ${S.comparados > 1 ? 'textos comparados' : 'texto comparado'} em ${S.rodadas} ${S.rodadas > 1 ? 'rodadas' : 'rodada'}.` : '';
+  if (S && S.ativo) return `<div class="novos"><h3>Acompanhando até a votação</h3>
+    <p class="mini">A cada 15 minutos o observatório confere o projeto. Os textos novos são comparados juntos depois de ${S.silencioMin} minutos sem texto novo, ou na hora em que a discussão for encerrada ou o texto for votado. Termina sozinho às ${esc(hora(S.ate))}.${feitos}</p>
+    ${isento_ ? '<p><button class="btn sec" id="seguir-btn" data-ligar="0" type="button">Parar o acompanhamento</button></p><p class="msg" id="msg-seguir"></p>' : ''}</div>`;
+  return `<div class="novos"><h3>Acompanhar até a votação</h3>
+    <p class="mini">Para projetos que recebem emendas o tempo todo. O observatório confere o projeto a cada 15 minutos e compara os textos novos com a versão A, juntos, depois de 60 minutos sem texto novo, ou na hora em que a discussão for encerrada ou o texto for votado. Desliga sozinho nesse momento ou depois de 48 horas. Cada texto conta uma vez no seu teto mensal.${S && S.fim ? ` <b>O último acompanhamento terminou porque ${esc(FIM_SEGUIR[S.fim] || S.fim)}.</b>` : ''}${feitos}</p>
+    <p><button class="btn" id="seguir-btn" data-ligar="1" type="button">Acompanhar até a votação</button></p><p class="msg" id="msg-seguir"></p></div>`;
+}
 const ordemArt = r => { const m = String(r || '').match(/Art\.\s*(\d+)(?:-([A-Z]))?/); return m ? [+m[1], m[2] || ''] : [1e6, String(r)]; };
 const cmpArt = (x, y) => { const a = ordemArt(x), b = ordemArt(y); return a[0] - b[0] || a[1].localeCompare(b[1]); };
 let relogioLote = null;
@@ -771,9 +786,10 @@ async function visorLote(id, recarga) {
     <div class="barra" aria-hidden="true"><i style="width:${Math.round(100 * prontas.length / Math.max(n, 1))}%"></i></div>
     ${fila.length ? '<p class="mini">O robô confere a fila a cada cinco minutos e faz as comparações uma a uma. Esta página se atualiza sozinha.</p>' : ''}
     <div class="acoes"><button class="btn sec" id="copiar-link">Copiar o link</button></div>
+    ${caixaSeguir(L)}
     <p class="alerta" role="note"><b>Resultado automático.</b> Os quadros e as análises foram gerados por um programa e por inteligência artificial e <b>não substituem a revisão humana</b>. Confira o texto oficial de cada emenda antes de publicar ou citar.</p>
     ${novos.length ? `<div class="novos" id="novos"><h3>${novos.length} ${novos.length > 1 ? 'textos novos ainda não comparados' : 'texto novo ainda não comparado'}</h3>
-      <p class="mini">Publicados no projeto depois deste lote. O observatório confere a Câmara e o Senado a cada hora, sem usar a IA; a comparação só é feita quando alguém pede. Quem pediu o lote recebe um aviso por e-mail que junta os textos novos.</p>
+      <p class="mini">${L.seguir && L.seguir.ativo ? `Este lote está sendo acompanhado até a votação: os textos novos serão comparados sozinhos depois de ${L.seguir.silencioMin} minutos sem texto novo, ou na hora em que a discussão for encerrada.` : 'Publicados no projeto depois deste lote. O observatório confere a Câmara e o Senado a cada hora, sem usar a IA; a comparação só é feita quando alguém pede. Quem pediu o lote recebe um aviso por e-mail que junta os textos novos.'}</p>
       <ul>${novos.map(x => `<li><b>${esc(x.nome)}</b> <span class="mini">${esc([x.emenda ? 'emenda' : x.tipo, dt(x.data)].filter(Boolean).join(' · '))}</span>${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</li>`).join('')}</ul>
       <p><button class="btn" id="comparar-novos" type="button">Comparar ${novos.length > 1 ? `os ${novos.length} textos novos` : 'o texto novo'} com a versão A</button></p>
       <p class="mini">Os textos entram neste mesmo painel. Conta como a sua comparação da semana, e cada texto conta uma vez no teto mensal.</p>
@@ -810,8 +826,15 @@ async function visorLote(id, recarga) {
       if (err.status === 401) { const a = document.createElement('a'); a.href = 'conta.html'; a.textContent = ' Entrar ou criar a conta →'; a.addEventListener('click', ev => { ev.preventDefault(); try { localStorage.setItem('ext-volta', 'comparador.html?l=' + id); } catch (_) {} location.href = 'conta.html'; }); m.appendChild(a); }
     }
   });
+  const bs_ = $('seguir-btn');
+  if (bs_) bs_.addEventListener('click', async () => {
+    const m = $('msg-seguir'); bs_.disabled = true; m.className = 'msg'; m.textContent = 'Enviando…';
+    try { await api('/api/lote/seguir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lote: L.id, ligar: bs_.dataset.ligar === '1' }) });
+      toast(bs_.dataset.ligar === '1' ? 'Acompanhamento ligado.' : 'Acompanhamento desligado.'); visorLote(id, true); }
+    catch (err) { m.className = 'msg erro'; m.textContent = err.message; bs_.disabled = false; }
+  });
   clearTimeout(relogioLote);
-  if (fila.length) relogioLote = setTimeout(() => visorLote(id, true), 60000);
+  if (fila.length || (L.seguir && L.seguir.ativo)) relogioLote = setTimeout(() => visorLote(id, true), 60000);
 }
 
 // ---------------- menu de seções
