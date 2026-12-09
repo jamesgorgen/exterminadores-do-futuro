@@ -1,10 +1,13 @@
 # Atualização diária dos dados do observatório.
-# Roda todo dia às 6h17 (horário de Brasília) e também pode ser disparada à mão em Actions > Atualizar dados > Run workflow.
+# Desde 9/12/2026, quem dispara a execução do dia é o Worker do comparador (cloudflare/comparador), às 6h17 de Brasília,
+# com nova tentativa às 9h17 e às 12h17 se ela não tiver saído, porque o agendamento do GitHub atrasava horas.
+# O agendamento abaixo é só uma reserva para o caso de o Worker falhar: o passo "Conferir" encerra a execução
+# se a do dia já tiver rodado. Também pode ser disparada à mão em Actions > Atualizar dados > Run workflow.
 name: Atualizar dados
 
 on:
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 18 * * *'
   push:
     branches: [main]
     paths: ['correcoes.json']
@@ -30,13 +33,32 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: atualizar-dados
   cancel-in-progress: false
 
 jobs:
+  # Reserva do agendamento: só segue se nenhuma execução de hoje (horário de Brasília) terminou com sucesso.
+  conferir:
+    runs-on: ubuntu-latest
+    outputs:
+      seguir: ${{ steps.c.outputs.seguir }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "seguir=sim" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dia=$(TZ=America/Sao_Paulo date +%F)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/atualizar.yml/runs?status=success&created=%3E%3D${dia}T03:00:00Z" -q '[.workflow_runs[] | select(.event != "push")] | length')
+          echo "execuções de hoje com sucesso: $n"
+          if [ "$n" = "0" ]; then echo "seguir=sim" >> "$GITHUB_OUTPUT"; else echo "seguir=nao" >> "$GITHUB_OUTPUT"; fi
+
   atualizar:
+    needs: conferir
+    if: needs.conferir.outputs.seguir == 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:

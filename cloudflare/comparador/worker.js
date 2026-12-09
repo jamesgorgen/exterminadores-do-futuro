@@ -262,6 +262,28 @@ async function acionarRobo(env) {
   } catch (e) { console.log('acionar o robô falhou:', String(e).slice(0, 200)); }
 }
 
+// ---------------------------------------------------------------- atualização diária em horário fixo
+// O agendamento do GitHub atrasa horas (a atualização das 6h17 rodava entre 8h e 19h). A tarefa agendada do Worker
+// (minuto 17 de cada hora) dispara o workflow "Atualizar dados" às 6h17 de Brasília; às 9h17 e às 12h17 confere se a
+// execução do dia saiu (na fila, rodando ou concluída com sucesso) e, se não saiu, dispara de novo.
+const HORAS_ATUALIZAR = [9, 12, 15];   // UTC: 6h17, 9h17 e 12h17 de Brasília
+const GH = 'https://api.github.com/repos/jamesgorgen/exterminadores-do-futuro/actions/workflows/atualizar.yml';
+const ghCab = env => ({ authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'comparador-exterminadores', 'content-type': 'application/json' });
+async function atualizacaoDiaria(env, quando) {
+  if (!env.GH_TOKEN || !HORAS_ATUALIZAR.includes(new Date(quando).getUTCHours())) return null;
+  // início do dia em Brasília (3h UTC)
+  const dia = new Date(quando - 3 * 3600e3).toISOString().slice(0, 10);
+  const r = await fetch(`${GH}/runs?per_page=20&created=%3E%3D${dia}T03:00:00Z`, { headers: ghCab(env) });
+  if (!r.ok) { console.log('atualização diária: consulta falhou', r.status); return { erro: r.status }; }
+  const runs = ((await r.json()).workflow_runs || []).filter(x => x.event !== 'push');
+  if (runs.some(x => x.status !== 'completed' || x.conclusion === 'success')) return { ja: true };
+  const d = await fetch(`${GH}/dispatches`, { method: 'POST', headers: ghCab(env), body: JSON.stringify({ ref: 'main' }) });
+  const res = { disparado: d.ok, status: d.status, em: new Date(quando).toISOString() };
+  await gravarJ(env, 'agenda/atualizar.json', res);
+  console.log('atualização diária:', JSON.stringify(res));
+  return res;
+}
+
 // ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
 // Cada par é um pedido comum (mesmo identificador de /api/comparar, então o que já existe é reaproveitado).
 // Cota: o lote inteiro conta como a comparação nova da semana. Teto mensal: cada comparação nova do lote conta uma.
@@ -385,6 +407,7 @@ const vigia = criarVigia({ lerJ, gravarJ, tokenSaida: acomp.tokenSaida });
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
+      try { await atualizacaoDiaria(env, event.scheduledTime); } catch (e) { console.log('atualização diária falhou:', String(e).slice(0, 200)); }
       try { await acomp.rodar(env, event.scheduledTime); } catch (e) { console.log('acompanhamento falhou:', String(e).slice(0, 200)); }
       try { await vigia.rodar(env, event.scheduledTime); } catch (e) { console.log('textos novos falhou:', String(e).slice(0, 200)); }
     })());
@@ -430,6 +453,7 @@ export default {
       if (req.method === 'POST' && url.pathname === '/api/acomp/deixar') return acomp.deixar(req, env);
       if (req.method === 'POST' && url.pathname === '/api/acomp/email') return acomp.preferenciaEmail(req, env);
       if (req.method === 'GET' && url.pathname === '/api/acomp/sair-email') return acomp.sairEmail(req, env, url);
+      if (req.method === 'GET' && url.pathname === '/api/agenda/status') { const o = await env.R2.get('agenda/atualizar.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'GET' && url.pathname === '/api/vigia/status') { const o = await env.R2.get('comparador/vigia/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'GET' && url.pathname === '/api/acomp/status') { const o = await env.R2.get('acomp/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'POST' && url.pathname === '/api/conta/link') return pedirLink(req, env);

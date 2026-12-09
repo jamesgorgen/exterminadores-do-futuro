@@ -10,6 +10,8 @@ workers_dev = true
 name = "EMAIL"
 
 # Acompanhamento de projetos e textos novos dos lotes do comparador: confere a cada hora e manda os e-mails às 19h de Brasília.
+# A mesma tarefa dispara a atualização diária dos dados (workflow "Atualizar dados") às 6h17 de Brasília, com nova
+# tentativa às 9h17 e às 12h17 se ela não tiver saído (usa o segredo GH_TOKEN).
 [triggers]
 crons = ["17 * * * *"]
 
