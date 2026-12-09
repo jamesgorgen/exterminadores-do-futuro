@@ -1,4 +1,15 @@
 ﻿id,casa,data,orgao,materia_votada,projeto_principal,descricao,ementa,resultado,extrema_direita,direita,esquerda,governo,disputada,sentido_da_pauta,pautas,votos_sim,votos_nao
+SC:CAS:42636,Senado,2026-12-09,CAS,,,"Emendas ao substitutivo do PL 4501/20, nos termos do relatório",,,,Sim,Sim,Sim,não,,,11,
+SC:CAS:42517,Senado,2026-12-09,CAS,,PL 1108/2024,PL 1108/2024,,,,Sim,Sim,Sim,não,,,14,
+SC:CAS:42640,Senado,2026-12-09,CAS,,,"PL 4829/25, 87/25, 935/26 e 3346/25, nos termos dos relatórios",,,,Sim,Sim,Sim,não,,,10,
+SC:CCT:42595,Senado,2026-12-09,CCT,,,"Itens 8 a 21 da pauta, nos termos dos relatórios.",,,,Sim,Sim,Sim,não,,,11,
+SC:CCJ:42602,Senado,2026-12-09,CCJ,,PL 555/2026,PL 555/2026 (nos termos do Parecer),,,Sim,Sim,Sim,Sim,não,faz avançar,punitivismo,17,
+SC:CCJ:42601,Senado,2026-12-09,CCJ,,PL 2664/2024,PL 2664/2024 (nos termos do Parecer),,,,Sim,Sim,Sim,não,,,14,
+SC:CE:42638,Senado,2026-12-09,CE,,,"Itens 6, 7 e 9, nos termos dos relatórios apresentados.",,,,Sim,Sim,Sim,não,,,11,
+SC:CDH:42643,Senado,2026-12-09,CDH,,PL 1985/2026,"PL 1985/2026, no termos do relatório.",,,,Sim,Sim,,não,,,9,1
+SC:CRA:42588,Senado,2026-12-09,CRA,,PL 2298/2024,PL 2298/2024,,,Sim,Sim,Sim,Sim,não,,,8,
+C:1228863-259,Câmara,2026-12-08,PEC03215,REQ 3/2026,PEC 32/2015,"Aprovado o Parecer ressalvado o Destaque com o seguinte Resultado: 22 votos 'Sim', 7 votos 'Não'. Quórum de votação: 29 votos., apresentaram votos em separado as Deputadas Juliana Cardoso e Talíria Petrone.","Requer a realização de audiência pública, com o convite à Ministra dos Direitos Humanos e da Cidadania, Janine Mello dos Santos, para debater os impactos da Proposta de Emenda à Constituição nº 32, de 2015, e das proposições a ela apensadas.",aprovado,Sim,Sim,Sim,Não,sim,faz avançar,punitivismo,22,7
+C:2662802-8,Câmara,2026-12-08,plenário,REQ 4638/2026,PL 6155/2026,Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 318; Não: 153; Abstenção: 4; Total: 475.,"Requer, nos termos do artigo 155 do Regimento Interno, tramitação sob o regime urgência do Projeto de Lei nº 6.155, de 2026.",aprovado,Não,Sim,,Sim,sim,vai contra,plataformas,318,153
 SC:CAE:42406,Senado,2026-12-08,CAE,,PL 3040/2025,"PL 3040/2025, nos termos do Relatório.",,,Sim,Sim,Sim,Sim,não,,,13,1
 SC:CDR:42608,Senado,2026-12-08,CDR,,PL 4874/2026,"PL 4874/2026 e PL 5878/2025, CONFORME RELATORIOS",,,,Sim,Sim,Sim,não,,,9,
 SC:CMA:42594,Senado,2026-12-08,CMA,,PL 5354/2026,"PL 5354/2026, nos termos do relatório",,,,Sim,Sim,Sim,não,,,8,

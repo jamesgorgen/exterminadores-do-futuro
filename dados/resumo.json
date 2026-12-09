@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-08T21:26:49.415Z",
+ "gerado": "2026-12-09T18:25:41.060Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -7,27 +7,27 @@
   "fim": "2027-01-31"
  },
  "totais": {
-  "proposicoes": 29673,
-  "direita": 2737,
+  "proposicoes": 29711,
+  "direita": 2741,
   "extrema": 1835,
-  "votacoes": 2505,
-  "disputadas": 1204,
-  "vitorias": 514,
+  "votacoes": 2516,
+  "disputadas": 1206,
+  "vitorias": 515,
   "derrotas": 124,
-  "dispE": 1194,
-  "vitoriasE": 363,
-  "derrotasE": 628,
-  "dispD": 454,
-  "vitoriasD": 348,
+  "dispE": 1196,
+  "vitoriasE": 364,
+  "derrotasE": 629,
+  "dispD": 455,
+  "vitoriasD": 349,
   "derrotasD": 29,
   "grupos": {
-   "extrema": 123,
+   "extrema": 124,
    "direita": 217,
-   "centro": 110,
+   "centro": 109,
    "esquerda": 142,
    "sp": 1
   },
-  "nucleo": 340,
+  "nucleo": 341,
   "alinhados": 46,
   "emExercicio": {
    "C": 512,
@@ -47,8 +47,8 @@
    "prop": 1316,
    "extrema": 881,
    "prop30": 21,
-   "vot": 81,
-   "vitorias": 64,
+   "vot": 83,
+   "vitorias": 65,
    "derrotas": 5
   },
   "instituicoes": {
@@ -84,9 +84,9 @@
    "derrotas": 1
   },
   "ambiente": {
-   "prop": 181,
+   "prop": 182,
    "extrema": 117,
-   "prop30": 3,
+   "prop30": 4,
    "vot": 48,
    "vitorias": 34,
    "derrotas": 4
@@ -108,25 +108,25 @@
    "derrotas": 0
   },
   "trabalho": {
-   "prop": 108,
+   "prop": 109,
    "extrema": 35,
-   "prop30": 3,
+   "prop30": 4,
    "vot": 34,
    "vitorias": 21,
    "derrotas": 4
   },
   "estado": {
-   "prop": 128,
+   "prop": 130,
    "extrema": 63,
-   "prop30": 4,
+   "prop30": 6,
    "vot": 35,
    "vitorias": 10,
    "derrotas": 17
   },
   "privilegios": {
-   "prop": 326,
+   "prop": 330,
    "extrema": 63,
-   "prop30": 5,
+   "prop30": 9,
    "vot": 36,
    "vitorias": 20,
    "derrotas": 5
@@ -135,9 +135,9 @@
    "prop": 96,
    "extrema": 80,
    "prop30": 2,
-   "vot": 15,
+   "vot": 16,
    "vitorias": 8,
-   "derrotas": 7
+   "derrotas": 8
   },
   "igualdade": {
    "prop": 41,
@@ -577,19 +577,19 @@
  },
  "blocos": {
   "T": {
-   "prop": 27233,
-   "pauta": 2737,
+   "prop": 27271,
+   "pauta": 2741,
    "pautaExtrema": 1835,
-   "vot": 1632,
-   "comSit": 27165,
-   "aprovada": 1240,
-   "lei": 384,
+   "vot": 1634,
+   "comSit": 27212,
+   "aprovada": 1244,
+   "lei": 385,
    "arquivada": 1821,
    "fora": {
     "prop": 367,
     "pauta": 21,
     "comSit": 366,
-    "aprovada": 146,
+    "aprovada": 147,
     "lei": 114,
     "arquivada": 24,
     "tipos": {
@@ -608,58 +608,58 @@
    },
    "grupos": {
     "extrema": {
-     "prop": 6503,
-     "pauta": 1508,
+     "prop": 6510,
+     "pauta": 1509,
      "membros": 158,
-     "emExercicio": 123,
-     "vot": 1599,
-     "venceu": 859,
-     "comSit": 6487,
-     "aprovada": 190,
+     "emExercicio": 124,
+     "vot": 1601,
+     "venceu": 860,
+     "comSit": 6499,
+     "aprovada": 191,
      "lei": 35,
      "arquivada": 517
     },
     "direita": {
-     "prop": 9026,
-     "pauta": 758,
+     "prop": 9041,
+     "pauta": 759,
      "membros": 282,
      "emExercicio": 217,
-     "vot": 1590,
-     "venceu": 1508,
-     "comSit": 9005,
-     "aprovada": 346,
+     "vot": 1592,
+     "venceu": 1510,
+     "comSit": 9020,
+     "aprovada": 347,
      "lei": 78,
      "arquivada": 615
     },
     "centro": {
-     "prop": 5381,
-     "pauta": 252,
+     "prop": 5393,
+     "pauta": 254,
      "membros": 138,
-     "emExercicio": 110,
-     "vot": 1522,
-     "venceu": 1391,
-     "comSit": 5368,
+     "emExercicio": 109,
+     "vot": 1524,
+     "venceu": 1393,
+     "comSit": 5381,
      "aprovada": 227,
-     "lei": 69,
+     "lei": 70,
      "arquivada": 311
     },
     "esquerda": {
-     "prop": 5876,
+     "prop": 5880,
      "pauta": 194,
      "membros": 172,
      "emExercicio": 142,
-     "vot": 1608,
-     "venceu": 1217,
-     "comSit": 5859,
-     "aprovada": 305,
+     "vot": 1610,
+     "venceu": 1218,
+     "comSit": 5866,
+     "aprovada": 306,
      "lei": 80,
      "arquivada": 353
     }
    },
    "temas": {
     "criancas-adolescentes": {
-     "n": 1541,
-     "ap": 63,
+     "n": 1542,
+     "ap": 64,
      "g": {
       "centro": [
        352,
@@ -668,7 +668,7 @@
       ],
       "extrema": [
        321,
-       8,
+       9,
        101
       ],
       "direita": [
@@ -677,20 +677,20 @@
        48
       ],
       "esquerda": [
-       328,
+       329,
        11,
        5
       ]
      }
     },
     "previdencia": {
-     "n": 711,
+     "n": 715,
      "ap": 17,
      "g": {
       "centro": [
-       104,
+       107,
        5,
-       2
+       3
       ],
       "extrema": [
        165,
@@ -698,7 +698,7 @@
        18
       ],
       "direita": [
-       224,
+       225,
        4,
        8
       ],
@@ -736,18 +736,18 @@
      }
     },
     "comercio-exterior": {
-     "n": 280,
-     "ap": 9,
+     "n": 281,
+     "ap": 10,
      "g": {
       "direita": [
        92,
-       2,
+       3,
        4
       ],
       "extrema": [
-       103,
+       104,
        1,
-       20
+       21
       ],
       "esquerda": [
        51,
@@ -762,11 +762,11 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1360,
+     "n": 1362,
      "ap": 59,
      "g": {
       "direita": [
-       548,
+       550,
        21,
        38
       ],
@@ -788,7 +788,7 @@
      }
     },
     "penal-prisional": {
-     "n": 2060,
+     "n": 2061,
      "ap": 65,
      "g": {
       "extrema": [
@@ -802,7 +802,7 @@
        90
       ],
       "direita": [
-       590,
+       591,
        15,
        219
       ],
@@ -814,26 +814,26 @@
      }
     },
     "fiscal-orcamento": {
-     "n": 1278,
+     "n": 1283,
      "ap": 37,
      "g": {
       "direita": [
-       449,
+       450,
        5,
        38
       ],
       "centro": [
-       191,
+       192,
        3,
-       13
+       14
       ],
       "extrema": [
-       351,
+       352,
        6,
-       49
+       50
       ],
       "esquerda": [
-       263,
+       265,
        11,
        10
       ]
@@ -892,7 +892,7 @@
      }
     },
     "violencia-mulher": {
-     "n": 1158,
+     "n": 1160,
      "ap": 62,
      "g": {
       "centro": [
@@ -906,7 +906,7 @@
        46
       ],
       "direita": [
-       396,
+       398,
        22,
        18
       ],
@@ -945,7 +945,7 @@
     },
     "saude-reprodutiva": {
      "n": 437,
-     "ap": 30,
+     "ap": 31,
      "g": {
       "direita": [
        143,
@@ -959,7 +959,7 @@
       ],
       "extrema": [
        77,
-       3,
+       4,
        28
       ],
       "centro": [
@@ -1022,7 +1022,7 @@
      }
     },
     "gestao-participacao": {
-     "n": 913,
+     "n": 914,
      "ap": 15,
      "g": {
       "direita": [
@@ -1041,14 +1041,14 @@
        4
       ],
       "esquerda": [
-       199,
+       200,
        2,
        5
       ]
      }
     },
     "energia": {
-     "n": 618,
+     "n": 619,
      "ap": 11,
      "g": {
       "extrema": [
@@ -1062,7 +1062,7 @@
        3
       ],
       "direita": [
-       262,
+       263,
        3,
        4
       ],
@@ -1074,16 +1074,16 @@
      }
     },
     "sistema-justica": {
-     "n": 293,
+     "n": 295,
      "ap": 14,
      "g": {
       "extrema": [
-       120,
+       121,
        0,
        55
       ],
       "esquerda": [
-       50,
+       51,
        2,
        2
       ],
@@ -1152,7 +1152,7 @@
      }
     },
     "infra-digital": {
-     "n": 731,
+     "n": 732,
      "ap": 20,
      "g": {
       "extrema": [
@@ -1161,7 +1161,7 @@
        4
       ],
       "direita": [
-       271,
+       272,
        3,
        6
       ],
@@ -1204,11 +1204,11 @@
      }
     },
     "sus-acesso": {
-     "n": 1162,
+     "n": 1164,
      "ap": 38,
      "g": {
       "direita": [
-       428,
+       430,
        12,
        2
       ],
@@ -1231,7 +1231,7 @@
     },
     "educacao-basica": {
      "n": 870,
-     "ap": 32,
+     "ap": 33,
      "g": {
       "direita": [
        248,
@@ -1250,7 +1250,7 @@
       ],
       "esquerda": [
        227,
-       10,
+       11,
        1
       ]
      }
@@ -1360,7 +1360,7 @@
      }
     },
     "cti-sistema": {
-     "n": 168,
+     "n": 170,
      "ap": 6,
      "g": {
       "direita": [
@@ -1369,14 +1369,14 @@
        3
       ],
       "esquerda": [
-       44,
+       45,
        4,
        0
       ],
       "extrema": [
-       34,
+       35,
        0,
-       4
+       5
       ],
       "centro": [
        35,
@@ -1412,16 +1412,16 @@
      }
     },
     "florestas-licenciamento": {
-     "n": 793,
+     "n": 796,
      "ap": 21,
      "g": {
       "direita": [
-       254,
+       255,
        7,
        50
       ],
       "centro": [
-       167,
+       168,
        4,
        7
       ],
@@ -1431,18 +1431,18 @@
        48
       ],
       "esquerda": [
-       194,
+       195,
        6,
        7
       ]
      }
     },
     "amazonia": {
-     "n": 281,
+     "n": 282,
      "ap": 11,
      "g": {
       "direita": [
-       132,
+       133,
        6,
        4
       ],
@@ -1464,7 +1464,7 @@
      }
     },
     "integridade-corrupcao": {
-     "n": 291,
+     "n": 292,
      "ap": 7,
      "g": {
       "direita": [
@@ -1478,7 +1478,7 @@
        5
       ],
       "extrema": [
-       98,
+       99,
        1,
        18
       ],
@@ -1516,7 +1516,7 @@
      }
     },
     "pcd": {
-     "n": 1638,
+     "n": 1640,
      "ap": 57,
      "g": {
       "esquerda": [
@@ -1525,12 +1525,12 @@
        2
       ],
       "direita": [
-       561,
+       562,
        13,
        1
       ],
       "centro": [
-       518,
+       519,
        24,
        2
       ],
@@ -1568,7 +1568,7 @@
      }
     },
     "ensino-superior": {
-     "n": 363,
+     "n": 364,
      "ap": 15,
      "g": {
       "direita": [
@@ -1582,7 +1582,7 @@
        1
       ],
       "esquerda": [
-       99,
+       100,
        4,
        0
       ],
@@ -1620,7 +1620,7 @@
      }
     },
     "fome-alimentacao": {
-     "n": 230,
+     "n": 231,
      "ap": 10,
      "g": {
       "direita": [
@@ -1634,7 +1634,7 @@
        1
       ],
       "extrema": [
-       26,
+       27,
        0,
        2
       ],
@@ -1672,7 +1672,7 @@
      }
     },
     "crime-organizado": {
-     "n": 1014,
+     "n": 1016,
      "ap": 32,
      "g": {
       "direita": [
@@ -1686,7 +1686,7 @@
        26
       ],
       "extrema": [
-       488,
+       490,
        11,
        235
       ],
@@ -1776,7 +1776,7 @@
      }
     },
     "profissionais-seguranca": {
-     "n": 502,
+     "n": 503,
      "ap": 13,
      "g": {
       "direita": [
@@ -1785,7 +1785,7 @@
        45
       ],
       "extrema": [
-       246,
+       247,
        7,
        112
       ],
@@ -1828,7 +1828,7 @@
      }
     },
     "saneamento-residuos": {
-     "n": 326,
+     "n": 327,
      "ap": 13,
      "g": {
       "extrema": [
@@ -1842,7 +1842,7 @@
        1
       ],
       "direita": [
-       93,
+       94,
        5,
        2
       ],
@@ -1906,7 +1906,7 @@
      }
     },
     "povos-indigenas": {
-     "n": 335,
+     "n": 336,
      "ap": 14,
      "g": {
       "extrema": [
@@ -1920,7 +1920,7 @@
        2
       ],
       "direita": [
-       88,
+       89,
        6,
        20
       ],
@@ -1984,7 +1984,7 @@
      }
     },
     "agronegocio": {
-     "n": 528,
+     "n": 530,
      "ap": 17,
      "g": {
       "esquerda": [
@@ -1998,12 +1998,12 @@
        7
       ],
       "direita": [
-       207,
+       208,
        7,
        38
       ],
       "extrema": [
-       117,
+       118,
        1,
        24
       ]
@@ -2062,11 +2062,11 @@
      }
     },
     "plataformas-regulacao": {
-     "n": 798,
-     "ap": 7,
+     "n": 801,
+     "ap": 8,
      "g": {
       "esquerda": [
-       231,
+       233,
        2,
        5
       ],
@@ -2081,28 +2081,28 @@
        37
       ],
       "direita": [
-       244,
+       245,
        1,
        15
       ]
      }
     },
     "assistencia-renda": {
-     "n": 544,
+     "n": 548,
      "ap": 10,
      "g": {
       "direita": [
-       180,
+       181,
        2,
        8
       ],
       "centro": [
-       120,
+       122,
        3,
        4
       ],
       "extrema": [
-       93,
+       94,
        2,
        13
       ],
@@ -2140,7 +2140,7 @@
      }
     },
     "dados-ciberseguranca": {
-     "n": 321,
+     "n": 322,
      "ap": 5,
      "g": {
       "direita": [
@@ -2149,7 +2149,7 @@
        10
       ],
       "centro": [
-       54,
+       55,
        1,
        1
       ],
@@ -2584,19 +2584,19 @@
    }
   },
   "C": {
-   "prop": 23984,
-   "pauta": 2345,
+   "prop": 24017,
+   "pauta": 2349,
    "pautaExtrema": 1565,
-   "vot": 1431,
-   "comSit": 23940,
-   "aprovada": 881,
-   "lei": 305,
+   "vot": 1433,
+   "comSit": 23984,
+   "aprovada": 884,
+   "lei": 306,
    "arquivada": 1669,
    "fora": {
     "prop": 293,
     "pauta": 9,
     "comSit": 293,
-    "aprovada": 140,
+    "aprovada": 141,
     "lei": 114,
     "arquivada": 24,
     "tipos": {
@@ -2615,50 +2615,50 @@
    },
    "grupos": {
     "extrema": {
-     "prop": 5823,
-     "pauta": 1357,
+     "prop": 5830,
+     "pauta": 1358,
      "membros": 137,
      "emExercicio": 108,
-     "vot": 1398,
-     "venceu": 718,
-     "comSit": 5811,
-     "aprovada": 125,
+     "vot": 1400,
+     "venceu": 719,
+     "comSit": 5823,
+     "aprovada": 126,
      "lei": 24,
      "arquivada": 481
     },
     "direita": {
-     "prop": 7770,
-     "pauta": 615,
+     "prop": 7783,
+     "pauta": 616,
      "membros": 238,
      "emExercicio": 183,
-     "vot": 1389,
-     "venceu": 1318,
-     "comSit": 7756,
+     "vot": 1391,
+     "venceu": 1320,
+     "comSit": 7770,
      "aprovada": 215,
      "lei": 47,
      "arquivada": 546
     },
     "centro": {
-     "prop": 4932,
-     "pauta": 221,
+     "prop": 4944,
+     "pauta": 223,
      "membros": 122,
      "emExercicio": 96,
-     "vot": 1323,
-     "venceu": 1200,
-     "comSit": 4919,
+     "vot": 1325,
+     "venceu": 1202,
+     "comSit": 4932,
      "aprovada": 181,
-     "lei": 59,
+     "lei": 60,
      "arquivada": 301
     },
     "esquerda": {
-     "prop": 5152,
+     "prop": 5153,
      "pauta": 142,
      "membros": 148,
      "emExercicio": 125,
-     "vot": 1409,
-     "venceu": 1047,
-     "comSit": 5147,
-     "aprovada": 209,
+     "vot": 1411,
+     "venceu": 1048,
+     "comSit": 5152,
+     "aprovada": 210,
      "lei": 57,
      "arquivada": 317
     }
@@ -2666,7 +2666,7 @@
    "temas": {
     "criancas-adolescentes": {
      "n": 1384,
-     "ap": 46,
+     "ap": 47,
      "g": {
       "centro": [
        331,
@@ -2675,7 +2675,7 @@
       ],
       "extrema": [
        282,
-       6,
+       7,
        88
       ],
       "direita": [
@@ -2691,13 +2691,13 @@
      }
     },
     "previdencia": {
-     "n": 626,
+     "n": 630,
      "ap": 12,
      "g": {
       "centro": [
-       100,
+       103,
        2,
-       2
+       3
       ],
       "extrema": [
        146,
@@ -2705,7 +2705,7 @@
        16
       ],
       "direita": [
-       195,
+       196,
        3,
        6
       ],
@@ -2743,7 +2743,7 @@
      }
     },
     "comercio-exterior": {
-     "n": 240,
+     "n": 241,
      "ap": 3,
      "g": {
       "direita": [
@@ -2752,9 +2752,9 @@
        4
       ],
       "extrema": [
-       94,
+       95,
        0,
-       19
+       20
       ],
       "esquerda": [
        43,
@@ -2769,11 +2769,11 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1233,
+     "n": 1234,
      "ap": 39,
      "g": {
       "direita": [
-       479,
+       480,
        10,
        35
       ],
@@ -2795,7 +2795,7 @@
      }
     },
     "penal-prisional": {
-     "n": 1753,
+     "n": 1754,
      "ap": 48,
      "g": {
       "extrema": [
@@ -2809,7 +2809,7 @@
        78
       ],
       "direita": [
-       494,
+       495,
        7,
        182
       ],
@@ -2821,7 +2821,7 @@
      }
     },
     "fiscal-orcamento": {
-     "n": 1103,
+     "n": 1105,
      "ap": 29,
      "g": {
       "direita": [
@@ -2830,14 +2830,14 @@
        28
       ],
       "centro": [
-       165,
+       166,
        3,
-       12
+       13
       ],
       "extrema": [
-       322,
+       323,
        4,
-       45
+       46
       ],
       "esquerda": [
        239,
@@ -2899,7 +2899,7 @@
      }
     },
     "violencia-mulher": {
-     "n": 1014,
+     "n": 1015,
      "ap": 49,
      "g": {
       "centro": [
@@ -2913,7 +2913,7 @@
        38
       ],
       "direita": [
-       345,
+       346,
        15,
        16
       ],
@@ -2952,7 +2952,7 @@
     },
     "saude-reprodutiva": {
      "n": 385,
-     "ap": 19,
+     "ap": 20,
      "g": {
       "direita": [
        125,
@@ -2966,7 +2966,7 @@
       ],
       "extrema": [
        63,
-       1,
+       2,
        19
       ],
       "centro": [
@@ -3029,7 +3029,7 @@
      }
     },
     "energia": {
-     "n": 549,
+     "n": 550,
      "ap": 8,
      "g": {
       "extrema": [
@@ -3043,7 +3043,7 @@
        3
       ],
       "direita": [
-       227,
+       228,
        2,
        3
       ],
@@ -3055,11 +3055,11 @@
      }
     },
     "sistema-justica": {
-     "n": 238,
+     "n": 239,
      "ap": 11,
      "g": {
       "extrema": [
-       105,
+       106,
        0,
        51
       ],
@@ -3133,7 +3133,7 @@
      }
     },
     "infra-digital": {
-     "n": 688,
+     "n": 689,
      "ap": 16,
      "g": {
       "extrema": [
@@ -3142,7 +3142,7 @@
        4
       ],
       "direita": [
-       253,
+       254,
        3,
        6
       ],
@@ -3185,11 +3185,11 @@
      }
     },
     "sus-acesso": {
-     "n": 1054,
+     "n": 1056,
      "ap": 24,
      "g": {
       "direita": [
-       387,
+       389,
        8,
        2
       ],
@@ -3212,7 +3212,7 @@
     },
     "educacao-basica": {
      "n": 782,
-     "ap": 19,
+     "ap": 20,
      "g": {
       "direita": [
        214,
@@ -3231,7 +3231,7 @@
       ],
       "esquerda": [
        202,
-       7,
+       8,
        1
       ]
      }
@@ -3341,7 +3341,7 @@
      }
     },
     "cti-sistema": {
-     "n": 140,
+     "n": 141,
      "ap": 4,
      "g": {
       "direita": [
@@ -3355,9 +3355,9 @@
        0
       ],
       "extrema": [
-       22,
+       23,
        0,
-       4
+       5
       ],
       "centro": [
        28,
@@ -3393,7 +3393,7 @@
      }
     },
     "florestas-licenciamento": {
-     "n": 660,
+     "n": 661,
      "ap": 11,
      "g": {
       "direita": [
@@ -3402,7 +3402,7 @@
        34
       ],
       "centro": [
-       152,
+       153,
        3,
        4
       ],
@@ -3419,11 +3419,11 @@
      }
     },
     "amazonia": {
-     "n": 242,
+     "n": 243,
      "ap": 5,
      "g": {
       "direita": [
-       114,
+       115,
        2,
        3
       ],
@@ -3445,7 +3445,7 @@
      }
     },
     "integridade-corrupcao": {
-     "n": 239,
+     "n": 240,
      "ap": 4,
      "g": {
       "direita": [
@@ -3454,7 +3454,7 @@
        6
       ],
       "extrema": [
-       88,
+       89,
        1,
        17
       ],
@@ -3497,7 +3497,7 @@
      }
     },
     "pcd": {
-     "n": 1522,
+     "n": 1524,
      "ap": 44,
      "g": {
       "esquerda": [
@@ -3506,12 +3506,12 @@
        0
       ],
       "direita": [
-       515,
+       516,
        6,
        1
       ],
       "centro": [
-       503,
+       504,
        20,
        2
       ],
@@ -3601,7 +3601,7 @@
      }
     },
     "fome-alimentacao": {
-     "n": 200,
+     "n": 201,
      "ap": 4,
      "g": {
       "direita": [
@@ -3615,7 +3615,7 @@
        1
       ],
       "extrema": [
-       26,
+       27,
        0,
        2
       ],
@@ -3653,7 +3653,7 @@
      }
     },
     "crime-organizado": {
-     "n": 915,
+     "n": 917,
      "ap": 24,
      "g": {
       "direita": [
@@ -3667,7 +3667,7 @@
        19
       ],
       "extrema": [
-       463,
+       465,
        10,
        219
       ],
@@ -3835,7 +3835,7 @@
      }
     },
     "profissionais-seguranca": {
-     "n": 446,
+     "n": 447,
      "ap": 9,
      "g": {
       "direita": [
@@ -3844,7 +3844,7 @@
        36
       ],
       "extrema": [
-       229,
+       230,
        6,
        100
       ],
@@ -3887,7 +3887,7 @@
      }
     },
     "agronegocio": {
-     "n": 458,
+     "n": 459,
      "ap": 11,
      "g": {
       "esquerda": [
@@ -3906,7 +3906,7 @@
        27
       ],
       "extrema": [
-       105,
+       106,
        1,
        22
       ]
@@ -3939,21 +3939,21 @@
      }
     },
     "assistencia-renda": {
-     "n": 494,
+     "n": 498,
      "ap": 7,
      "g": {
       "direita": [
-       158,
+       159,
        1,
        8
       ],
       "centro": [
-       116,
+       118,
        3,
        4
       ],
       "extrema": [
-       87,
+       88,
        1,
        11
       ],
@@ -4017,11 +4017,11 @@
      }
     },
     "plataformas-regulacao": {
-     "n": 725,
-     "ap": 6,
+     "n": 727,
+     "ap": 7,
      "g": {
       "esquerda": [
-       200,
+       201,
        2,
        4
       ],
@@ -4036,18 +4036,18 @@
        34
       ],
       "direita": [
-       226,
+       227,
        0,
        15
       ]
      }
     },
     "saneamento-residuos": {
-     "n": 284,
+     "n": 285,
      "ap": 7,
      "g": {
       "direita": [
-       78,
+       79,
        3,
        0
       ],
@@ -4069,7 +4069,7 @@
      }
     },
     "dados-ciberseguranca": {
-     "n": 283,
+     "n": 284,
      "ap": 3,
      "g": {
       "direita": [
@@ -4078,7 +4078,7 @@
        9
       ],
       "centro": [
-       45,
+       46,
        1,
        1
       ],
@@ -4591,12 +4591,12 @@
    }
   },
   "S": {
-   "prop": 3249,
+   "prop": 3254,
    "pauta": 392,
    "pautaExtrema": 270,
    "vot": 201,
-   "comSit": 3225,
-   "aprovada": 359,
+   "comSit": 3228,
+   "aprovada": 360,
    "lei": 79,
    "arquivada": 152,
    "fora": {
@@ -4621,7 +4621,7 @@
      "prop": 680,
      "pauta": 151,
      "membros": 21,
-     "emExercicio": 15,
+     "emExercicio": 16,
      "vot": 201,
      "venceu": 141,
      "comSit": 676,
@@ -4630,14 +4630,14 @@
      "arquivada": 36
     },
     "direita": {
-     "prop": 1256,
+     "prop": 1258,
      "pauta": 143,
      "membros": 44,
      "emExercicio": 34,
      "vot": 201,
      "venceu": 190,
-     "comSit": 1249,
-     "aprovada": 131,
+     "comSit": 1250,
+     "aprovada": 132,
      "lei": 31,
      "arquivada": 69
     },
@@ -4645,7 +4645,7 @@
      "prop": 449,
      "pauta": 31,
      "membros": 16,
-     "emExercicio": 14,
+     "emExercicio": 13,
      "vot": 199,
      "venceu": 191,
      "comSit": 449,
@@ -4654,13 +4654,13 @@
      "arquivada": 10
     },
     "esquerda": {
-     "prop": 724,
+     "prop": 727,
      "pauta": 52,
      "membros": 24,
      "emExercicio": 17,
      "vot": 199,
      "venceu": 170,
-     "comSit": 712,
+     "comSit": 714,
      "aprovada": 96,
      "lei": 23,
      "arquivada": 36
@@ -4668,7 +4668,7 @@
    },
    "temas": {
     "gestao-participacao": {
-     "n": 100,
+     "n": 101,
      "ap": 3,
      "g": {
       "direita": [
@@ -4682,7 +4682,7 @@
        0
       ],
       "esquerda": [
-       18,
+       19,
        0,
        2
       ],
@@ -4720,11 +4720,11 @@
      }
     },
     "criancas-adolescentes": {
-     "n": 157,
+     "n": 158,
      "ap": 17,
      "g": {
       "esquerda": [
-       36,
+       37,
        2,
        2
       ],
@@ -4902,7 +4902,7 @@
      }
     },
     "ensino-superior": {
-     "n": 55,
+     "n": 56,
      "ap": 7,
      "g": {
       "direita": [
@@ -4921,7 +4921,7 @@
        1
       ],
       "esquerda": [
-       12,
+       13,
        2,
        0
       ]
@@ -4929,11 +4929,11 @@
     },
     "comercio-exterior": {
      "n": 40,
-     "ap": 6,
+     "ap": 7,
      "g": {
       "direita": [
        15,
-       1,
+       2,
        0
       ],
       "esquerda": [
@@ -5006,11 +5006,11 @@
      }
     },
     "fiscal-orcamento": {
-     "n": 175,
+     "n": 178,
      "ap": 8,
      "g": {
       "direita": [
-       92,
+       93,
        3,
        10
       ],
@@ -5025,7 +5025,7 @@
        1
       ],
       "esquerda": [
-       24,
+       26,
        2,
        1
       ]
@@ -5266,11 +5266,11 @@
      }
     },
     "plataformas-regulacao": {
-     "n": 73,
+     "n": 74,
      "ap": 1,
      "g": {
       "esquerda": [
-       31,
+       32,
        0,
        1
       ],
@@ -5318,7 +5318,7 @@
      }
     },
     "agronegocio": {
-     "n": 70,
+     "n": 71,
      "ap": 6,
      "g": {
       "esquerda": [
@@ -5327,7 +5327,7 @@
        0
       ],
       "direita": [
-       41,
+       42,
        4,
        11
       ],
@@ -5396,7 +5396,7 @@
      }
     },
     "florestas-licenciamento": {
-     "n": 133,
+     "n": 135,
      "ap": 10,
      "g": {
       "extrema": [
@@ -5405,12 +5405,12 @@
        7
       ],
       "direita": [
-       57,
+       58,
        6,
        16
       ],
       "esquerda": [
-       26,
+       27,
        3,
        2
       ],
@@ -5422,11 +5422,11 @@
      }
     },
     "povos-indigenas": {
-     "n": 41,
+     "n": 42,
      "ap": 7,
      "g": {
       "direita": [
-       26,
+       27,
        5,
        7
       ],
@@ -5469,7 +5469,7 @@
      }
     },
     "violencia-mulher": {
-     "n": 144,
+     "n": 145,
      "ap": 13,
      "g": {
       "esquerda": [
@@ -5478,7 +5478,7 @@
        1
       ],
       "direita": [
-       51,
+       52,
        7,
        2
       ],
@@ -5573,7 +5573,7 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 127,
+     "n": 128,
      "ap": 20,
      "g": {
       "centro": [
@@ -5582,7 +5582,7 @@
        1
       ],
       "direita": [
-       69,
+       70,
        11,
        3
       ],
@@ -5979,7 +5979,7 @@
      }
     },
     "sistema-justica": {
-     "n": 55,
+     "n": 56,
      "ap": 3,
      "g": {
       "centro": [
@@ -5988,7 +5988,7 @@
        0
       ],
       "esquerda": [
-       8,
+       9,
        1,
        1
       ],
@@ -6338,11 +6338,11 @@
      }
     },
     "cti-sistema": {
-     "n": 28,
+     "n": 29,
      "ap": 2,
      "g": {
       "esquerda": [
-       6,
+       7,
        2,
        0
       ],
@@ -6534,10 +6534,10 @@
    "tipos": {
     "PL": {
      "n": 83,
-     "aprovada": 38,
+     "aprovada": 39,
      "lei": 26,
      "arquivada": 15,
-     "tramitando": 30
+     "tramitando": 29
     },
     "PLP": {
      "n": 13,
@@ -6567,12 +6567,12 @@
    },
    "outras": {
     "n": 151,
-    "lei": 31,
+    "lei": 33,
     "caducou": 82,
     "reapLei": 18,
     "reapTram": 6,
     "vigor": 11,
-    "aprovada": 3
+    "aprovada": 1
    }
   },
   "reapresentadas": {
@@ -7063,8 +7063,8 @@
   },
   "votos": {
    "C": {
-    "n": 998,
-    "venceu": 779,
+    "n": 1000,
+    "venceu": 780,
     "anos": {
      "2023": [
       290,
@@ -7079,8 +7079,8 @@
       236
      ],
      "2026": [
-      119,
-      99
+      121,
+      100
      ]
     }
    },
@@ -7109,8 +7109,8 @@
   },
   "contraE": {
    "C": {
-    "n": 666,
-    "venceu": 453,
+    "n": 668,
+    "venceu": 454,
     "anos": {
      "2023": [
       178,
@@ -7125,8 +7125,8 @@
       153
      ],
      "2026": [
-      78,
-      58
+      80,
+      59
      ]
     }
    },
@@ -7156,11 +7156,11 @@
   "blocos": {
    "C": {
     "soE": {
-     "n": 393,
-     "venceu": 390
+     "n": 394,
+     "venceu": 391
     },
     "juntos": {
-     "n": 215,
+     "n": 216,
      "venceu": 12
     },
     "dividida": {
@@ -7199,11 +7199,11 @@
    },
    "S": {
     "total": 81,
-    "extrema": 15,
+    "extrema": 16,
     "direita": 34
    }
   },
-  "nDerrotasJuntos": 220,
+  "nDerrotasJuntos": 221,
   "lider": {
    "votos": {
     "C": {
@@ -7359,8 +7359,8 @@
      "comissoes": 63
     },
     "2026": {
-     "total": 162,
-     "formal": 119,
+     "total": 164,
+     "formal": 121,
      "liberou": 1,
      "lider": 20,
      "sem": 6,
@@ -7403,6 +7403,24 @@
    }
   },
   "derrotas": [
+   {
+    "id": "C:1228863-259",
+    "k": "C",
+    "d": "2026-12-08",
+    "mat": "REQ 3/2026",
+    "desc": "Aprovado o Parecer ressalvado o Destaque com o seguinte Resultado: 22 votos 'Sim', 7 votos 'Não'. Quórum de votação: 29 votos., apresentaram votos em separado as Deputadas Juliana Cardoso e Talíria Petrone.",
+    "me": "Requer a realização de audiência pública, com o convite à Ministra dos Direitos Humanos e da Cidadania, Janine Mello dos Santos, para debater os impactos da Proposta de Emenda à Constituição nº 32, de 2015, e das proposi",
+    "pl": false,
+    "o": "PEC03215",
+    "gv": "N",
+    "res": "A",
+    "e": true,
+    "dr": true,
+    "t": {
+     "S": 22,
+     "N": 7
+    }
+   },
    {
     "id": "S:7123",
     "k": "S",
@@ -7612,36 +7630,17 @@
      "A": 2,
      "O": 7
     }
-   },
-   {
-    "id": "C:2433663-44",
-    "k": "C",
-    "d": "2026-05-28",
-    "mat": "PL 1822/2024",
-    "desc": "Rejeitado o Requerimento. Sim: 99; Não: 277; Total: 376.",
-    "me": "\"Altera a Lei nº 11.343, de 23 de agosto de 2006, para dispor sobre a internação de adolescentes usuários ou dependentes de drogas em situação de risco e instituir o acolhimento familiar conjunto em comunidades terapêuti",
-    "pl": true,
-    "o": "PLEN",
-    "gv": "S",
-    "res": "R",
-    "e": true,
-    "dr": true,
-    "t": {
-     "N": 277,
-     "S": 99,
-     "-": 1
-    }
    }
   ],
-  "nDerrotas": 237,
+  "nDerrotas": 238,
   "fontes": {
    "mpv": 252,
    "orientacaoSenado": 144,
-   "gerado": "2026-12-08T00:53:23.553Z"
+   "gerado": "2026-12-08T22:42:15.219Z"
   }
  },
  "recentes": {
   "proposicoes": 18,
-  "votacoes": 23
+  "votacoes": 34
  }
 }
