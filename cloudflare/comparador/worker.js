@@ -10,7 +10,9 @@
 // POST /api/comparar              cria o pedido {a:{ref,…}, b:{ref,…}, titulo, proposicao}
 // POST /api/comparar-lote         compara uma versão A com várias versões B de uma vez {a:{…}, bs:[{…}], proposicao}
 //                                 (ex.: o projeto e as suas emendas); cada par vira um pedido comum, agrupado em comparador/lotes/<id>.json
-// GET  /api/lote?id=…             o lote, com a situação e o resumo de cada comparação
+// GET  /api/lote?id=…             o lote, com a situação e o resumo de cada comparação e os textos novos ainda não
+//                                 comparados (vigia.js: conferidos a cada hora, sem IA; aviso por e-mail a quem pediu o lote)
+//                                 POST /api/comparar-lote com {lote: id} acrescenta versões B a um lote existente
 //
 // Área do usuário (login por link no e-mail, sem senha; sessão no cabeçalho Authorization: Bearer <token>):
 // POST   /api/conta/link          {email, consentimento:true} envia o link de acesso (vale 20 minutos, uma vez)
@@ -28,6 +30,7 @@
 // com sal, para limitar pedidos de link.
 
 import { criarAcomp } from './acomp.js';
+import { criarVigia } from './vigia.js';
 
 const P = 'comparador/';
 const ORIGENS = ['https://exterminadores.com.br', 'https://www.exterminadores.com.br', 'https://jamesgorgen.github.io'];
@@ -262,7 +265,8 @@ async function acionarRobo(env) {
 // ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
 // Cada par é um pedido comum (mesmo identificador de /api/comparar, então o que já existe é reaproveitado).
 // Cota: o lote inteiro conta como a comparação nova da semana. Teto mensal: cada comparação nova do lote conta uma.
-const MAX_LOTE = 50;
+const MAX_LOTE = 50, MAX_LOTE_TOTAL = 100;
+const PROJ = /^(camara:\d{1,9}|senado:\d{1,12})$/;
 async function situacaoPar(env, id) {
   if (await env.R2.head(`${P}resultados/${id}.json`)) return 'pronta';
   const o = await env.R2.get(`${P}pedidos/${id}.json`);
@@ -278,14 +282,23 @@ async function compararLote(req, env) {
   const vistos = new Set();
   const bs = (Array.isArray(corpo.bs) ? corpo.bs : []).map(lado);
   if (!a || !bs.length || bs.some(x => !x)) return erro(req, 'Escolha a versão A e ao menos uma versão B válidas.');
-  const lista = bs.filter(b => b.ref !== a.ref && !vistos.has(b.ref) && vistos.add(b.ref));
+  if (bs.length > MAX_LOTE) return erro(req, `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
+  // Acréscimo a um lote que já existe (textos novos do projeto): mantém o lote e junta as versões B antigas.
+  let base = null;
+  if (corpo.lote !== undefined) {
+    if (!ID.test(String(corpo.lote))) return erro(req, 'Lote inválido.');
+    base = await lerJ(env, `${P}lotes/${corpo.lote}.json`);
+    if (!base || !base.a || base.a.ref !== a.ref) return erro(req, 'Lote não encontrado para esta versão A.', 404);
+  }
+  const antigas = base ? base.itens.map(x => ({ ref: x.ref, nome: x.nome, autor: '', data: x.data, ...(x.emenda ? { emenda: true } : {}) })) : [];
+  const lista = [...antigas, ...bs].filter(b => b.ref !== a.ref && !vistos.has(b.ref) && vistos.add(b.ref));
   if (!lista.length) return erro(req, 'Escolha versões B diferentes da versão A.');
-  if (lista.length > MAX_LOTE) return erro(req, `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
+  if (lista.length > (base ? MAX_LOTE_TOTAL : MAX_LOTE)) return erro(req, base ? `Um lote reúne no máximo ${MAX_LOTE_TOTAL} versões B.` : `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
   if (a.ref.startsWith('arquivo:') && !(await env.R2.head(`${P}envios/${a.ref.slice(8)}.pdf`))) return erro(req, 'O PDF da versão A não chegou. Envie de novo.');
   const itens = await Promise.all(lista.map(async b => { const id = (await sha256(`${a.ref}|${b.ref}`)).slice(0, 16); return { id, b, estado: await situacaoPar(env, id) }; }));
   const novas = itens.filter(x => x.estado === 'nova');
-  const loteId = (await sha256('lote|' + a.ref + '|' + lista.map(b => b.ref).sort().join('|'))).slice(0, 16);
-  const proposicao = limpa(corpo.proposicao, 60);
+  const loteId = base ? base.id : (await sha256('lote|' + a.ref + '|' + lista.map(b => b.ref).sort().join('|'))).slice(0, 16);
+  const proposicao = limpa(corpo.proposicao, 60) || (base && base.proposicao) || '';
   const agora = agoraIso();
   let u = null;
   if (novas.length) {
@@ -311,13 +324,22 @@ async function compararLote(req, env) {
     }
   }
   if (novas.length) await acionarRobo(env);
-  const antigo = await lerJ(env, `${P}lotes/${loteId}.json`);
+  const antigo = base || await lerJ(env, `${P}lotes/${loteId}.json`);
   const titulo = limpa(corpo.titulo, 140) || `${proposicao ? proposicao + ': ' : ''}${a.nome || 'versão A'} × ${itens.length} versões`;
-  await gravarJ(env, `${P}lotes/${loteId}.json`, { id: loteId, criado: antigo ? antigo.criado : agora, atualizado: agora, titulo, proposicao, a,
-    itens: itens.map(x => ({ id: x.id, ref: x.b.ref, nome: x.b.nome, data: x.b.data })) });
+  // Para avisar de textos novos (vigia.js): os projetos de onde vieram as versões, as versões que a pessoa via ao
+  // pedir (o que não estava lá é novo) e as contas que pediram o lote.
+  if (!u) u = await sessao(req, env);
+  const projetos = [...new Set([...((antigo && antigo.projetos) || []), ...(Array.isArray(corpo.projetos) ? corpo.projetos : []).map(String).filter(k => PROJ.test(k))])].slice(0, 4);
+  const doCorpo = Array.isArray(corpo.conhecidas) ? corpo.conhecidas.map(String).filter(r => REF.test(r)).slice(0, 400) : null;
+  const conhecidas = antigo && antigo.conhecidas ? [...new Set([...antigo.conhecidas, ...(doCorpo || [])])].slice(-600) : (antigo ? null : doCorpo);
+  const usuarios = [...new Set([...((antigo && antigo.usuarios) || []), ...(u ? [u.id] : [])])].slice(-50);
+  await gravarJ(env, `${P}lotes/${loteId}.json`, { id: loteId, criado: antigo ? antigo.criado : agora, atualizado: agora, titulo: antigo && !corpo.titulo ? antigo.titulo : titulo, proposicao, a,
+    itens: itens.map(x => ({ id: x.id, ref: x.b.ref, nome: x.b.nome, data: x.b.data, ...(x.b.emenda ? { emenda: true } : {}) })),
+    ...(projetos.length ? { projetos } : {}), ...(conhecidas ? { conhecidas } : {}), ...(usuarios.length ? { usuarios } : {}) });
   if (u && novas.length) {
     const { sessaoHash, sessaoExpira, ...semSessao } = u;
-    await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []), { lote: loteId, titulo, criado: agora, n: itens.length }].slice(-100) });
+    const tit = antigo && !corpo.titulo ? antigo.titulo : titulo;
+    await gravarJ(env, `${C}usuarios/${u.id}.json`, { ...semSessao, pedidos: [...(u.pedidos || []).filter(p => p.lote !== loteId), { lote: loteId, titulo: tit, criado: agora, n: itens.length }].slice(-100) });
   }
   return json(req, { lote: loteId, total: itens.length, novas: novas.length, existentes: itens.length - novas.length }, novas.length ? 201 : 200);
 }
@@ -335,7 +357,10 @@ async function verLote(req, env, url) {
     const p = await lerJ(env, `${P}pedidos/${x.id}.json`);
     return { ...x, estado: p ? p.estado : 'desconhecido', erro: p && p.estado === 'erro' ? p.erro || null : null };
   }));
-  return json(req, { ...l, itens });
+  const { novos, verificado } = await vigia.novosParaPainel(env, l);
+  // não expõe as contas que pediram o lote nem a lista interna de versões conhecidas
+  const { usuarios, conhecidas, semProjeto, ...publico } = l;
+  return json(req, { ...publico, itens, novos, novosVerificado: verificado });
 }
 
 async function envio(req, env, url) {
@@ -355,9 +380,15 @@ async function envio(req, env, url) {
 }
 
 const acomp = criarAcomp({ json, erro, sha256, lerJ, gravarJ, agoraIso, limpa, sessao, isento });
+const vigia = criarVigia({ lerJ, gravarJ, tokenSaida: acomp.tokenSaida });
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(acomp.rodar(env, event.scheduledTime)); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil((async () => {
+      try { await acomp.rodar(env, event.scheduledTime); } catch (e) { console.log('acompanhamento falhou:', String(e).slice(0, 200)); }
+      try { await vigia.rodar(env, event.scheduledTime); } catch (e) { console.log('textos novos falhou:', String(e).slice(0, 200)); }
+    })());
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
@@ -399,6 +430,7 @@ export default {
       if (req.method === 'POST' && url.pathname === '/api/acomp/deixar') return acomp.deixar(req, env);
       if (req.method === 'POST' && url.pathname === '/api/acomp/email') return acomp.preferenciaEmail(req, env);
       if (req.method === 'GET' && url.pathname === '/api/acomp/sair-email') return acomp.sairEmail(req, env, url);
+      if (req.method === 'GET' && url.pathname === '/api/vigia/status') { const o = await env.R2.get('comparador/vigia/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'GET' && url.pathname === '/api/acomp/status') { const o = await env.R2.get('acomp/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'POST' && url.pathname === '/api/conta/link') return pedirLink(req, env);
       if (req.method === 'POST' && url.pathname === '/api/conta/entrar') return entrar(req, env);

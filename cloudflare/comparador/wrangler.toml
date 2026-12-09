@@ -9,7 +9,7 @@ workers_dev = true
 [[send_email]]
 name = "EMAIL"
 
-# Acompanhamento de projetos: confere os projetos seguidos a cada hora e manda o resumo por e-mail às 19h de Brasília.
+# Acompanhamento de projetos e textos novos dos lotes do comparador: confere a cada hora e manda os e-mails às 19h de Brasília.
 [triggers]
 crons = ["17 * * * *"]
 
@@ -22,3 +22,7 @@ bucket_name = "exterminadores-dados"
 LIMITE_GLOBAL_MES = "300"
 # teto mensal da conta do responsável, à parte do teto dos demais usuários
 LIMITE_DONO_MES = "300"
+# Textos novos nos projetos já comparados em lote (vigia.js, sem IA): o e-mail para quem pediu o lote junta os textos
+# e sai, às 19h de Brasília, quando há este número de textos acumulados ou quando o mais antigo espera estes dias.
+TEXTOS_MIN_EMAIL = "3"
+TEXTOS_DIAS_EMAIL = "3"

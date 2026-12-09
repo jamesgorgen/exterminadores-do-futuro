@@ -117,7 +117,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <p id="ac-push" class="mini"></p>
     <div class="acoes"><button class="btn sec" id="ac-push-btn" hidden></button><button class="btn sec" id="ac-teste" hidden>Enviar um aviso de teste</button></div>
     <p class="passo" id="ac-ios" hidden>No iPhone e no iPad, os avisos só funcionam com o site instalado: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>, abra o ícone do Observatório e ative os avisos por ali.</p>
-    <label class="ck" id="ac-email-box" hidden><input type="checkbox" id="ac-email"><span>Receber por e-mail um resumo das novidades do dia, às 19h (só nos dias em que houver novidade).</span></label>
+    <label class="ck" id="ac-email-box" hidden><input type="checkbox" id="ac-email"><span>Receber por e-mail um resumo das novidades do dia, às 19h (só nos dias em que houver novidade) e o aviso de textos novos nos projetos que você comparou em lote.</span></label>
     <h3 style="margin-top:18px">Acompanhar um projeto</h3>
     <form class="linha" id="ac-form">
       <label class="campo" style="flex:1 1 220px">Sigla, número e ano<input id="ac-q" placeholder="Ex.: PL 4675/2025" autocomplete="off" required></label>
@@ -192,7 +192,7 @@ async function mostrarDentro() {
       let l = null; try { l = await api('/api/lote?id=' + p.lote); } catch (_) {}
       const n = l ? l.itens.length : p.n || 0, prontas = l ? l.itens.filter(x => x.estado === 'pronta').length : 0;
       const est = !l ? '' : prontas === n ? 'pronta' : l.itens.some(x => x.estado === 'fila' || x.estado === 'processando') ? 'processando' : 'erro';
-      return `<li><span class="estado ${esc(est)}">${l ? `${prontas} de ${n} prontas` : '…'}</span> <a href="comparador.html?l=${esc(p.lote)}">${esc(p.titulo || 'Lote de comparações')}</a> <span class="mini">· ${esc(dt(p.criado))}</span></li>`;
+      return `<li><span class="estado ${esc(est)}">${l ? `${prontas} de ${n} prontas` : '…'}</span> <a href="comparador.html?l=${esc(p.lote)}">${esc(p.titulo || 'Lote de comparações')}</a> <span class="mini">· ${esc(dt(p.criado))}</span>${l && l.novos && l.novos.length ? ` <b>· ${l.novos.length} ${l.novos.length > 1 ? 'textos novos' : 'texto novo'} sem comparação</b>` : ''}</li>`;
     }
     let e = {}; try { e = await api('/api/pedido?id=' + p.id); } catch (_) {}
     const rot = { fila: 'na fila', processando: 'processando', pronta: 'pronta', erro: 'não foi possível', removida: 'retirada' }[e.estado] || '…';

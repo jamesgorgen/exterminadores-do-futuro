@@ -159,6 +159,10 @@ h3{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.05;ma
 .resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;list-style:none;margin:0;padding:0}
 .resumo li{border-top:3px solid var(--mer);padding-top:10px}
 .resumo h4{margin:0 0 4px;font-size:17px;line-height:1.3}.resumo p{margin:0 0 4px;color:var(--ink-2);font-size:15px}
+.novos{border:2px solid var(--ink);border-radius:6px;padding:12px 16px;margin:16px 0 0;background:#fff}
+.novos h3{margin:0 0 4px;font-size:18px}
+.novos ul{margin:8px 0;padding-left:18px}
+.novos li{margin:4px 0}
 .ref{background:none;border:0;padding:4px 0;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;color:var(--ink)}
 .bal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:22px}
 @media (max-width:860px){.bal{grid-template-columns:minmax(0,1fr)}}
@@ -502,7 +506,7 @@ async function mostrarProposicao({ cam, sen, procurarOutra }) {
   }
   const base = c || s;
   const casas = [c && 'Câmara', s && 'Senado'].filter(Boolean);
-  atual = { k: base.k, proposicao: base.proposicao, ementa: (c && c.ementa) || (s && s.ementa), casa: casas.join(' e '), duas: casas.length > 1,
+  atual = { k: base.k, ks: [c && c.k, s && s.k].filter(Boolean), proposicao: base.proposicao, ementa: (c && c.ementa) || (s && s.ementa), casa: casas.join(' e '), duas: casas.length > 1,
     versoes: [...(c ? c.versoes : []), ...(s ? s.versoes : [])], soUma: procurarOutra && casas.length === 1 ? casas[0] : '' };
   desenharVersoes();
 }
@@ -556,7 +560,8 @@ $('r-busca').addEventListener('click', async e => {
   if (bs.length > MAX_LOTE) { msg(`Escolha no máximo ${MAX_LOTE} versões B por vez.`, true); return; }
   const A = atual.lista[+a.value];
   const ladoB = B => ({ ref: B.ref, nome: B.nome, data: B.data, ...(B.grupo === 'Emendas' ? { emenda: true } : {}) });
-  if (bs.length > 1) { await pedirLote({ a: { ref: A.ref, nome: A.nome, data: A.data }, bs: bs.map(c => ladoB(atual.lista[+c.value])), proposicao: atual.proposicao }, e.target); return; }
+  if (bs.length > 1) { await pedirLote({ a: { ref: A.ref, nome: A.nome, data: A.data }, bs: bs.map(c => ladoB(atual.lista[+c.value])), proposicao: atual.proposicao,
+    projetos: atual.ks, conhecidas: atual.lista.map(x => x.ref) }, e.target); return; }
   const B = atual.lista[+bs[0].value];
   await pedir({ a: { ref: A.ref, nome: A.nome, data: A.data }, b: ladoB(B), proposicao: atual.proposicao,
     titulo: $('tb').value.trim() || `${atual.proposicao}: ${A.nome}${A.casa !== B.casa ? ' (' + A.casa + ')' : ''} × ${B.nome}${A.casa !== B.casa ? ' (' + B.casa + ')' : ''}` }, e.target);
@@ -745,6 +750,7 @@ async function visorLote(id, recarga) {
   try { L = await api('/api/lote?id=' + encodeURIComponent(id)); }
   catch (e) { if (!recarga) v.innerHTML = `<div class="wrap"><p class="msg erro">${esc(e.message)}</p><p><a href="comparador.html">← Voltar ao comparador</a></p></div>`; return; }
   document.title = L.titulo + ' · Comparador de textos';
+  const novos = L.novos || [];
   const n = L.itens.length, prontas = L.itens.filter(x => x.estado === 'pronta'), fila = L.itens.filter(x => x.estado === 'fila' || x.estado === 'processando');
   const falhas = L.itens.filter(x => x.estado === 'erro' || x.estado === 'removida' || x.estado === 'desconhecido');
   const filtroAntes = recarga && $('ql') ? $('ql').value : '';
@@ -765,6 +771,12 @@ async function visorLote(id, recarga) {
     ${fila.length ? '<p class="mini">O robô confere a fila a cada cinco minutos e faz as comparações uma a uma. Esta página se atualiza sozinha.</p>' : ''}
     <div class="acoes"><button class="btn sec" id="copiar-link">Copiar o link</button></div>
     <p class="alerta" role="note"><b>Resultado automático.</b> Os quadros e as análises foram gerados por um programa e por inteligência artificial e <b>não substituem a revisão humana</b>. Confira o texto oficial de cada emenda antes de publicar ou citar.</p>
+    ${novos.length ? `<div class="novos" id="novos"><h3>${novos.length} ${novos.length > 1 ? 'textos novos ainda não comparados' : 'texto novo ainda não comparado'}</h3>
+      <p class="mini">Publicados no projeto depois deste lote. O observatório confere a Câmara e o Senado a cada hora, sem usar a IA; a comparação só é feita quando alguém pede. Quem pediu o lote recebe um aviso por e-mail que junta os textos novos.</p>
+      <ul>${novos.map(x => `<li><b>${esc(x.nome)}</b> <span class="mini">${esc([x.emenda ? 'emenda' : x.tipo, dt(x.data)].filter(Boolean).join(' · '))}</span>${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</li>`).join('')}</ul>
+      <p><button class="btn" id="comparar-novos" type="button">Comparar ${novos.length > 1 ? `os ${novos.length} textos novos` : 'o texto novo'} com a versão A</button></p>
+      <p class="mini">Os textos entram neste mesmo painel. Conta como a sua comparação da semana, e cada texto conta uma vez no teto mensal.</p>
+      <p class="msg" id="msg-novos"></p></div>` : ''}
   </div></div>
   ${arts.length ? `<section><div class="wrap"><h2>Artigos alterados</h2>
     <p class="intro">Em que artigos da versão A cada versão B mexe, nas comparações já prontas. Clique numa versão para abrir a comparação.</p>
@@ -786,6 +798,17 @@ async function visorLote(id, recarga) {
     v.querySelectorAll('#lote-cards .card').forEach(c => { const ok = !q || c.dataset.q.includes(q); c.hidden = !ok; if (ok) k++; }); $('nada-l').hidden = k > 0; };
   $('ql').value = filtroAntes; $('ql').addEventListener('input', filtrar); filtrar();
   $('copiar-link').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copiado.'); } catch (_) { toast('Não foi possível copiar.'); } });
+  if (novos.length) $('comparar-novos').addEventListener('click', async e => {
+    const m = $('msg-novos'); e.target.disabled = true; m.className = 'msg'; m.textContent = 'Enviando…';
+    try {
+      await api('/api/comparar-lote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lote: L.id, a: L.a,
+        bs: novos.map(x => ({ ref: x.ref, nome: x.nome, data: dt(x.data), ...(x.emenda ? { emenda: true } : {}) })), proposicao: L.proposicao }) });
+      toast('Pedido recebido.'); visorLote(id, true);
+    } catch (err) {
+      m.className = 'msg erro'; m.textContent = err.message; e.target.disabled = false;
+      if (err.status === 401) { const a = document.createElement('a'); a.href = 'conta.html'; a.textContent = ' Entrar ou criar a conta →'; a.addEventListener('click', ev => { ev.preventDefault(); try { localStorage.setItem('ext-volta', 'comparador.html?l=' + id); } catch (_) {} location.href = 'conta.html'; }); m.appendChild(a); }
+    }
+  });
   clearTimeout(relogioLote);
   if (fila.length) relogioLote = setTimeout(() => visorLote(id, true), 60000);
 }

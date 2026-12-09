@@ -207,7 +207,7 @@ export function criarAcomp(h) {
     if (!/^[0-9a-f]{32}$/.test(uid) || t !== await tokenSaida(env, uid)) return pagina('Link inválido.');
     const u = await lerJ(env, `contas/usuarios/${uid}.json`);
     if (u) { u.avisosEmail = false; await gravarJ(env, `contas/usuarios/${uid}.json`, u); }
-    return pagina('Pronto: você não vai mais receber o resumo diário por e-mail. Os avisos por push e a lista do que você acompanha continuam como estavam, e é possível reativar o e-mail na Minha área.');
+    return pagina('Pronto: você não vai mais receber o resumo diário nem os avisos de textos novos por e-mail. Os avisos por push e a lista do que você acompanha continuam como estavam, e é possível reativar o e-mail na Minha área.');
   }
 
   async function avisos(req, env) {
@@ -396,7 +396,8 @@ export function criarAcomp(h) {
     if ((u.acomp || []).length) await mudarIndice(env, ind => u.acomp.forEach(p => tirar(ind, p.k, 'u', u.id)));
     for (const d of u.dispositivos || []) { await env.R2.delete(`${A}disp/${d}.json`); await env.R2.delete(`${A}avisos/${d}.json`); }
     await env.R2.delete(`${A}email/${u.id}.json`);
+    await env.R2.delete(`${A}email-textos/${u.id}.json`);
   }
 
-  return { LIM_PARL_ANON, LIM_PARL_CONTA, teste, chavePublica, inscrever, cancelar, lista, seguir, deixar, preferenciaEmail, sairEmail, avisos, rodar, apagarConta, LIM_ANON, LIM_CONTA };
+  return { tokenSaida, LIM_PARL_ANON, LIM_PARL_CONTA, teste, chavePublica, inscrever, cancelar, lista, seguir, deixar, preferenciaEmail, sairEmail, avisos, rodar, apagarConta, LIM_ANON, LIM_CONTA };
 }
