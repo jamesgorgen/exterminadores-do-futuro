@@ -107,7 +107,7 @@ def artigos(trecho):
     t = _hifens(trecho)
     t = TITULOS.sub('\n§§TIT\n', t)
     t = re.sub(r'\.{5,}|…{2,}', ' (...) ', t)
-    t = re.sub(r'(\(\.\.\.\)\s*)+', '(...) ', t)
+    t = re.sub(r'(\(\.\.\.\)[ \t]*)+', '(...) ', t)
     t = re.sub(r'([“"]?Art\.)\s*\n\s*(\d)', r'\1 \2', t)
     t = re.sub(r'Art\.(\d)', r'Art. \1', t)
     # marca o começo de cada artigo (no começo da linha, com ou sem aspas)
@@ -356,10 +356,16 @@ def comparar(texto_a, texto_b, pontual=False, supr=None):
             ob = artigos(texto_b) if texto_b.strip() else []
         except ValueError:
             ob = []
-        ob, supr_art, supr_disp = _aplicar_supressoes(oa, ob, supr or [])
+        novos = 0
+        for o in ob:
+            if re.match(r'Art\. 90\d\d$', o['label']):
+                novos += 1
+                o['label'] = 'Art. (novo)' + (f' {novos}' if novos > 1 else '')
+                o['text'] = re.sub(r'^([“"]?)Art\. 90\d\d\s*', '', o['text'])
+        ob, supr_art, supr_disp = _aplicar_supressoes(oa, ob, supr or [], texto_a)
         if not ob and not supr_art:
             raise ValueError('Não foi possível identificar os artigos que a emenda altera. O comparador lê emendas que '
-                             'trazem a nova redação dos artigos ou que suprimem artigos, parágrafos ou incisos.')
+                             'trazem a nova redação dos artigos ou que suprimem artigos, parágrafos, incisos, capítulos, títulos ou seções.')
         pares = alinhar_emenda(oa, ob, supr_art)
         if not pares:
             raise ValueError('Os artigos alterados pela emenda não foram encontrados na versão A. Confira se a emenda se refere a este texto.')
@@ -518,6 +524,11 @@ def supressoes(corpo):
     out = []
     for m in re.finditer(r'Suprim\w*-se\s+(.{0,260}?)(?:[.;]\s*(?:\n|$)|\n\s*\n|:)', corpo, re.S | re.I):
         cl = re.sub(r'\s+', ' ', m.group(1))
+        # "Suprima-se o Capítulo I", "o Título II", "a Seção II do Capítulo III": todos os artigos do trecho
+        me = re.match(r'(?:o|a|os|as)?\s*(cap[íi]tulo|t[íi]tulo|se[çc][ãa]o)\s+([IVXLC]+)\b(?:\s+do\s+cap[íi]tulo\s+([IVXLC]+)\b)?', cl, re.I)
+        if me:
+            out.append(('estrutura', _nivel(me.group(1)), me.group(2).upper(), (me.group(3) or '').upper() or None))
+            continue
         if re.search(r'al[íi]nea|express[ãa]o|palavra|trecho|termo|refer[êe]ncia', cl, re.I):
             continue
         ma = re.search(r'\bart(?:igo)?s?\.?\s*((?:\d+(?:-[A-Z])?\s*[º°o]?\s*(?:,|e)?\s*)+)', cl, re.I)
@@ -558,6 +569,9 @@ def trecho_emenda(txt):
         pos = _fim_comando(corpo, m.start())
     partes.append(corpo[pos:])
     t = ''.join(partes)
+    # "Art. ..." ou "Art. X" (artigo novo sem número): número provisório, trocado por "Art. (novo)" em comparar
+    cont = iter(range(9001, 9100))
+    t = re.sub(r'(?m)^(\s*[“"]?Art\.)\s*(?:\.{2,}|…+|[Xx]{1,3}\b|_{2,})\s*[.–-]?\s*', lambda m: f'{m.group(1)} {next(cont)} ', t)
     art = ART_LINHA.search(t)
     if not art:
         return '', supr
@@ -580,10 +594,69 @@ def _ordem(label):
     m = re.match(r'Art\. (\d+)(?:-([A-Z]))?', label)
     return (int(m.group(1)), m.group(2) or '') if m else (10 ** 6, label)
 
-def _aplicar_supressoes(oa, ob, supr):
+def _nivel(p):
+    p = semacento(p.lower())
+    return 'capitulo' if p.startswith('cap') else 'titulo' if p.startswith('tit') else 'secao'
+
+def semacento(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn')
+
+ROMANOS = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100}
+def _romano(r):
+    n = 0
+    for k, c in enumerate(r):
+        v = ROMANOS[c]
+        n += -v if k + 1 < len(r) and ROMANOS[r[k + 1]] > v else v
+    return n
+
+def estrutura(texto_a):
+    """Para cada artigo da versão A (rótulos iguais aos de artigos()), o título, o capítulo e a seção em que ele está.
+    Divisões dentro de textos citados (com aspas) não contam. Artigos antes da primeira divisão de um nível ficam na
+    de número I desse nível, porque o trecho articulado começa no "Art. 1º" e deixa o "CAPÍTULO I" de fora."""
+    t = re.sub(r'([“"]?Art\.)\s*\n\s*(\d)', r'\1 \2', _hifens(texto_a))
+    t = re.sub(r'Art\.(\d)', r'Art. \1', t)
+    pad = re.compile(r'(?m)^\s*(?:(LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|Se[çc][ãa]o|Subse[çc][ãa]o)\s+([IVXLC]+)\b'
+                     r'|[“"]?Art\. ?(\d+)\s*[º°o]?\s*(?:-\s*([A-Z])\b)?)')
+    atual = {'titulo': None, 'capitulo': None, 'secao': None}
+    vistos, out = collections.Counter(), {}
+    for m in pad.finditer(t):
+        if m.group(1):
+            nv = _nivel(m.group(1))
+            if nv == 'secao' and m.group(1).lower().startswith('sub'):
+                continue
+            atual[nv] = m.group(2).upper()
+            if nv == 'titulo': atual['capitulo'] = atual['secao'] = None
+            if nv == 'capitulo': atual['secao'] = None
+            continue
+        lab = 'Art. ' + m.group(3) + ('-' + m.group(4) if m.group(4) else '')
+        vistos[lab] += 1
+        if vistos[lab] > 1:
+            lab = f'{lab} ({vistos[lab]}ª ocorrência)'
+        out[lab] = dict(atual)
+    # artigos anteriores à primeira divisão de cada nível: número I desse nível, se a primeira for a II
+    for nv in ('titulo', 'capitulo', 'secao'):
+        primeiro = next((v[nv] for v in out.values() if v[nv]), None)
+        if primeiro and _romano(primeiro) == 2:
+            for v in out.values():
+                if v[nv]: break
+                v[nv] = 'I'
+    return out
+
+def _aplicar_supressoes(oa, ob, supr, texto_a=''):
     """Marca os artigos suprimidos e, para os dispositivos suprimidos, monta na versão B o artigo sem eles."""
     supr_art, supr_disp = set(), {}
-    for num, disps in supr:
+    est = None
+    for s_ in supr:
+        if s_[0] == 'estrutura':
+            _, nv, num, cap = s_
+            est = est if est is not None else estrutura(texto_a)
+            for i, o in enumerate(oa):
+                e = est.get(o['label'])
+                if e and e[nv] == num and (cap is None or e['capitulo'] == cap):
+                    supr_art.add(i)
+            continue
+        num, disps = s_
         alvo = next((i for i, o in enumerate(oa) if _base(o['label']) == f'Art. {num}'), None)
         if alvo is None:
             continue

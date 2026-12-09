@@ -9,7 +9,8 @@ R2 (bucket privado exterminadores-dados), prefixo comparador/:
   lotes/<id>.json        lote de comparações (uma versão A, várias versões B), gravado pelo Worker
   cota/semana-…/u-<id>   uso semanal por conta (o Worker grava; o robô devolve a cota quando o pedido avulso falha)
 
-Também cria os pedidos de robo/comparador/semente.json e remove as comparações listadas em robo/comparador/remover.txt.
+Também cria os pedidos de robo/comparador/semente.json, remove as comparações listadas em robo/comparador/remover.txt
+e põe de volta na fila as que falharam e estão em robo/comparador/refazer.txt.
 Uso: python robo/comparador/fila.py   (variáveis R2_* e ANTHROPIC_API_KEY)
 """
 import hashlib, json, os, re, sys, tempfile, time, traceback, urllib.request
@@ -248,6 +249,21 @@ def remocoes():
         atualizar_indice(remover=feitos)
         print('removidas:', feitos)
 
+def refazer():
+    """Põe de volta na fila as comparações listadas em refazer.txt que falharam (por exemplo, depois de uma correção
+    no motor). Cada pedido é refeito uma vez só; para refazer de novo, tire o identificador e acrescente-o outra vez."""
+    arq = os.path.join(AQUI, 'refazer.txt')
+    if not os.path.exists(arq):
+        return
+    ids = [l.split('#')[0].strip() for l in open(arq)]
+    for i in [i for i in ids if re.fullmatch(r'[0-9a-f]{16}', i)]:
+        ped = ler(f'pedidos/{i}.json')
+        if not ped or ped.get('estado') != 'erro' or ped.get('refeito'):
+            continue
+        ped.update(estado='fila', erro=None, tentativas=0, refeito=agora(), atualizado=agora())
+        gravar(f'pedidos/{i}.json', ped)
+        print('de volta à fila:', i, ped.get('titulo'))
+
 # ---------------------------------------------------------------- limpeza das contas (minimização de dados)
 def limpar_contas():
     """Apaga contadores de limite com mais de 2 horas (guardam o código derivado do IP), links com mais de
@@ -281,6 +297,7 @@ def main():
     inicio = time.time()
     semente()
     remocoes()
+    refazer()
     try:
         limpar_contas()
     except Exception as e:
