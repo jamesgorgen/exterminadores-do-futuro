@@ -1,0 +1,38 @@
+# Diagnóstico do comparador: mostra no registro da execução o texto que o robô extrai de cada documento e como o modo
+# emenda o lê, para entender por que uma comparação falhou. Não usa segredos, o R2 nem a IA.
+# Uso: Actions > Diagnóstico do comparador > Run workflow, com a versão A e as versões B (ex.: camara:2662639).
+name: Diagnóstico do comparador
+
+on:
+  workflow_dispatch:
+    inputs:
+      a:
+        description: 'Versão A (ex.: camara:2662639)'
+        required: true
+      bs:
+        description: 'Versões B, separadas por espaço (ex.: camara:2663039 camara:2663171)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: robo/comparador
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+      - name: Diagnóstico
+        env:
+          A: ${{ inputs.a }}
+          BS: ${{ inputs.bs }}
+        run: |
+          echo "$A $BS" | grep -Eq '^(camara:[0-9]+ ?)+$' || { echo "Use referências no formato camara:ID"; exit 1; }
+          python robo/comparador/diagnostico.py $A $BS
