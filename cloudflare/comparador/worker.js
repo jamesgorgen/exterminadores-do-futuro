@@ -308,6 +308,7 @@ async function rotinasFixas(env, quando) {
 // ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
 // Cada par é um pedido comum (mesmo identificador de /api/comparar, então o que já existe é reaproveitado).
 // Cota: o lote inteiro conta como a comparação nova da semana. Teto mensal: cada comparação nova do lote conta uma.
+// Os limites de tamanho do lote não valem para as contas isentas (a do responsável pelo observatório), que seguem com o teto mensal próprio.
 const MAX_LOTE = 50, MAX_LOTE_TOTAL = 100;
 const PROJ = /^(camara:\d{1,9}|senado:\d{1,12})$/;
 async function situacaoPar(env, id) {
@@ -325,7 +326,8 @@ async function compararLote(req, env) {
   const vistos = new Set();
   const bs = (Array.isArray(corpo.bs) ? corpo.bs : []).map(lado);
   if (!a || !bs.length || bs.some(x => !x)) return erro(req, 'Escolha a versão A e ao menos uma versão B válidas.');
-  if (bs.length > MAX_LOTE) return erro(req, `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
+  const u0 = await sessao(req, env), semTamanho = isento(u0);
+  if (!semTamanho && bs.length > MAX_LOTE) return erro(req, `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
   // Acréscimo a um lote que já existe (textos novos do projeto): mantém o lote e junta as versões B antigas.
   let base = null;
   if (corpo.lote !== undefined) {
@@ -336,7 +338,7 @@ async function compararLote(req, env) {
   const antigas = base ? base.itens.map(x => ({ ref: x.ref, nome: x.nome, autor: '', data: x.data, ...(x.emenda ? { emenda: true } : {}) })) : [];
   const lista = [...antigas, ...bs].filter(b => b.ref !== a.ref && !vistos.has(b.ref) && vistos.add(b.ref));
   if (!lista.length) return erro(req, 'Escolha versões B diferentes da versão A.');
-  if (lista.length > (base ? MAX_LOTE_TOTAL : MAX_LOTE)) return erro(req, base ? `Um lote reúne no máximo ${MAX_LOTE_TOTAL} versões B.` : `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
+  if (!semTamanho && lista.length > (base ? MAX_LOTE_TOTAL : MAX_LOTE)) return erro(req, base ? `Um lote reúne no máximo ${MAX_LOTE_TOTAL} versões B.` : `Escolha no máximo ${MAX_LOTE} versões B por vez.`);
   if (a.ref.startsWith('arquivo:') && !(await env.R2.head(`${P}envios/${a.ref.slice(8)}.pdf`))) return erro(req, 'O PDF da versão A não chegou. Envie de novo.');
   const itens = await Promise.all(lista.map(async b => { const id = (await sha256(`${a.ref}|${b.ref}`)).slice(0, 16); return { id, b, estado: await situacaoPar(env, id) }; }));
   const novas = itens.filter(x => x.estado === 'nova');
@@ -345,7 +347,7 @@ async function compararLote(req, env) {
   const agora = agoraIso();
   let u = null;
   if (novas.length) {
-    u = await sessao(req, env);
+    u = u0;
     const prontas = itens.length - novas.length;
     if (!u) return erro(req, `${prontas ? `${prontas} das ${itens.length} comparações já existem. ` : ''}Para pedir comparações novas, entre com o seu e-mail na Minha área. As comparações prontas continuam abertas a todos.`, 401);
     const livre_ = isento(u) ? { k: null, livre: true } : await cotaLivre(u, env);

@@ -557,7 +557,8 @@ $('r-busca').addEventListener('click', async e => {
   if (e.target.id !== 'ir') return;
   const a = document.querySelector('input[name=va]:checked'), bs = marcadasB().filter(c => !a || c.value !== a.value);
   if (!a || !bs.length) { msg('Escolha uma versão A e ao menos uma versão B diferente dela.', true); return; }
-  if (bs.length > MAX_LOTE) { msg(`Escolha no máximo ${MAX_LOTE} versões B por vez.`, true); return; }
+  let isentoLote = false; try { isentoLote = !!(JSON.parse(localStorage.getItem('ext-sessao')) || {}).isento; } catch (_) {}
+  if (!isentoLote && bs.length > MAX_LOTE) { msg(`Escolha no máximo ${MAX_LOTE} versões B por vez.`, true); return; }
   const A = atual.lista[+a.value];
   const ladoB = B => ({ ref: B.ref, nome: B.nome, data: B.data, ...(B.grupo === 'Emendas' ? { emenda: true } : {}) });
   if (bs.length > 1) { await pedirLote({ a: { ref: A.ref, nome: A.nome, data: A.data }, bs: bs.map(c => ladoB(atual.lista[+c.value])), proposicao: atual.proposicao,
