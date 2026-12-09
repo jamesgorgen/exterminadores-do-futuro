@@ -5,10 +5,8 @@
 name: Dossiês estaduais em PDF
 
 on:
-  schedule:
-    # Dia 1 e, de reserva, dias 2 e 3: o GitHub às vezes descarta execuções agendadas (em 1/12/2026 não rodou).
-    # Nas reservas, o robô para logo no início se os PDFs do mês já saíram.
-    - cron: '31 12 1,2,3 * *'
+  # Horário fixo: quem dispara é o Worker do comparador (ROTINAS em cloudflare/comparador/worker.js), porque o
+  # agendamento do GitHub atrasava horas. Para voltar ao agendamento do GitHub, recoloque aqui o bloco schedule.
   workflow_dispatch:
 
 permissions:

@@ -4,8 +4,8 @@
 name: Posições pelas votações
 
 on:
-  schedule:
-    - cron: '47 8 * * 1'
+  # Horário fixo: quem dispara é o Worker do comparador (ROTINAS em cloudflare/comparador/worker.js), porque o
+  # agendamento do GitHub atrasava horas. Para voltar ao agendamento do GitHub, recoloque aqui o bloco schedule.
   workflow_dispatch:
 
 permissions:

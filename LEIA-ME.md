@@ -199,9 +199,22 @@ A ficha do parlamentar mostra as frentes que o deputado **coordena**, a partir d
 ## Legislaturas (2/12/2026)
 `legislaturas.json` (raiz) lista as legislaturas com início e fim; a atual é a que contém a data de hoje (58ª a partir de 1/2/2027). Os robôs em Python leem por `robo/legislatura.py`; a variável de ambiente `LEGISLATURA` força um número para ensaios. Frentes parlamentares: enquanto a legislatura nova tiver menos frentes registradas que `minimo_frentes`, valem as da anterior. O robô de coleta (`robo/coletar.mjs`) calcula os números derivados só com a legislatura atual (as listas de projetos seguem com tudo); `SO_DERIVADOS=1` refaz só esses arquivos a partir de `dados/`, sem coleta nem IA, e `LEGISLATURA=<n>` força a legislatura (ensaios). No site, `legislatura.js` dá a função `LEG.dados(nome)`, que lê de `dados/` ou, com `?leg=<n>` no endereço, da cópia congelada em `dados/leg<n>/`; o seletor aparece quando alguma entrada de `legislaturas.json` tem `"arquivo"`. O plano completo da virada está no PASSAGEM.md.
 
-## Atualização diária em horário fixo (9/12/2026)
+## Rotinas em horário fixo (9/12/2026)
 
-O agendamento do GitHub atrasava horas a atualização diária (marcada para 6h17, rodava entre 8h e 19h). Agora quem a dispara é a tarefa agendada do Worker do comparador (`atualizacaoDiaria` em `cloudflare/comparador/worker.js`), às 6h17 de Brasília, pelo mesmo token que aciona o robô do comparador (`GH_TOKEN`, permissão "Actions: Read and write"). Às 9h17 e às 12h17 o Worker confere se a execução do dia saiu (na fila, rodando ou concluída com sucesso; as disparadas por mudança em `correcoes.json` não contam) e, se não saiu ou falhou, dispara de novo. Último disparo em `/api/agenda/status`. O agendamento do GitHub ficou como reserva (15h17, na prática mais tarde): o job `conferir` encerra a execução se a do dia já terminou com sucesso. Os outros workflows (situações, bancadas, relatorias) continuam no agendamento do GitHub.
+O agendamento do GitHub atrasava horas as rotinas (a atualização das 6h17 rodava entre 8h e 19h). Agora quem dispara as rotinas sem IA é a tarefa agendada do Worker do comparador (`ROTINAS` e `rotinasFixas` em `cloudflare/comparador/worker.js`, no minuto 17 de cada hora), pelo mesmo token que aciona o robô do comparador (`GH_TOKEN`, permissão "Actions: Read and write"). Na primeira hora da lista, o Worker dispara; nas seguintes, confere se a execução do período saiu (na fila, rodando ou concluída com sucesso; as disparadas por push não contam) e, se não saiu ou falhou, dispara de novo. Últimos disparos em `/api/agenda/status`.
+
+| Rotina | Quando (Brasília) | Novas tentativas |
+|---|---|---|
+| Posições (modelo de votos) | segunda, 5h17 | 8h17 |
+| Atualizar dados | todo dia, 6h17 | 9h17, 12h17 |
+| Bancadas | todo dia, 7h17 | 10h17, 13h17 |
+| Relatorias da Câmara | todo dia, 8h17 | 11h17, 14h17 |
+| Situações das proposições | todo dia, 9h17 | 12h17, 15h17 |
+| Emendas parlamentares | segunda, 10h17 | 13h17 |
+| Dossiês estaduais em PDF | dia 1, 9h17 (dias 2 e 3 de reserva, só se o do mês não saiu) | 12h17, 15h17 |
+| Espelho no R2 | dias 18 e 28, 4h17 | 7h17 |
+
+Esses workflows não têm mais o bloco `schedule` (para voltar ao agendamento do GitHub, basta recolocá-lo). A exceção é "Atualizar dados", que manteve um agendamento de reserva (15h17, na prática mais tarde) com o job `conferir`, que encerra a execução se a do dia já terminou com sucesso. Biografias usa a IA e continua no agendamento do GitHub (segunda, 9h13).
 
 ## Comparador de textos
 

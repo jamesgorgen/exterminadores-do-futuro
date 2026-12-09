@@ -6,8 +6,8 @@
 name: Bancadas
 
 on:
-  schedule:
-    - cron: '37 9 * * *'
+  # Horário fixo: quem dispara é o Worker do comparador (ROTINAS em cloudflare/comparador/worker.js), porque o
+  # agendamento do GitHub atrasava horas. Para voltar ao agendamento do GitHub, recoloque aqui o bloco schedule.
   push:
     branches: [main]
     paths: ['bancadas-regras.json', 'robo/bancadas.py']

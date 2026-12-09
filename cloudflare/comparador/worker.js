@@ -262,26 +262,47 @@ async function acionarRobo(env) {
   } catch (e) { console.log('acionar o robô falhou:', String(e).slice(0, 200)); }
 }
 
-// ---------------------------------------------------------------- atualização diária em horário fixo
+// ---------------------------------------------------------------- rotinas do GitHub em horário fixo
 // O agendamento do GitHub atrasa horas (a atualização das 6h17 rodava entre 8h e 19h). A tarefa agendada do Worker
-// (minuto 17 de cada hora) dispara o workflow "Atualizar dados" às 6h17 de Brasília; às 9h17 e às 12h17 confere se a
-// execução do dia saiu (na fila, rodando ou concluída com sucesso) e, se não saiu, dispara de novo.
-const HORAS_ATUALIZAR = [9, 12, 15];   // UTC: 6h17, 9h17 e 12h17 de Brasília
-const GH = 'https://api.github.com/repos/jamesgorgen/exterminadores-do-futuro/actions/workflows/atualizar.yml';
+// (minuto 17 de cada hora) dispara os workflows sem IA no horário marcado e, nas horas seguintes da lista, confere se a
+// execução saiu (na fila, rodando ou concluída com sucesso desde o início do período) e, se não saiu ou falhou,
+// dispara de novo. Horas em UTC (Brasília = UTC-3). Execuções disparadas por push não contam.
+// Biografias (usa a IA) continua no agendamento do GitHub.
+const ROTINAS = [
+  { wf: 'posicoes.yml', nome: 'Posições (modelo de votos)', horas: [8, 11], semana: 1 },          // segunda, 5h17
+  { wf: 'atualizar.yml', nome: 'Atualizar dados', horas: [9, 12, 15] },                            // 6h17
+  { wf: 'bancadas.yml', nome: 'Bancadas', horas: [10, 13, 16] },                                    // 7h17, depois da atualização
+  { wf: 'relatorias-camara.yml', nome: 'Relatorias da Câmara', horas: [11, 14, 17] },               // 8h17
+  { wf: 'situacoes.yml', nome: 'Situações das proposições', horas: [12, 15, 18] },                 // 9h17
+  { wf: 'emendas.yml', nome: 'Emendas parlamentares', horas: [13, 16], semana: 1 },                 // segunda, 10h17
+  { wf: 'dossies.yml', nome: 'Dossiês estaduais em PDF', horas: [12, 15, 18], dias: [1, 2, 3], mes: true }, // dia 1 (2 e 3 de reserva)
+  { wf: 'espelho-r2.yml', nome: 'Espelho no R2', horas: [7, 10], dias: [18, 28] },                  // 4h17
+];
+const GH_WF = 'https://api.github.com/repos/jamesgorgen/exterminadores-do-futuro/actions/workflows/';
 const ghCab = env => ({ authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'comparador-exterminadores', 'content-type': 'application/json' });
-async function atualizacaoDiaria(env, quando) {
-  if (!env.GH_TOKEN || !HORAS_ATUALIZAR.includes(new Date(quando).getUTCHours())) return null;
-  // início do dia em Brasília (3h UTC)
-  const dia = new Date(quando - 3 * 3600e3).toISOString().slice(0, 10);
-  const r = await fetch(`${GH}/runs?per_page=20&created=%3E%3D${dia}T03:00:00Z`, { headers: ghCab(env) });
-  if (!r.ok) { console.log('atualização diária: consulta falhou', r.status); return { erro: r.status }; }
-  const runs = ((await r.json()).workflow_runs || []).filter(x => x.event !== 'push');
-  if (runs.some(x => x.status !== 'completed' || x.conclusion === 'success')) return { ja: true };
-  const d = await fetch(`${GH}/dispatches`, { method: 'POST', headers: ghCab(env), body: JSON.stringify({ ref: 'main' }) });
-  const res = { disparado: d.ok, status: d.status, em: new Date(quando).toISOString() };
-  await gravarJ(env, 'agenda/atualizar.json', res);
-  console.log('atualização diária:', JSON.stringify(res));
-  return res;
+async function rotinasFixas(env, quando) {
+  if (!env.GH_TOKEN) return;
+  const utc = new Date(quando), br = new Date(quando - 3 * 3600e3);
+  const hoje = br.toISOString().slice(0, 10);
+  const estado = (await lerJ(env, 'agenda/rotinas.json')) || {};
+  let mudou = false;
+  for (const r of ROTINAS) {
+    if (!r.horas.includes(utc.getUTCHours())) continue;
+    if (r.semana !== undefined && br.getUTCDay() !== r.semana) continue;
+    if (r.dias && !r.dias.includes(br.getUTCDate())) continue;
+    // início do período em Brasília: o dia, ou o dia 1 do mês nas rotinas mensais (as reservas não repetem o que já saiu)
+    const desde = (r.mes ? hoje.slice(0, 8) + '01' : hoje) + 'T03:00:00Z';
+    try {
+      const q = await fetch(`${GH_WF}${r.wf}/runs?per_page=20&created=%3E%3D${desde}`, { headers: ghCab(env) });
+      if (!q.ok) { console.log('rotina', r.wf, 'consulta falhou', q.status); continue; }
+      const runs = ((await q.json()).workflow_runs || []).filter(x => x.event !== 'push');
+      if (runs.some(x => x.status !== 'completed' || x.conclusion === 'success')) continue;
+      const d = await fetch(`${GH_WF}${r.wf}/dispatches`, { method: 'POST', headers: ghCab(env), body: JSON.stringify({ ref: 'main' }) });
+      estado[r.wf] = { nome: r.nome, disparado: d.ok, status: d.status, em: utc.toISOString() }; mudou = true;
+      console.log('rotina', r.wf, JSON.stringify(estado[r.wf]));
+    } catch (e) { console.log('rotina', r.wf, String(e).slice(0, 200)); }
+  }
+  if (mudou) await gravarJ(env, 'agenda/rotinas.json', estado);
 }
 
 // ---------------------------------------------------------------- lotes (uma versão A, várias versões B)
@@ -407,7 +428,7 @@ const vigia = criarVigia({ lerJ, gravarJ, tokenSaida: acomp.tokenSaida });
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
-      try { await atualizacaoDiaria(env, event.scheduledTime); } catch (e) { console.log('atualização diária falhou:', String(e).slice(0, 200)); }
+      try { await rotinasFixas(env, event.scheduledTime); } catch (e) { console.log('rotinas falharam:', String(e).slice(0, 200)); }
       try { await acomp.rodar(env, event.scheduledTime); } catch (e) { console.log('acompanhamento falhou:', String(e).slice(0, 200)); }
       try { await vigia.rodar(env, event.scheduledTime); } catch (e) { console.log('textos novos falhou:', String(e).slice(0, 200)); }
     })());
@@ -453,7 +474,7 @@ export default {
       if (req.method === 'POST' && url.pathname === '/api/acomp/deixar') return acomp.deixar(req, env);
       if (req.method === 'POST' && url.pathname === '/api/acomp/email') return acomp.preferenciaEmail(req, env);
       if (req.method === 'GET' && url.pathname === '/api/acomp/sair-email') return acomp.sairEmail(req, env, url);
-      if (req.method === 'GET' && url.pathname === '/api/agenda/status') { const o = await env.R2.get('agenda/atualizar.json'); return json(req, o ? await o.json() : { em: null }); }
+      if (req.method === 'GET' && url.pathname === '/api/agenda/status') { const o = await env.R2.get('agenda/rotinas.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'GET' && url.pathname === '/api/vigia/status') { const o = await env.R2.get('comparador/vigia/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'GET' && url.pathname === '/api/acomp/status') { const o = await env.R2.get('acomp/ultima-execucao.json'); return json(req, o ? await o.json() : { em: null }); }
       if (req.method === 'POST' && url.pathname === '/api/conta/link') return pedirLink(req, env);
