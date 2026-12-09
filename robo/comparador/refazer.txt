@@ -1,0 +1,7 @@
+# Comparações que falharam e devem voltar à fila (um identificador de 16 caracteres por linha, o ?c= do endereço).
+# O robô refaz cada uma uma vez só, e só se ela estiver com erro.
+# 9/12/2026: emendas do PL 6155/2026 que falharam antes das correções do modo emenda
+1526f70c982da639  # EMP 1 (suprime o art. 17)
+ab6df989b85f532f  # EMP 2 (suprime o Capítulo I)
+8fb2112d985ac9b6  # EMP 4 (acrescenta artigo sem número, "onde couber")
+6d3e2822a4d8cb4c  # EMP 7 (suprime o art. 17)
