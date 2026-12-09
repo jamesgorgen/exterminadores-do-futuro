@@ -43,7 +43,22 @@ const dataBr = s => { const m = String(s || '').match(/(\d{4})-(\d{2})-(\d{2})/)
 export function criarSeguir({ lerJ, gravarJ, sha256, limpa, agoraIso, acionarRobo, roboRodando, situacaoPar, totalMes, prefixoMes, isentoId, vigia }) {
   const marcarFila = (env, id) => env.R2.put(FA + id, agoraIso());
 
+  // Uma vez só: marca os pedidos que já estavam na fila antes de as marcas existirem.
+  async function indexarFila(env) {
+    if (await env.R2.head(P + 'fila-indexada')) return;
+    let cursor;
+    do {
+      const l = await env.R2.list({ prefix: P + 'pedidos/', cursor }); cursor = l.truncated ? l.cursor : undefined;
+      for (const o of l.objects) {
+        const p = await lerJ(env, o.key);
+        if (p && p.id && (p.estado === 'fila' || p.estado === 'processando')) await env.R2.put(FA + p.id, p.criado || agoraIso());
+      }
+    } while (cursor);
+    await env.R2.put(P + 'fila-indexada', agoraIso());
+  }
+
   async function conferirFila(env, quando = Date.now()) {
+    await indexarFila(env);
     let parados = 0, abertos = 0, cursor;
     do {
       const l = await env.R2.list({ prefix: FA, cursor }); cursor = l.truncated ? l.cursor : undefined;
