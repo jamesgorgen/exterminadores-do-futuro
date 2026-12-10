@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T18:25:41.060Z",
+ "gerado": "2026-12-10T09:18:17.657Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -7,16 +7,16 @@
   "fim": "2027-01-31"
  },
  "totais": {
-  "proposicoes": 29711,
+  "proposicoes": 29714,
   "direita": 2741,
   "extrema": 1835,
-  "votacoes": 2516,
-  "disputadas": 1206,
-  "vitorias": 515,
+  "votacoes": 2517,
+  "disputadas": 1207,
+  "vitorias": 516,
   "derrotas": 124,
-  "dispE": 1196,
+  "dispE": 1197,
   "vitoriasE": 364,
-  "derrotasE": 629,
+  "derrotasE": 630,
   "dispD": 455,
   "vitoriasD": 349,
   "derrotasD": 29,
@@ -135,9 +135,9 @@
    "prop": 96,
    "extrema": 80,
    "prop30": 2,
-   "vot": 16,
+   "vot": 17,
    "vitorias": 8,
-   "derrotas": 8
+   "derrotas": 9
   },
   "igualdade": {
    "prop": 41,
@@ -577,10 +577,10 @@
  },
  "blocos": {
   "T": {
-   "prop": 27271,
+   "prop": 27274,
    "pauta": 2741,
    "pautaExtrema": 1835,
-   "vot": 1634,
+   "vot": 1635,
    "comSit": 27212,
    "aprovada": 1244,
    "lei": 385,
@@ -608,11 +608,11 @@
    },
    "grupos": {
     "extrema": {
-     "prop": 6510,
+     "prop": 6511,
      "pauta": 1509,
      "membros": 158,
      "emExercicio": 124,
-     "vot": 1601,
+     "vot": 1602,
      "venceu": 860,
      "comSit": 6499,
      "aprovada": 191,
@@ -620,12 +620,12 @@
      "arquivada": 517
     },
     "direita": {
-     "prop": 9041,
+     "prop": 9042,
      "pauta": 759,
      "membros": 282,
      "emExercicio": 217,
-     "vot": 1592,
-     "venceu": 1510,
+     "vot": 1593,
+     "venceu": 1511,
      "comSit": 9020,
      "aprovada": 347,
      "lei": 78,
@@ -636,20 +636,20 @@
      "pauta": 254,
      "membros": 138,
      "emExercicio": 109,
-     "vot": 1524,
-     "venceu": 1393,
+     "vot": 1525,
+     "venceu": 1394,
      "comSit": 5381,
      "aprovada": 227,
      "lei": 70,
      "arquivada": 311
     },
     "esquerda": {
-     "prop": 5880,
+     "prop": 5881,
      "pauta": 194,
      "membros": 172,
      "emExercicio": 142,
-     "vot": 1610,
-     "venceu": 1218,
+     "vot": 1611,
+     "venceu": 1219,
      "comSit": 5866,
      "aprovada": 306,
      "lei": 80,
@@ -762,11 +762,11 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1362,
+     "n": 1363,
      "ap": 59,
      "g": {
       "direita": [
-       550,
+       551,
        21,
        38
       ],
@@ -814,7 +814,7 @@
      }
     },
     "fiscal-orcamento": {
-     "n": 1283,
+     "n": 1284,
      "ap": 37,
      "g": {
       "direita": [
@@ -828,7 +828,7 @@
        14
       ],
       "extrema": [
-       352,
+       353,
        6,
        50
       ],
@@ -918,7 +918,7 @@
      }
     },
     "ia-dados": {
-     "n": 301,
+     "n": 302,
      "ap": 7,
      "g": {
       "centro": [
@@ -932,7 +932,7 @@
        2
       ],
       "esquerda": [
-       98,
+       99,
        2,
        1
       ],
@@ -2036,11 +2036,11 @@
      }
     },
     "monetaria-cambio": {
-     "n": 393,
+     "n": 394,
      "ap": 11,
      "g": {
       "extrema": [
-       118,
+       119,
        1,
        13
       ],
@@ -2062,11 +2062,11 @@
      }
     },
     "plataformas-regulacao": {
-     "n": 801,
+     "n": 802,
      "ap": 8,
      "g": {
       "esquerda": [
-       233,
+       234,
        2,
        5
       ],
@@ -2270,7 +2270,7 @@
      }
     },
     "igualdade-racial": {
-     "n": 236,
+     "n": 237,
      "ap": 9,
      "g": {
       "direita": [
@@ -2279,7 +2279,7 @@
        4
       ],
       "esquerda": [
-       101,
+       102,
        5,
        0
       ],
@@ -2584,10 +2584,10 @@
    }
   },
   "C": {
-   "prop": 24017,
+   "prop": 24020,
    "pauta": 2349,
    "pautaExtrema": 1565,
-   "vot": 1433,
+   "vot": 1434,
    "comSit": 23984,
    "aprovada": 884,
    "lei": 306,
@@ -2615,11 +2615,11 @@
    },
    "grupos": {
     "extrema": {
-     "prop": 5830,
+     "prop": 5831,
      "pauta": 1358,
      "membros": 137,
      "emExercicio": 108,
-     "vot": 1400,
+     "vot": 1401,
      "venceu": 719,
      "comSit": 5823,
      "aprovada": 126,
@@ -2627,12 +2627,12 @@
      "arquivada": 481
     },
     "direita": {
-     "prop": 7783,
+     "prop": 7784,
      "pauta": 616,
      "membros": 238,
      "emExercicio": 183,
-     "vot": 1391,
-     "venceu": 1320,
+     "vot": 1392,
+     "venceu": 1321,
      "comSit": 7770,
      "aprovada": 215,
      "lei": 47,
@@ -2643,20 +2643,20 @@
      "pauta": 223,
      "membros": 122,
      "emExercicio": 96,
-     "vot": 1325,
-     "venceu": 1202,
+     "vot": 1326,
+     "venceu": 1203,
      "comSit": 4932,
      "aprovada": 181,
      "lei": 60,
      "arquivada": 301
     },
     "esquerda": {
-     "prop": 5153,
+     "prop": 5154,
      "pauta": 142,
      "membros": 148,
      "emExercicio": 125,
-     "vot": 1411,
-     "venceu": 1048,
+     "vot": 1412,
+     "venceu": 1049,
      "comSit": 5152,
      "aprovada": 210,
      "lei": 57,
@@ -2769,11 +2769,11 @@
      }
     },
     "mobilidade-transporte": {
-     "n": 1234,
+     "n": 1235,
      "ap": 39,
      "g": {
       "direita": [
-       480,
+       481,
        10,
        35
       ],
@@ -2821,7 +2821,7 @@
      }
     },
     "fiscal-orcamento": {
-     "n": 1105,
+     "n": 1106,
      "ap": 29,
      "g": {
       "direita": [
@@ -2835,7 +2835,7 @@
        13
       ],
       "extrema": [
-       323,
+       324,
        4,
        46
       ],
@@ -2925,7 +2925,7 @@
      }
     },
     "ia-dados": {
-     "n": 271,
+     "n": 272,
      "ap": 5,
      "g": {
       "centro": [
@@ -2939,7 +2939,7 @@
        2
       ],
       "esquerda": [
-       90,
+       91,
        1,
        1
       ],
@@ -3913,11 +3913,11 @@
      }
     },
     "monetaria-cambio": {
-     "n": 328,
+     "n": 329,
      "ap": 9,
      "g": {
       "extrema": [
-       102,
+       103,
        1,
        13
       ],
@@ -4017,11 +4017,11 @@
      }
     },
     "plataformas-regulacao": {
-     "n": 727,
+     "n": 728,
      "ap": 7,
      "g": {
       "esquerda": [
-       201,
+       202,
        2,
        4
       ],
@@ -4173,7 +4173,7 @@
      }
     },
     "igualdade-racial": {
-     "n": 208,
+     "n": 209,
      "ap": 5,
      "g": {
       "direita": [
@@ -4182,7 +4182,7 @@
        3
       ],
       "esquerda": [
-       90,
+       91,
        4,
        0
       ],
@@ -7063,8 +7063,8 @@
   },
   "votos": {
    "C": {
-    "n": 1000,
-    "venceu": 780,
+    "n": 1001,
+    "venceu": 781,
     "anos": {
      "2023": [
       290,
@@ -7079,8 +7079,8 @@
       236
      ],
      "2026": [
-      121,
-      100
+      122,
+      101
      ]
     }
    },
@@ -7109,8 +7109,8 @@
   },
   "contraE": {
    "C": {
-    "n": 668,
-    "venceu": 454,
+    "n": 669,
+    "venceu": 455,
     "anos": {
      "2023": [
       178,
@@ -7125,8 +7125,8 @@
       153
      ],
      "2026": [
-      80,
-      59
+      81,
+      60
      ]
     }
    },
@@ -7156,8 +7156,8 @@
   "blocos": {
    "C": {
     "soE": {
-     "n": 394,
-     "venceu": 391
+     "n": 395,
+     "venceu": 392
     },
     "juntos": {
      "n": 216,
@@ -7359,8 +7359,8 @@
      "comissoes": 63
     },
     "2026": {
-     "total": 164,
-     "formal": 121,
+     "total": 165,
+     "formal": 122,
      "liberou": 1,
      "lider": 20,
      "sem": 6,
@@ -7407,9 +7407,9 @@
     "id": "C:1228863-259",
     "k": "C",
     "d": "2026-12-08",
-    "mat": "REQ 3/2026",
+    "mat": "REQ 1/2026",
     "desc": "Aprovado o Parecer ressalvado o Destaque com o seguinte Resultado: 22 votos 'Sim', 7 votos 'Não'. Quórum de votação: 29 votos., apresentaram votos em separado as Deputadas Juliana Cardoso e Talíria Petrone.",
-    "me": "Requer a realização de audiência pública, com o convite à Ministra dos Direitos Humanos e da Cidadania, Janine Mello dos Santos, para debater os impactos da Proposta de Emenda à Constituição nº 32, de 2015, e das proposi",
+    "me": "Requer a realização de Audiência Pública no âmbito da Comissão Especial sobre a redução da maioridade penal (PEC 32/2015) para debater a idade penal como cláusula pétrea e o controle de constitucionalidade da redução fre",
     "pl": false,
     "o": "PEC03215",
     "gv": "N",
@@ -7640,7 +7640,7 @@
   }
  },
  "recentes": {
-  "proposicoes": 18,
-  "votacoes": 34
+  "proposicoes": 16,
+  "votacoes": 20
  }
 }
