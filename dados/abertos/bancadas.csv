@@ -308,6 +308,7 @@ C198197,Greyce Elias,Câmara,PL,MG,Direita,agro,Agronegócio,aliado,conferido pe
 C198197,Greyce Elias,Câmara,PL,MG,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C198783,Emanuel Pinheiro Neto,Câmara,PSD,MT,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C204351,Dr. Luiz Ovando,Câmara,PP,MS,Direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
+C204351,Dr. Luiz Ovando,Câmara,PP,MS,Direita,seguranca,Segurança e armas,aliado,regra automática,não
 C204351,Dr. Luiz Ovando,Câmara,PP,MS,Direita,saude,Saúde privada,aliado,regra automática,não
 C204351,Dr. Luiz Ovando,Câmara,PP,MS,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C204355,Da Vitoria,Câmara,PP,ES,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
@@ -623,7 +624,6 @@ C220539,Defensor Stélio Dener,Câmara,UNIÃO,RR,Centro-direita,seguranca,Segura
 C220539,Defensor Stélio Dener,Câmara,UNIÃO,RR,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C220540,Duda Ramos,Câmara,PODE,RR,Direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C220540,Duda Ramos,Câmara,PODE,RR,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
-C220540,Duda Ramos,Câmara,PODE,RR,Direita,financeiro,Setor financeiro,aliado,regra automática,não
 C220540,Duda Ramos,Câmara,PODE,RR,Direita,saude,Saúde privada,aliado,regra automática,não
 C220540,Duda Ramos,Câmara,PODE,RR,Direita,bets,Bets e apostas,aliado,regra automática,não
 C220542,Alexandre Guimarães,Câmara,MDB,TO,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
@@ -1139,6 +1139,7 @@ S35,Jader Barbalho,Senado,MDB,PA,Centro-direita,agro,Agronegócio,núcleo,confer
 S35,Jader Barbalho,Senado,MDB,PA,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
 S35,Jader Barbalho,Senado,MDB,PA,Centro-direita,educacao,Educação privada,aliado,conferido pela equipe,não
 S3777,Eduardo Gomes,Senado,PL,TO,Extrema-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+S3777,Eduardo Gomes,Senado,PL,TO,Extrema-direita,midia,Mídia,aliado,regra automática,não
 S3777,Eduardo Gomes,Senado,PL,TO,Extrema-direita,saude,Saúde privada,aliado,conferido pela equipe,não
 S3777,Eduardo Gomes,Senado,PL,TO,Extrema-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 S3806,Zequinha Marinho,Senado,PODE,PA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
@@ -1251,7 +1252,10 @@ S5973,Cid Gomes,Senado,PSB,CE,Esquerda,agro,Agronegócio,aliado,conferido pela e
 S5973,Cid Gomes,Senado,PSB,CE,Esquerda,midia,Mídia,núcleo,conferido pela equipe,não
 S5973,Cid Gomes,Senado,PSB,CE,Esquerda,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 S5973,Cid Gomes,Senado,PSB,CE,Esquerda,educacao,Educação privada,aliado,conferido pela equipe,não
-S5974,Sargento Reginauro,Senado,PSDB,CE,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
+S5976,Eduardo Girão,Senado,NOVO,CE,Extrema-direita,agro,Agronegócio,aliado,regra automática,não
+S5976,Eduardo Girão,Senado,NOVO,CE,Extrema-direita,seguranca,Segurança e armas,aliado,regra automática,não
+S5976,Eduardo Girão,Senado,NOVO,CE,Extrema-direita,saude,Saúde privada,aliado,regra automática,não
+S5976,Eduardo Girão,Senado,NOVO,CE,Extrema-direita,bets,Bets e apostas,aliado,regra automática,não
 S5977,Leany Lemos,Senado,PSB,DF,Esquerda,educacao,Educação privada,núcleo,conferido pela equipe,não
 S5982,Alessandro Vieira,Senado,MDB,SE,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
 S5982,Alessandro Vieira,Senado,MDB,SE,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
