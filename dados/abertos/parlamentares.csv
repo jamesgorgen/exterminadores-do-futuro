@@ -1,6 +1,6 @@
 ﻿id,nome,casa,partido,uf,em_exercicio,grupo,grupo_pelo_partido,grupo_definido_por,posicao_na_escala,indice_extrema_direita,indice_direita,votacoes_disputadas_extrema,votacoes_disputadas_direita,selo_alinhamento,projetos_apresentados,projetos_pauta_direita,projetos_extrema_direita
 C100689,Hildo do Candango,Câmara,REPUBLICANOS,GO,não,Direita,Direita,votos,0.09,20,,55,6,,9,0,0
-C101309,Davidson Magalhães,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
+C101309,Davidson Magalhães,Câmara,,,não,Sem partido,,partido,,,,0,0,,2,0,0
 C103758,Luciano Azevedo,Câmara,PSD,RS,não,Direita,Direita,votos,0,28.9,78.7,197,47,,20,3,1
 C104552,Socorro Neri,Câmara,PP,AC,sim,Centro-direita,Direita,votos,-0.14,21.5,50,606,144,,96,5,1
 C107283,Gleisi Hoffmann,Câmara,PT,PR,sim,Esquerda,Esquerda,votos,-0.68,1.1,1.4,280,72,,39,1,1
@@ -23,7 +23,7 @@ C136811,Afonso Hamm,Câmara,PP,RS,sim,Direita,Direita,votos,0.37,72.9,98.8,584,1
 C137070,Vicentinho Júnior,Câmara,PSDB,TO,sim,Direita,Centro-direita,votos,0.11,37.2,97.5,545,161,,67,13,9
 C138286,Luciano Alves,Câmara,PSD,PR,não,Direita,Direita,votos,0.04,31.4,86.7,462,120,,30,2,2
 C139285,Lídice da Mata,Câmara,PSB,BA,sim,Esquerda,Esquerda,votos,-0.59,3.2,7.2,682,222,,81,1,1
-C141335,Beto Faro,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
+C141335,Beto Faro,Câmara,,,não,Sem partido,,partido,,,,0,0,,2,0,0
 C141391,Arnaldo Jardim,Câmara,CIDADANIA,SP,sim,Direita,Centro-direita,votos,0.12,36.5,90.4,509,136,,34,7,6
 C141398,Carlos Zarattini,Câmara,PT,SP,sim,Esquerda,Esquerda,votos,-0.83,0.7,1,675,193,,54,0,0
 C141408,Cleber Verde,Câmara,MDB,MA,sim,Centro-direita,Centro-direita,votos,-0.04,28.3,87.2,668,196,vota com a direita,74,8,6
@@ -48,7 +48,7 @@ C141516,Paulo Abi-Ackel,Câmara,PSDB,MG,sim,Direita,Centro-direita,votos,0.07,35
 C141518,Paulinho da Força,Câmara,SOLIDARIEDADE,SP,sim,Direita,Centro-direita,votos,0.11,42.3,92,281,87,,21,5,2
 C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,sim,Direita,Direita,votos,0.01,30.6,93,612,172,,20,1,0
 C141533,Rodrigo Rollemberg,Câmara,PSB,DF,sim,Esquerda,Esquerda,votos,-0.37,7.9,17.9,240,78,,37,0,0
-C141536,Rômulo Gouveia,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
+C141536,Rômulo Gouveia,Câmara,,,não,Sem partido,,partido,,,,0,0,,2,0,0
 C141555,Vinicius Carvalho,Câmara,PL,SP,sim,Direita,Extrema-direita,votos,0.21,42.8,94.6,491,148,,55,8,6
 C143084,Tiago Dimas,Câmara,PODE,TO,sim,Direita,Direita,votos,0,36.2,90.5,235,84,,6,1,1
 C143632,Domingos Neto,Câmara,PSD,CE,sim,Centro-direita,Direita,votos,-0.17,24.3,74.4,412,125,vota próximo da direita,86,14,11
@@ -100,7 +100,7 @@ C160635,Ruy Carneiro,Câmara,PODE,PB,sim,Centro-direita,Direita,votos,-0.18,16,4
 C160640,Eros Biondini,Câmara,PL,MG,sim,Extrema-direita,Extrema-direita,votos,0.87,98,97.4,649,189,,80,28,20
 C160641,Professora Marcivania,Câmara,PCdoB,AP,sim,Esquerda,Esquerda,votos,-0.5,3.5,10.8,254,83,,23,1,1
 C160642,Pastor Eurico,Câmara,PSDB,PE,sim,Extrema-direita,Centro-direita,votos,0.71,95.7,97.7,674,219,,64,21,20
-C160655,Ricardo Izar,Câmara,,,não,Sem partido,,partido,,,,0,0,,1,0,0
+C160655,Ricardo Izar,Câmara,,,não,Sem partido,,partido,,,,0,0,,2,0,0
 C160665,Augusto Coutinho,Câmara,REPUBLICANOS,PE,sim,Centro-direita,Direita,votos,-0.06,26.9,88.2,650,178,vota com a direita,50,5,2
 C160666,Félix Mendonça Júnior,Câmara,PDT,BA,sim,Esquerda,Esquerda,votos,-0.17,23.8,69.5,688,210,vota próximo da direita,70,4,2
 C160673,Giovani Cherini,Câmara,PL,RS,sim,Extrema-direita,Extrema-direita,votos,0.87,96.9,97.4,655,195,,91,18,17
