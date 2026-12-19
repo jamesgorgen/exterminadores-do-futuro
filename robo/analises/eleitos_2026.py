@@ -67,7 +67,7 @@ with zipfile.ZipFile(z) as zf:
 # UF sem resultado nenhum na cópia do R2 (em dezembro, o Amapá veio todo #NULO): completa pela votação por município e
 # zona do TSE, baixada direto do CDN, que traz a situação de cada candidato no turno.
 TSE = 'https://cdn.tse.jus.br/estatistica/sead/odsele'
-sem_res = sorted({r['SG_UF'] for c, r in linhas if c in ('deputado', 'senador')} - {r['SG_UF'] for c, r in linhas if c in ('deputado', 'senador') and eleito(r)})
+sem_res = sorted({r['SG_UF'] for c, r in linhas if c == 'deputado'} - {r['SG_UF'] for c, r in linhas if c == 'deputado' and eleito(r)})
 if sem_res:
     log('UFs sem resultado na consulta de candidatos:', sem_res, '— lendo a votação por zona do TSE')
     import requests

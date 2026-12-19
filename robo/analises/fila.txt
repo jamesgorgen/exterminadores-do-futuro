@@ -1,2 +1,2 @@
 eleitos_2026.py
-# 19/12 votação por zona
+# 19/12 votação por zona 2
