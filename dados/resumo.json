@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-18T09:18:18.791Z",
+ "gerado": "2026-12-19T09:18:24.418Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -46,7 +46,7 @@
   "punitivismo": {
    "prop": 1324,
    "extrema": 884,
-   "prop30": 23,
+   "prop30": 22,
    "vot": 83,
    "vitorias": 65,
    "derrotas": 5
@@ -54,7 +54,7 @@
   "instituicoes": {
    "prop": 249,
    "extrema": 222,
-   "prop30": 7,
+   "prop30": 6,
    "vot": 45,
    "vitorias": 38,
    "derrotas": 4
@@ -110,7 +110,7 @@
   "trabalho": {
    "prop": 109,
    "extrema": 35,
-   "prop30": 4,
+   "prop30": 3,
    "vot": 38,
    "vitorias": 24,
    "derrotas": 4
@@ -581,14 +581,14 @@
    "pauta": 2753,
    "pautaExtrema": 1840,
    "vot": 1664,
-   "comSit": 27458,
-   "aprovada": 1340,
+   "comSit": 27546,
+   "aprovada": 1342,
    "lei": 394,
-   "arquivada": 1882,
+   "arquivada": 1883,
    "fora": {
     "prop": 376,
     "pauta": 21,
-    "comSit": 374,
+    "comSit": 375,
     "aprovada": 155,
     "lei": 117,
     "arquivada": 24,
@@ -614,10 +614,10 @@
      "emExercicio": 114,
      "vot": 1626,
      "venceu": 861,
-     "comSit": 6241,
-     "aprovada": 192,
+     "comSit": 6246,
+     "aprovada": 193,
      "lei": 34,
-     "arquivada": 508
+     "arquivada": 509
     },
     "direita": {
      "prop": 6273,
@@ -626,8 +626,8 @@
      "emExercicio": 134,
      "vot": 1601,
      "venceu": 1362,
-     "comSit": 6264,
-     "aprovada": 280,
+     "comSit": 6267,
+     "aprovada": 279,
      "lei": 61,
      "arquivada": 384
     },
@@ -638,8 +638,8 @@
      "emExercicio": 203,
      "vot": 1591,
      "venceu": 1520,
-     "comSit": 8530,
-     "aprovada": 337,
+     "comSit": 8594,
+     "aprovada": 338,
      "lei": 90,
      "arquivada": 583
     },
@@ -650,8 +650,8 @@
      "emExercicio": 142,
      "vot": 1638,
      "venceu": 1242,
-     "comSit": 5952,
-     "aprovada": 338,
+     "comSit": 5967,
+     "aprovada": 339,
      "lei": 83,
      "arquivada": 382
     }
@@ -659,11 +659,11 @@
    "temas": {
     "criancas-adolescentes": {
      "n": 1558,
-     "ap": 67,
+     "ap": 68,
      "g": {
       "centro": [
        542,
-       29,
+       30,
        31
       ],
       "extrema": [
@@ -789,16 +789,16 @@
     },
     "penal-prisional": {
      "n": 2083,
-     "ap": 70,
+     "ap": 72,
      "g": {
       "extrema": [
        778,
-       19,
+       20,
        382
       ],
       "centro": [
        447,
-       16,
+       17,
        144
       ],
       "direita": [
@@ -893,11 +893,11 @@
     },
     "violencia-mulher": {
      "n": 1170,
-     "ap": 68,
+     "ap": 69,
      "g": {
       "centro": [
        418,
-       27,
+       28,
        17
       ],
       "extrema": [
@@ -1049,7 +1049,7 @@
     },
     "energia": {
      "n": 622,
-     "ap": 12,
+     "ap": 11,
      "g": {
       "extrema": [
        122,
@@ -1063,7 +1063,7 @@
       ],
       "direita": [
        129,
-       4,
+       3,
        4
       ],
       "esquerda": [
@@ -1413,7 +1413,7 @@
     },
     "florestas-licenciamento": {
      "n": 809,
-     "ap": 22,
+     "ap": 23,
      "g": {
       "centro": [
        194,
@@ -1432,14 +1432,14 @@
       ],
       "esquerda": [
        196,
-       6,
+       7,
        8
       ]
      }
     },
     "amazonia": {
      "n": 286,
-     "ap": 12,
+     "ap": 11,
      "g": {
       "centro": [
        136,
@@ -1453,7 +1453,7 @@
       ],
       "direita": [
        95,
-       6,
+       5,
        2
       ],
       "esquerda": [
@@ -1673,7 +1673,7 @@
     },
     "crime-organizado": {
      "n": 1025,
-     "ap": 34,
+     "ap": 35,
      "g": {
       "centro": [
        169,
@@ -1687,7 +1687,7 @@
       ],
       "extrema": [
        473,
-       12,
+       13,
        228
       ],
       "direita": [
@@ -1777,7 +1777,7 @@
     },
     "profissionais-seguranca": {
      "n": 508,
-     "ap": 13,
+     "ap": 14,
      "g": {
       "direita": [
        130,
@@ -1786,7 +1786,7 @@
       ],
       "centro": [
        85,
-       1,
+       2,
        22
       ],
       "extrema": [
@@ -2588,14 +2588,14 @@
    "pauta": 2359,
    "pautaExtrema": 1569,
    "vot": 1452,
-   "comSit": 24156,
-   "aprovada": 951,
+   "comSit": 24239,
+   "aprovada": 954,
    "lei": 314,
-   "arquivada": 1714,
+   "arquivada": 1715,
    "fora": {
     "prop": 300,
     "pauta": 9,
-    "comSit": 299,
+    "comSit": 300,
     "aprovada": 149,
     "lei": 117,
     "arquivada": 24,
@@ -2621,10 +2621,10 @@
      "emExercicio": 98,
      "vot": 1414,
      "venceu": 713,
-     "comSit": 5560,
-     "aprovada": 124,
+     "comSit": 5564,
+     "aprovada": 125,
      "lei": 23,
-     "arquivada": 472
+     "arquivada": 473
     },
     "direita": {
      "prop": 5006,
@@ -2633,7 +2633,7 @@
      "emExercicio": 100,
      "vot": 1390,
      "venceu": 1162,
-     "comSit": 5004,
+     "comSit": 5006,
      "aprovada": 138,
      "lei": 30,
      "arquivada": 315
@@ -2645,8 +2645,8 @@
      "emExercicio": 190,
      "vot": 1382,
      "venceu": 1319,
-     "comSit": 8076,
-     "aprovada": 289,
+     "comSit": 8140,
+     "aprovada": 290,
      "lei": 80,
      "arquivada": 573
     },
@@ -2657,8 +2657,8 @@
      "emExercicio": 125,
      "vot": 1430,
      "venceu": 1063,
-     "comSit": 5193,
-     "aprovada": 231,
+     "comSit": 5205,
+     "aprovada": 232,
      "lei": 59,
      "arquivada": 330
     }
@@ -2666,11 +2666,11 @@
    "temas": {
     "criancas-adolescentes": {
      "n": 1397,
-     "ap": 48,
+     "ap": 49,
      "g": {
       "centro": [
        521,
-       25,
+       26,
        31
       ],
       "extrema": [
@@ -2796,16 +2796,16 @@
     },
     "penal-prisional": {
      "n": 1766,
-     "ap": 50,
+     "ap": 52,
      "g": {
       "extrema": [
        704,
-       16,
+       17,
        345
       ],
       "centro": [
        405,
-       14,
+       15,
        132
       ],
       "esquerda": [
@@ -2900,11 +2900,11 @@
     },
     "violencia-mulher": {
      "n": 1021,
-     "ap": 52,
+     "ap": 53,
      "g": {
       "centro": [
        404,
-       26,
+       27,
        17
       ],
       "extrema": [
@@ -3394,7 +3394,7 @@
     },
     "florestas-licenciamento": {
      "n": 673,
-     "ap": 11,
+     "ap": 12,
      "g": {
       "centro": [
        179,
@@ -3413,7 +3413,7 @@
       ],
       "esquerda": [
        169,
-       3,
+       4,
        6
       ]
      }
@@ -3654,7 +3654,7 @@
     },
     "crime-organizado": {
      "n": 926,
-     "ap": 26,
+     "ap": 27,
      "g": {
       "centro": [
        148,
@@ -3668,7 +3668,7 @@
       ],
       "extrema": [
        448,
-       11,
+       12,
        212
       ],
       "direita": [
@@ -3836,11 +3836,11 @@
     },
     "profissionais-seguranca": {
      "n": 452,
-     "ap": 9,
+     "ap": 10,
      "g": {
       "centro": [
        76,
-       1,
+       2,
        20
       ],
       "direita": [
@@ -4595,8 +4595,8 @@
    "pauta": 394,
    "pautaExtrema": 271,
    "vot": 212,
-   "comSit": 3302,
-   "aprovada": 389,
+   "comSit": 3307,
+   "aprovada": 388,
    "lei": 80,
    "arquivada": 168,
    "fora": {
@@ -4624,7 +4624,7 @@
      "emExercicio": 16,
      "vot": 212,
      "venceu": 148,
-     "comSit": 681,
+     "comSit": 682,
      "aprovada": 68,
      "lei": 11,
      "arquivada": 36
@@ -4636,8 +4636,8 @@
      "emExercicio": 34,
      "vot": 211,
      "venceu": 200,
-     "comSit": 1260,
-     "aprovada": 142,
+     "comSit": 1261,
+     "aprovada": 141,
      "lei": 31,
      "arquivada": 69
     },
@@ -4660,7 +4660,7 @@
      "emExercicio": 17,
      "vot": 208,
      "venceu": 179,
-     "comSit": 759,
+     "comSit": 762,
      "aprovada": 107,
      "lei": 24,
      "arquivada": 52
@@ -5111,7 +5111,7 @@
     },
     "amazonia": {
      "n": 39,
-     "ap": 7,
+     "ap": 6,
      "g": {
       "extrema": [
        7,
@@ -5125,7 +5125,7 @@
       ],
       "direita": [
        18,
-       5,
+       4,
        1
       ],
       "esquerda": [
@@ -5777,11 +5777,11 @@
     },
     "energia": {
      "n": 70,
-     "ap": 4,
+     "ap": 3,
      "g": {
       "direita": [
        35,
-       2,
+       1,
        1
       ],
       "extrema": [
@@ -7637,11 +7637,11 @@
   "fontes": {
    "mpv": 254,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-17T12:21:32.481Z"
+   "gerado": "2026-12-18T12:20:36.157Z"
   }
  },
  "recentes": {
   "proposicoes": 11,
-  "votacoes": 34
+  "votacoes": 24
  }
 }
