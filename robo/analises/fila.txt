@@ -1,2 +1,2 @@
-eleitos_2026.py
-# 19/12 votação por zona 2
+bancadas_eleitos_58.py
+# 19/12 com o Amapá
