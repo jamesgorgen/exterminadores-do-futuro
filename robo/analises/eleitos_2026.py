@@ -43,6 +43,7 @@ for k, p in IND.items(): POR_NOME[(norm(p.get('n')), p.get('uf'))].add(k)
 log('base', len(IND), 'parlamentares;', len(CPF), 'CPFs conhecidos')
 
 # ---------------------------------------------------------------- TSE 2026
+def eleito(r): return (r.get('DS_SIT_TOT_TURNO') or '').upper().startswith('ELEITO')
 z = '/tmp/r2/consulta_cand_2026.zip'
 S3.download_file(B, 'tse/consulta_cand_2026.zip', z)
 CARGOS = {'DEPUTADO FEDERAL': 'deputado', 'SENADOR': 'senador', '1º SUPLENTE': 'suplente1', '2º SUPLENTE': 'suplente2',
@@ -62,11 +63,40 @@ with zipfile.ZipFile(z) as zf:
                 definida = (r.get('DS_SIT_TOT_TURNO') or '#NULO') not in ('#NULO', '', '#NE')
                 if k not in melhor or (definida and not melhor[k][2]): melhor[k] = (cargo, r, definida)
     linhas = [(c, r) for c, r, _ in melhor.values()]
+
+# UF sem resultado nenhum na cópia do R2 (em dezembro, o Amapá veio todo #NULO): completa pela votação por município e
+# zona do TSE, baixada direto do CDN, que traz a situação de cada candidato no turno.
+TSE = 'https://cdn.tse.jus.br/estatistica/sead/odsele'
+sem_res = sorted({r['SG_UF'] for c, r in linhas if c in ('deputado', 'senador')} - {r['SG_UF'] for c, r in linhas if c in ('deputado', 'senador') and eleito(r)})
+if sem_res:
+    log('UFs sem resultado na consulta de candidatos:', sem_res, '— lendo a votação por zona do TSE')
+    import requests
+    z2 = '/tmp/r2/votacao_munzona_2026.zip'
+    try:
+        with requests.get(f'{TSE}/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip', stream=True, timeout=900,
+                          headers={'User-Agent': 'Mozilla/5.0 (observatorio)'}) as rq:
+            rq.raise_for_status()
+            with open(z2, 'wb') as f:
+                for b in rq.iter_content(1 << 20): f.write(b)
+        sit = {}
+        with zipfile.ZipFile(z2) as zf:
+            for n in zf.namelist():
+                if not n.endswith('.csv') or not any(f'_{u}.' in n.upper() for u in sem_res): continue
+                with zf.open(n) as f:
+                    for r in csv.DictReader(io.TextIOWrapper(f, encoding='latin-1', errors='ignore'), delimiter=';'):
+                        st = (r.get('DS_SIT_TOT_TURNO') or '').strip()
+                        if st and st not in ('#NULO', '#NE'): sit[r.get('SQ_CANDIDATO')] = st
+        n_ok = 0
+        for c, r in linhas:
+            if r['SG_UF'] in sem_res and r.get('SQ_CANDIDATO') in sit:
+                r['DS_SIT_TOT_TURNO'] = sit[r['SQ_CANDIDATO']]; n_ok += 1
+        log('situações completadas pela votação por zona:', n_ok)
+    except Exception as e:
+        log('não foi possível ler a votação por zona do TSE:', e)
     ap = collections.Counter((r.get('DS_SIT_TOT_TURNO'), r.get('DS_SITUACAO_CANDIDATURA')) for c, r in linhas if c == 'deputado' and r['SG_UF'] == 'AP')
     log('Amapá, deputado federal (situação no turno, situação da candidatura):', dict(ap))
 log('candidaturas a deputado federal, senador e suplentes', len(linhas))
 
-def eleito(r): return (r.get('DS_SIT_TOT_TURNO') or '').upper().startswith('ELEITO')
 # Suplentes de senador: entram os da chapa do senador eleito (mesmo número e UF).
 chapas = {(r['SG_UF'], r.get('NR_CANDIDATO')) for c, r in linhas if c == 'senador' and eleito(r)}
 eleitos, vistos = [], set()
