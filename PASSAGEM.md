@@ -139,7 +139,16 @@ Feito em 7/12 (etapa b):
 - Triagem: link "Prévia da 58ª legislatura" (`?leg=58`) com a lista "Novatos da 58ª não conferidos", que inclui também os enquadrados pela regra, porque ela só viu vínculo. Testada com dados simulados; o Worker foi publicado.
 - Pendente para janeiro: familiares e terceiros dos novatos; trocar a chave provisória `E…` pelo identificador oficial na posse (as decisões da equipe gravadas com `E…` precisam ser migradas).
 
-Etapas seguintes (agendadas): (a) feita em 3/12; (b) feita em 7/12 (refazer com os 8 do Amapá na etapa c); (c) refazer os eleitos depois de 18/12, já com a diplomação; (d) ensaio da cópia fixa da 57ª num ramo, antes do Natal.
+Feito em 19/12 (etapas c e d):
+- Eleitos: o espelho de 18/12 continuou com as 91 candidaturas do Amapá sem situação (#NULO). `eleitos_2026.py` agora completa a UF sem deputado eleito pela votação por município e zona do TSE (baixada do CDN na própria execução): 93 situações completadas. Total certo: 513 deputados (303 reeleitos, 201 novatos, 8 que voltam, 1 que vem do Senado) e 54 senadores.
+- Prévia das bancadas refeita com os 567 eleitos (run 50491590275): reeleitos e quem troca de Casa herdaram 767 decisões da equipe e 87 enquadramentos da regra; novatos e quem volta: 57 núcleo e 13 aliado pela regra, 22 em dúvida, 13 fora por partido. Doações de 2026: o zip da prestação de contas tem `receitas_candidatos_2026_BRASIL.csv`, mas a leitura não achou nenhuma doação de pessoa física aos novatos e terminou em segundos; provavelmente o TSE ainda não publicou as receitas completas. Conferir em janeiro.
+- `robo/congelar_legislatura.py <n>`: copia para `dados/leg<n>/` os 14 arquivos que as páginas públicas leem por `LEG.dados()`, marca `arquivo` e `congelado` em `legislaturas.json`, recusa refazer sem `--refazer` e confere que o `resumo.json` é da legislatura pedida (por isso roda antes da primeira execução do robô com a 58ª). `legislatura.js` passou a buscar sempre em `dados/` os arquivos por ano e os do mapa.
+- Ensaio da virada (cópia local num ramo `ensaio-virada-57`, não enviado ao GitHub para não levar 30 MB de dados ao repositório): congelamento da 57ª, robô com `LEGISLATURA=58 SO_DERIVADOS=1` e páginas abertas com a data simulada em 10/2/2027. Resultado: a 58ª abre zerada (0 projetos, 0 votações, 594 parlamentares, que só mudam quando a API trouxer os novos) e a 57ª congelada mantém os números de hoje (30.020 projetos, 2.561 votações); o seletor aparece nas cinco páginas, mantém a escolha ao navegar e não houve erro nem arquivo faltando.
+- Achado do ensaio para janeiro: logo depois da posse, a faixa da página inicial mostra "0 projetos da direita desde 2023". Trocar o texto fixo por "nesta legislatura" e pôr um aviso de legislatura recém-iniciada enquanto os números estiverem baixos.
+
+Roteiro da virada (31/1 a 1/2): (1) última execução do robô com a 57ª; (2) `python3 robo/congelar_legislatura.py 57` e commit; (3) primeira execução com a 58ª; (4) trocar as chaves provisórias `E…` das decisões de bancada pelos identificadores oficiais; (5) publicar a página de bancadas da 58ª com o aviso de incompleta.
+
+Etapas seguintes (agendadas): (a) feita em 3/12; (b) feita em 7/12 (refazer com os 8 do Amapá na etapa c); (c) e (d) feitas em 19/12.
 
 ## Pendências do James
 - Critério escrito do núcleo de plataformas, para o método da página de bancadas.

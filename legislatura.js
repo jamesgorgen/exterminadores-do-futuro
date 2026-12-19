@@ -6,10 +6,12 @@
 (function () {
   const q = new URLSearchParams(location.search);
   const pedida = /^\d{2}$/.test(q.get('leg') || '') ? +q.get('leg') : null;
+  const FIXOS = /^(proposicoes|votacoes|votacoes-simbolicas)-\d{4}\.json$|^municipios|^populacao/;
   const LEG = window.LEG = {
     escolhida: pedida,                 // null = legislatura atual
     arquivo: pedida !== null,
-    dados(nome) { return (pedida !== null ? `dados/leg${pedida}/` : 'dados/') + nome; },
+    // Arquivos por ano e do mapa não mudam de legislatura e ficam sempre em dados/.
+    dados(nome) { return (pedida !== null && !FIXOS.test(nome) ? `dados/leg${pedida}/` : 'dados/') + nome; },
     // Endereço da mesma página em outra legislatura (null = atual).
     link(n) { const u = new URL(location.href); if (n === null) u.searchParams.delete('leg'); else u.searchParams.set('leg', n); return u.pathname.split('/').pop() + u.search + u.hash; }
   };
