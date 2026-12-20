@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-19T09:18:24.418Z",
+ "gerado": "2026-12-20T09:18:21.324Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -38,7 +38,7 @@
   "armas": {
    "prop": 314,
    "extrema": 273,
-   "prop30": 7,
+   "prop30": 6,
    "vot": 15,
    "vitorias": 11,
    "derrotas": 3
@@ -46,7 +46,7 @@
   "punitivismo": {
    "prop": 1324,
    "extrema": 884,
-   "prop30": 22,
+   "prop30": 20,
    "vot": 83,
    "vitorias": 65,
    "derrotas": 5
@@ -110,7 +110,7 @@
   "trabalho": {
    "prop": 109,
    "extrema": 35,
-   "prop30": 3,
+   "prop30": 2,
    "vot": 38,
    "vitorias": 24,
    "derrotas": 4
@@ -582,14 +582,14 @@
    "pautaExtrema": 1840,
    "vot": 1664,
    "comSit": 27546,
-   "aprovada": 1342,
+   "aprovada": 1351,
    "lei": 394,
-   "arquivada": 1883,
+   "arquivada": 1884,
    "fora": {
     "prop": 376,
     "pauta": 21,
     "comSit": 375,
-    "aprovada": 155,
+    "aprovada": 156,
     "lei": 117,
     "arquivada": 24,
     "tipos": {
@@ -615,7 +615,7 @@
      "vot": 1626,
      "venceu": 861,
      "comSit": 6246,
-     "aprovada": 193,
+     "aprovada": 195,
      "lei": 34,
      "arquivada": 509
     },
@@ -627,7 +627,7 @@
      "vot": 1601,
      "venceu": 1362,
      "comSit": 6267,
-     "aprovada": 279,
+     "aprovada": 281,
      "lei": 61,
      "arquivada": 384
     },
@@ -639,7 +639,7 @@
      "vot": 1591,
      "venceu": 1520,
      "comSit": 8594,
-     "aprovada": 338,
+     "aprovada": 341,
      "lei": 90,
      "arquivada": 583
     },
@@ -651,9 +651,9 @@
      "vot": 1638,
      "venceu": 1242,
      "comSit": 5967,
-     "aprovada": 339,
+     "aprovada": 340,
      "lei": 83,
-     "arquivada": 382
+     "arquivada": 383
     }
    },
    "temas": {
@@ -763,7 +763,7 @@
     },
     "mobilidade-transporte": {
      "n": 1382,
-     "ap": 69,
+     "ap": 68,
      "g": {
       "direita": [
        360,
@@ -772,7 +772,7 @@
       ],
       "centro": [
        468,
-       21,
+       20,
        26
       ],
       "extrema": [
@@ -789,16 +789,16 @@
     },
     "penal-prisional": {
      "n": 2083,
-     "ap": 72,
+     "ap": 74,
      "g": {
       "extrema": [
        778,
-       20,
+       21,
        382
       ],
       "centro": [
        447,
-       17,
+       18,
        144
       ],
       "direita": [
@@ -971,7 +971,7 @@
     },
     "jornada-emprego": {
      "n": 1022,
-     "ap": 29,
+     "ap": 28,
      "g": {
       "centro": [
        288,
@@ -985,7 +985,7 @@
       ],
       "esquerda": [
        347,
-       7,
+       6,
        8
       ],
       "extrema": [
@@ -1205,11 +1205,11 @@
     },
     "sus-acesso": {
      "n": 1179,
-     "ap": 45,
+     "ap": 46,
      "g": {
       "direita": [
        276,
-       14,
+       15,
        1
       ],
       "centro": [
@@ -1309,11 +1309,11 @@
     },
     "vigilancia-vacinas": {
      "n": 231,
-     "ap": 8,
+     "ap": 9,
      "g": {
       "centro": [
        69,
-       4,
+       5,
        2
       ],
       "extrema": [
@@ -1361,7 +1361,7 @@
     },
     "cti-sistema": {
      "n": 173,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "centro": [
        59,
@@ -1375,7 +1375,7 @@
       ],
       "esquerda": [
        45,
-       4,
+       5,
        0
       ],
       "extrema": [
@@ -1543,7 +1543,7 @@
     },
     "educacao-inclusiva": {
      "n": 128,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "direita": [
        32,
@@ -1557,7 +1557,7 @@
       ],
       "centro": [
        39,
-       2,
+       3,
        3
       ],
       "extrema": [
@@ -1959,11 +1959,11 @@
     },
     "terra-reforma-agraria": {
      "n": 243,
-     "ap": 6,
+     "ap": 5,
      "g": {
       "centro": [
        33,
-       2,
+       1,
        13
       ],
       "esquerda": [
@@ -2011,7 +2011,7 @@
     },
     "comunicacao": {
      "n": 359,
-     "ap": 5,
+     "ap": 6,
      "g": {
       "direita": [
        77,
@@ -2030,7 +2030,7 @@
       ],
       "centro": [
        108,
-       2,
+       3,
        6
       ]
      }
@@ -2193,7 +2193,7 @@
     },
     "compras-publicas": {
      "n": 176,
-     "ap": 7,
+     "ap": 8,
      "g": {
       "extrema": [
        29,
@@ -2212,7 +2212,7 @@
       ],
       "esquerda": [
        47,
-       2,
+       3,
        1
       ]
      }
@@ -2297,7 +2297,7 @@
     },
     "economia-solidaria": {
      "n": 117,
-     "ap": 9,
+     "ap": 8,
      "g": {
       "direita": [
        27,
@@ -2316,7 +2316,7 @@
       ],
       "esquerda": [
        34,
-       3,
+       2,
        1
       ]
      }
@@ -2589,14 +2589,14 @@
    "pautaExtrema": 1569,
    "vot": 1452,
    "comSit": 24239,
-   "aprovada": 954,
+   "aprovada": 961,
    "lei": 314,
-   "arquivada": 1715,
+   "arquivada": 1716,
    "fora": {
     "prop": 300,
     "pauta": 9,
     "comSit": 300,
-    "aprovada": 149,
+    "aprovada": 150,
     "lei": 117,
     "arquivada": 24,
     "tipos": {
@@ -2622,7 +2622,7 @@
      "vot": 1414,
      "venceu": 713,
      "comSit": 5564,
-     "aprovada": 125,
+     "aprovada": 127,
      "lei": 23,
      "arquivada": 473
     },
@@ -2634,7 +2634,7 @@
      "vot": 1390,
      "venceu": 1162,
      "comSit": 5006,
-     "aprovada": 138,
+     "aprovada": 139,
      "lei": 30,
      "arquivada": 315
     },
@@ -2646,7 +2646,7 @@
      "vot": 1382,
      "venceu": 1319,
      "comSit": 8140,
-     "aprovada": 290,
+     "aprovada": 292,
      "lei": 80,
      "arquivada": 573
     },
@@ -2658,9 +2658,9 @@
      "vot": 1430,
      "venceu": 1063,
      "comSit": 5205,
-     "aprovada": 232,
+     "aprovada": 233,
      "lei": 59,
-     "arquivada": 330
+     "arquivada": 331
     }
    },
    "temas": {
@@ -2770,7 +2770,7 @@
     },
     "mobilidade-transporte": {
      "n": 1252,
-     "ap": 49,
+     "ap": 48,
      "g": {
       "direita": [
        289,
@@ -2779,7 +2779,7 @@
       ],
       "centro": [
        455,
-       18,
+       17,
        25
       ],
       "extrema": [
@@ -2796,16 +2796,16 @@
     },
     "penal-prisional": {
      "n": 1766,
-     "ap": 52,
+     "ap": 54,
      "g": {
       "extrema": [
        704,
-       17,
+       18,
        345
       ],
       "centro": [
        405,
-       15,
+       16,
        132
       ],
       "esquerda": [
@@ -2978,7 +2978,7 @@
     },
     "jornada-emprego": {
      "n": 860,
-     "ap": 18,
+     "ap": 17,
      "g": {
       "centro": [
        272,
@@ -2992,7 +2992,7 @@
       ],
       "esquerda": [
        297,
-       5,
+       4,
        5
       ],
       "extrema": [
@@ -3342,7 +3342,7 @@
     },
     "cti-sistema": {
      "n": 144,
-     "ap": 5,
+     "ap": 6,
      "g": {
       "centro": [
        52,
@@ -3356,7 +3356,7 @@
       ],
       "esquerda": [
        38,
-       2,
+       3,
        0
       ],
       "extrema": [
@@ -3524,7 +3524,7 @@
     },
     "educacao-inclusiva": {
      "n": 114,
-     "ap": 4,
+     "ap": 5,
      "g": {
       "direita": [
        30,
@@ -3543,7 +3543,7 @@
       ],
       "centro": [
        38,
-       2,
+       3,
        3
       ]
      }
@@ -3862,11 +3862,11 @@
     },
     "terra-reforma-agraria": {
      "n": 202,
-     "ap": 5,
+     "ap": 4,
      "g": {
       "centro": [
        29,
-       2,
+       1,
        11
       ],
       "esquerda": [
@@ -4226,7 +4226,7 @@
     },
     "compras-publicas": {
      "n": 150,
-     "ap": 3,
+     "ap": 4,
      "g": {
       "extrema": [
        25,
@@ -4245,7 +4245,7 @@
       ],
       "esquerda": [
        34,
-       1,
+       2,
        0
       ]
      }
@@ -4278,7 +4278,7 @@
     },
     "comunicacao": {
      "n": 298,
-     "ap": 3,
+     "ap": 4,
      "g": {
       "extrema": [
        67,
@@ -4292,7 +4292,7 @@
       ],
       "centro": [
        97,
-       2,
+       3,
        5
       ],
       "direita": [
@@ -4538,7 +4538,7 @@
     },
     "economia-solidaria": {
      "n": 100,
-     "ap": 6,
+     "ap": 5,
      "g": {
       "extrema": [
        12,
@@ -4557,7 +4557,7 @@
       ],
       "esquerda": [
        29,
-       2,
+       1,
        0
       ]
      }
@@ -4596,7 +4596,7 @@
    "pautaExtrema": 271,
    "vot": 212,
    "comSit": 3307,
-   "aprovada": 388,
+   "aprovada": 390,
    "lei": 80,
    "arquivada": 168,
    "fora": {
@@ -4637,7 +4637,7 @@
      "vot": 211,
      "venceu": 200,
      "comSit": 1261,
-     "aprovada": 141,
+     "aprovada": 142,
      "lei": 31,
      "arquivada": 69
     },
@@ -4649,7 +4649,7 @@
      "vot": 209,
      "venceu": 201,
      "comSit": 454,
-     "aprovada": 48,
+     "aprovada": 49,
      "lei": 10,
      "arquivada": 10
     },
@@ -4747,11 +4747,11 @@
     },
     "sus-acesso": {
      "n": 112,
-     "ap": 16,
+     "ap": 17,
      "g": {
       "direita": [
        42,
-       5,
+       6,
        0
       ],
       "esquerda": [
@@ -5751,7 +5751,7 @@
     },
     "vigilancia-vacinas": {
      "n": 37,
-     "ap": 6,
+     "ap": 7,
      "g": {
       "extrema": [
        9,
@@ -5765,7 +5765,7 @@
       ],
       "centro": [
        12,
-       3,
+       4,
        0
       ],
       "esquerda": [
@@ -6571,8 +6571,8 @@
     "caducou": 83,
     "reapLei": 18,
     "reapTram": 6,
-    "aprovada": 1,
-    "vigor": 11
+    "aprovada": 2,
+    "vigor": 10
    }
   },
   "reapresentadas": {
@@ -7637,7 +7637,7 @@
   "fontes": {
    "mpv": 254,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-18T12:20:36.157Z"
+   "gerado": "2026-12-19T12:20:36.190Z"
   }
  },
  "recentes": {
