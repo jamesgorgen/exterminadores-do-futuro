@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-23T09:18:19.475Z",
+ "gerado": "2026-12-24T09:18:35.154Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -46,7 +46,7 @@
   "punitivismo": {
    "prop": 1332,
    "extrema": 888,
-   "prop30": 26,
+   "prop30": 24,
    "vot": 83,
    "vitorias": 65,
    "derrotas": 5
@@ -54,7 +54,7 @@
   "instituicoes": {
    "prop": 250,
    "extrema": 222,
-   "prop30": 7,
+   "prop30": 6,
    "vot": 45,
    "vitorias": 38,
    "derrotas": 4
@@ -62,7 +62,7 @@
   "costumes": {
    "prop": 305,
    "extrema": 288,
-   "prop30": 6,
+   "prop30": 5,
    "vot": 37,
    "vitorias": 13,
    "derrotas": 16
@@ -86,7 +86,7 @@
   "ambiente": {
    "prop": 182,
    "extrema": 117,
-   "prop30": 3,
+   "prop30": 2,
    "vot": 48,
    "vitorias": 34,
    "derrotas": 4
@@ -126,7 +126,7 @@
   "privilegios": {
    "prop": 332,
    "extrema": 63,
-   "prop30": 9,
+   "prop30": 8,
    "vot": 42,
    "vitorias": 23,
    "derrotas": 8
@@ -581,10 +581,10 @@
    "pauta": 2763,
    "pautaExtrema": 1845,
    "vot": 1665,
-   "comSit": 27837,
+   "comSit": 28029,
    "aprovada": 1446,
-   "lei": 397,
-   "arquivada": 1885,
+   "lei": 396,
+   "arquivada": 1886,
    "fora": {
     "prop": 380,
     "pauta": 21,
@@ -614,7 +614,7 @@
      "emExercicio": 124,
      "vot": 1631,
      "venceu": 874,
-     "comSit": 6558,
+     "comSit": 6567,
      "aprovada": 215,
      "lei": 35,
      "arquivada": 528
@@ -626,8 +626,8 @@
      "emExercicio": 216,
      "vot": 1622,
      "venceu": 1539,
-     "comSit": 9160,
-     "aprovada": 387,
+     "comSit": 9171,
+     "aprovada": 388,
      "lei": 80,
      "arquivada": 628
     },
@@ -638,9 +638,9 @@
      "emExercicio": 113,
      "vot": 1552,
      "venceu": 1418,
-     "comSit": 6211,
-     "aprovada": 265,
-     "lei": 71,
+     "comSit": 6354,
+     "aprovada": 264,
+     "lei": 70,
      "arquivada": 339
     },
     "esquerda": {
@@ -650,20 +650,20 @@
      "emExercicio": 140,
      "vot": 1639,
      "venceu": 1243,
-     "comSit": 5407,
+     "comSit": 5436,
      "aprovada": 356,
      "lei": 83,
-     "arquivada": 365
+     "arquivada": 366
     }
    },
    "temas": {
     "criancas-adolescentes": {
      "n": 1599,
-     "ap": 77,
+     "ap": 76,
      "g": {
       "centro": [
        430,
-       27,
+       26,
        19
       ],
       "extrema": [
@@ -1023,7 +1023,7 @@
     },
     "gestao-participacao": {
      "n": 939,
-     "ap": 20,
+     "ap": 19,
      "g": {
       "direita": [
        306,
@@ -1037,7 +1037,7 @@
       ],
       "centro": [
        166,
-       2,
+       1,
        5
       ],
       "esquerda": [
@@ -2588,9 +2588,9 @@
    "pauta": 2369,
    "pautaExtrema": 1574,
    "vot": 1453,
-   "comSit": 24519,
+   "comSit": 24692,
    "aprovada": 1045,
-   "lei": 316,
+   "lei": 315,
    "arquivada": 1716,
    "fora": {
     "prop": 304,
@@ -2621,7 +2621,7 @@
      "emExercicio": 108,
      "vot": 1419,
      "venceu": 726,
-     "comSit": 5876,
+     "comSit": 5883,
      "aprovada": 148,
      "lei": 24,
      "arquivada": 492
@@ -2633,8 +2633,8 @@
      "emExercicio": 182,
      "vot": 1411,
      "venceu": 1339,
-     "comSit": 7894,
-     "aprovada": 240,
+     "comSit": 7901,
+     "aprovada": 241,
      "lei": 49,
      "arquivada": 559
     },
@@ -2645,9 +2645,9 @@
      "emExercicio": 100,
      "vot": 1343,
      "venceu": 1217,
-     "comSit": 5755,
-     "aprovada": 213,
-     "lei": 60,
+     "comSit": 5895,
+     "aprovada": 212,
+     "lei": 59,
      "arquivada": 328
     },
     "esquerda": {
@@ -2657,7 +2657,7 @@
      "emExercicio": 123,
      "vot": 1431,
      "venceu": 1064,
-     "comSit": 4642,
+     "comSit": 4661,
      "aprovada": 246,
      "lei": 59,
      "arquivada": 313
@@ -2666,11 +2666,11 @@
    "temas": {
     "criancas-adolescentes": {
      "n": 1436,
-     "ap": 57,
+     "ap": 56,
      "g": {
       "centro": [
        409,
-       23,
+       22,
        19
       ],
       "extrema": [
@@ -3680,7 +3680,7 @@
     },
     "gestao-participacao": {
      "n": 834,
-     "ap": 16,
+     "ap": 15,
      "g": {
       "direita": [
        266,
@@ -3694,7 +3694,7 @@
       ],
       "centro": [
        155,
-       1,
+       0,
        5
       ],
       "esquerda": [
@@ -4595,10 +4595,10 @@
    "pauta": 394,
    "pautaExtrema": 271,
    "vot": 212,
-   "comSit": 3318,
+   "comSit": 3337,
    "aprovada": 401,
    "lei": 81,
-   "arquivada": 169,
+   "arquivada": 170,
    "fora": {
     "prop": 76,
     "pauta": 12,
@@ -4624,7 +4624,7 @@
      "emExercicio": 16,
      "vot": 212,
      "venceu": 148,
-     "comSit": 682,
+     "comSit": 684,
      "aprovada": 67,
      "lei": 11,
      "arquivada": 36
@@ -4636,7 +4636,7 @@
      "emExercicio": 34,
      "vot": 211,
      "venceu": 200,
-     "comSit": 1266,
+     "comSit": 1270,
      "aprovada": 147,
      "lei": 31,
      "arquivada": 69
@@ -4648,7 +4648,7 @@
      "emExercicio": 13,
      "vot": 209,
      "venceu": 201,
-     "comSit": 456,
+     "comSit": 459,
      "aprovada": 52,
      "lei": 11,
      "arquivada": 11
@@ -4660,10 +4660,10 @@
      "emExercicio": 17,
      "vot": 208,
      "venceu": 179,
-     "comSit": 765,
+     "comSit": 775,
      "aprovada": 110,
      "lei": 24,
-     "arquivada": 52
+     "arquivada": 53
     }
    },
    "temas": {
@@ -6554,7 +6554,7 @@
      "tramitando": 2
     }
    },
-   "medianaDiasLei": 217,
+   "medianaDiasLei": 218,
    "nLei": 37
   },
   "mpv": {
@@ -7637,11 +7637,11 @@
   "fontes": {
    "mpv": 254,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-22T12:21:29.754Z"
+   "gerado": "2026-12-23T12:21:18.766Z"
   }
  },
  "recentes": {
-  "proposicoes": 12,
-  "votacoes": 19
+  "proposicoes": 9,
+  "votacoes": 2
  }
 }

@@ -743,9 +743,9 @@ C220599,Marcelo Crivella,Câmara,REPUBLICANOS,RJ,Direita,midia,Mídia,núcleo,co
 C220599,Marcelo Crivella,Câmara,REPUBLICANOS,RJ,Direita,saude,Saúde privada,aliado,regra automática,não
 C220603,Dani Cunha,Câmara,PL,RJ,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C220603,Dani Cunha,Câmara,PL,RJ,Direita,educacao,Educação privada,aliado,conferido pela equipe,não
-C220604,Marcos Tavares,Câmara,PDT,RJ,Esquerda,midia,Mídia,núcleo,conferido pela equipe,não
-C220604,Marcos Tavares,Câmara,PDT,RJ,Esquerda,saude,Saúde privada,aliado,conferido pela equipe,não
-C220604,Marcos Tavares,Câmara,PDT,RJ,Esquerda,bets,Bets e apostas,núcleo,conferido pela equipe,não
+C220604,Marcos Tavares,Câmara,PODE,RJ,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,não
+C220604,Marcos Tavares,Câmara,PODE,RJ,Centro-direita,saude,Saúde privada,aliado,conferido pela equipe,não
+C220604,Marcos Tavares,Câmara,PODE,RJ,Centro-direita,bets,Bets e apostas,núcleo,conferido pela equipe,não
 C220607,Max Lemos,Câmara,UNIÃO,RJ,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
 C220607,Max Lemos,Câmara,UNIÃO,RJ,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
 C220608,Cristiane Lopes,Câmara,PODE,RO,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
@@ -1323,4 +1323,8 @@ S6358,Ana Paula Lobato,Senado,PSB,MA,Esquerda,seguranca,Segurança e armas,aliad
 S70,Renan Calheiros,Senado,MDB,AL,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 S70,Renan Calheiros,Senado,MDB,AL,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
 S70,Renan Calheiros,Senado,MDB,AL,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
+S739,Ciro Nogueira,Senado,PP,PI,Direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
+S739,Ciro Nogueira,Senado,PP,PI,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+S739,Ciro Nogueira,Senado,PP,PI,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
+S739,Ciro Nogueira,Senado,PP,PI,Direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
 S742,Marcelo Castro,Senado,MDB,PI,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
