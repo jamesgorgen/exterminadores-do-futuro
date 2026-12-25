@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-24T09:18:35.154Z",
+ "gerado": "2026-12-25T09:18:15.865Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -46,7 +46,7 @@
   "punitivismo": {
    "prop": 1332,
    "extrema": 888,
-   "prop30": 24,
+   "prop30": 23,
    "vot": 83,
    "vitorias": 65,
    "derrotas": 5
@@ -94,7 +94,7 @@
   "povos": {
    "prop": 122,
    "extrema": 119,
-   "prop30": 4,
+   "prop30": 2,
    "vot": 40,
    "vitorias": 27,
    "derrotas": 0
@@ -102,7 +102,7 @@
   "movimentos": {
    "prop": 155,
    "extrema": 147,
-   "prop30": 4,
+   "prop30": 3,
    "vot": 27,
    "vitorias": 20,
    "derrotas": 0
@@ -118,7 +118,7 @@
   "estado": {
    "prop": 131,
    "extrema": 63,
-   "prop30": 6,
+   "prop30": 5,
    "vot": 35,
    "vitorias": 10,
    "derrotas": 17
@@ -584,7 +584,7 @@
    "comSit": 28029,
    "aprovada": 1446,
    "lei": 396,
-   "arquivada": 1886,
+   "arquivada": 1887,
    "fora": {
     "prop": 380,
     "pauta": 21,
@@ -641,7 +641,7 @@
      "comSit": 6354,
      "aprovada": 264,
      "lei": 70,
-     "arquivada": 339
+     "arquivada": 340
     },
     "esquerda": {
      "prop": 5447,
@@ -2591,7 +2591,7 @@
    "comSit": 24692,
    "aprovada": 1045,
    "lei": 315,
-   "arquivada": 1716,
+   "arquivada": 1717,
    "fora": {
     "prop": 304,
     "pauta": 9,
@@ -2648,7 +2648,7 @@
      "comSit": 5895,
      "aprovada": 212,
      "lei": 59,
-     "arquivada": 328
+     "arquivada": 329
     },
     "esquerda": {
      "prop": 4661,
@@ -7637,11 +7637,11 @@
   "fontes": {
    "mpv": 254,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-23T12:21:18.766Z"
+   "gerado": "2026-12-24T12:21:20.811Z"
   }
  },
  "recentes": {
-  "proposicoes": 9,
+  "proposicoes": 7,
   "votacoes": 2
  }
 }
