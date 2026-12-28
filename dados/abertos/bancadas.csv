@@ -560,8 +560,8 @@ C204541,Eduardo Bismarck,Câmara,PV,CE,Esquerda,midia,Mídia,núcleo,conferido p
 C204549,AJ Albuquerque,Câmara,PP,CE,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204549,AJ Albuquerque,Câmara,PP,CE,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
 C204549,AJ Albuquerque,Câmara,PP,CE,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
-C204553,Pastor Sargento Isidório,Câmara,AVANTE,BA,Centro-direita,religiosa,Pauta religiosa,núcleo,conferido pela equipe,não
-C204553,Pastor Sargento Isidório,Câmara,AVANTE,BA,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
+C204553,Pastor Sargento Isidório,Câmara,PODE,BA,Centro-direita,religiosa,Pauta religiosa,núcleo,conferido pela equipe,não
+C204553,Pastor Sargento Isidório,Câmara,PODE,BA,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
 C204557,Sidney Leite,Câmara,PSD,AM,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204557,Sidney Leite,Câmara,PSD,AM,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C204557,Sidney Leite,Câmara,PSD,AM,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
@@ -1061,6 +1061,7 @@ C74374,Geraldo Resende,Câmara,UNIÃO,MS,Centro-direita,seguranca,Segurança e a
 C74374,Geraldo Resende,Câmara,UNIÃO,MS,Centro-direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C74374,Geraldo Resende,Câmara,UNIÃO,MS,Centro-direita,saude,Saúde privada,núcleo,regra automática,não
 C74374,Geraldo Resende,Câmara,UNIÃO,MS,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
+C74383,Giacobo,Câmara,PSD,PR,Extrema-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,sim
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,mineracao,Mineração,núcleo,conferido pela equipe,não
