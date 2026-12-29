@@ -10,11 +10,11 @@ C121948,Adriano do Baldy,Câmara,PP,GO,Centro-direita,agro,Agronegócio,núcleo,
 C122158,Pedro Paulo,Câmara,PSD,RJ,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
 C122158,Pedro Paulo,Câmara,PSD,RJ,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
 C122974,Pedro Lucas Fernandes,Câmara,UNIÃO,MA,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
-C123086,Átila Lira,Câmara,PP,PI,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C123086,Átila Lira,Câmara,PP,PI,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
-C123086,Átila Lira,Câmara,PP,PI,Direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
-C123086,Átila Lira,Câmara,PP,PI,Direita,educacao,Educação privada,núcleo,conferido pela equipe,não
-C123086,Átila Lira,Câmara,PP,PI,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
+C123086,Átila Lira,Câmara,PP,PI,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C123086,Átila Lira,Câmara,PP,PI,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
+C123086,Átila Lira,Câmara,PP,PI,Centro-direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
+C123086,Átila Lira,Câmara,PP,PI,Centro-direita,educacao,Educação privada,núcleo,conferido pela equipe,não
+C123086,Átila Lira,Câmara,PP,PI,Centro-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C123756,Antônia Lúcia,Câmara,MDB,AC,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
 C123756,Antônia Lúcia,Câmara,MDB,AC,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C133439,André Figueiredo,Câmara,PDT,CE,Esquerda,saude,Saúde privada,aliado,conferido pela equipe,não
@@ -35,16 +35,16 @@ C141408,Cleber Verde,Câmara,MDB,MA,Centro-direita,bets,Bets e apostas,aliado,co
 C141411,Dagoberto Nogueira,Câmara,PP,MS,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C141411,Dagoberto Nogueira,Câmara,PP,MS,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C141411,Dagoberto Nogueira,Câmara,PP,MS,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
-C141421,Eduardo da Fonte,Câmara,PP,PE,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
-C141421,Eduardo da Fonte,Câmara,PP,PE,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C141421,Eduardo da Fonte,Câmara,PP,PE,Direita,midia,Mídia,aliado,conferido pela equipe,não
-C141421,Eduardo da Fonte,Câmara,PP,PE,Direita,financeiro,Setor financeiro,aliado,regra automática,não
-C141421,Eduardo da Fonte,Câmara,PP,PE,Direita,saude,Saúde privada,aliado,conferido pela equipe,não
-C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
-C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
-C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
-C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
+C141421,Eduardo da Fonte,Câmara,PP,PE,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C141421,Eduardo da Fonte,Câmara,PP,PE,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C141421,Eduardo da Fonte,Câmara,PP,PE,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
+C141421,Eduardo da Fonte,Câmara,PP,PE,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
+C141421,Eduardo da Fonte,Câmara,PP,PE,Centro-direita,saude,Saúde privada,aliado,conferido pela equipe,não
+C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
+C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
+C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
+C141431,Fernando Coelho Filho,Câmara,UNIÃO,PE,Centro-direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C141450,Hugo Leal,Câmara,PSD,RJ,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C141450,Hugo Leal,Câmara,PSD,RJ,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C141450,Hugo Leal,Câmara,PSD,RJ,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
@@ -65,12 +65,12 @@ C141516,Paulo Abi-Ackel,Câmara,PSDB,MG,Direita,agro,Agronegócio,núcleo,confer
 C141516,Paulo Abi-Ackel,Câmara,PSDB,MG,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C141516,Paulo Abi-Ackel,Câmara,PSDB,MG,Direita,bets,Bets e apostas,aliado,regra automática,não
 C141518,Paulinho da Força,Câmara,SOLIDARIEDADE,SP,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,Direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
-C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
+C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
+C141531,Rodrigo de Castro,Câmara,UNIÃO,MG,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C141533,Rodrigo Rollemberg,Câmara,PSB,DF,Esquerda,agro,Agronegócio,aliado,conferido pela equipe,não
 C141555,Vinicius Carvalho,Câmara,PL,SP,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C141555,Vinicius Carvalho,Câmara,PL,SP,Direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,sim
-C143084,Tiago Dimas,Câmara,PODE,TO,Direita,financeiro,Setor financeiro,aliado,regra automática,não
+C143084,Tiago Dimas,Câmara,PODE,TO,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C143632,Domingos Neto,Câmara,PSD,CE,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C143632,Domingos Neto,Câmara,PSD,CE,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C143632,Domingos Neto,Câmara,PSD,CE,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
@@ -88,10 +88,10 @@ C157130,Túlio Gadêlha,Câmara,PSD,PE,Centro-direita,bets,Bets e apostas,aliado
 C160161,Marcelo Queiroz,Câmara,PSDB,RJ,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
 C160161,Marcelo Queiroz,Câmara,PSDB,RJ,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C160510,Luis Tibé,Câmara,AVANTE,MG,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
-C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
-C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Direita,financeiro,Setor financeiro,aliado,regra automática,não
-C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Direita,saude,Saúde privada,aliado,regra automática,não
+C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Centro-direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
+C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
+C160512,Aureo Ribeiro,Câmara,SOLIDARIEDADE,RJ,Centro-direita,saude,Saúde privada,aliado,regra automática,não
 C160517,Paulo Folletto,Câmara,PSB,ES,Esquerda,agro,Agronegócio,aliado,conferido pela equipe,não
 C160517,Paulo Folletto,Câmara,PSB,ES,Esquerda,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C160518,Weliton Prado,Câmara,PSD,MG,Centro-direita,saude,Saúde privada,aliado,regra automática,não
@@ -100,7 +100,7 @@ C160527,Aguinaldo Ribeiro,Câmara,PP,PB,Centro-direita,seguranca,Segurança e ar
 C160527,Aguinaldo Ribeiro,Câmara,PP,PB,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C160527,Aguinaldo Ribeiro,Câmara,PP,PB,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,sim
 C160527,Aguinaldo Ribeiro,Câmara,PP,PB,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
-C160541,Arthur Lira,Câmara,PP,AL,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C160541,Arthur Lira,Câmara,PP,AL,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C160548,Jonas Donizette,Câmara,PSB,SP,Esquerda,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C160548,Jonas Donizette,Câmara,PSB,SP,Esquerda,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
 C160548,Jonas Donizette,Câmara,PSB,SP,Esquerda,saude,Saúde privada,aliado,conferido pela equipe,não
@@ -156,7 +156,7 @@ C160673,Giovani Cherini,Câmara,PL,RS,Extrema-direita,midia,Mídia,aliado,confer
 C160673,Giovani Cherini,Câmara,PL,RS,Extrema-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C160673,Giovani Cherini,Câmara,PL,RS,Extrema-direita,saude,Saúde privada,aliado,regra automática,não
 C160673,Giovani Cherini,Câmara,PL,RS,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
-C160674,Hugo Motta,Câmara,REPUBLICANOS,PB,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C160674,Hugo Motta,Câmara,REPUBLICANOS,PB,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C160758,Domingos Sávio,Câmara,PL,MG,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C160758,Domingos Sávio,Câmara,PL,MG,Extrema-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C160758,Domingos Sávio,Câmara,PL,MG,Extrema-direita,midia,Mídia,aliado,conferido pela equipe,não
@@ -211,16 +211,16 @@ C178876,Célio Silveira,Câmara,MDB,GO,Direita,financeiro,Setor financeiro,aliad
 C178876,Célio Silveira,Câmara,MDB,GO,Direita,saude,Saúde privada,núcleo,conferido pela equipe,não
 C178876,Célio Silveira,Câmara,MDB,GO,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C178881,Aluisio Mendes,Câmara,REPUBLICANOS,MA,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C178882,André Fufuca,Câmara,PP,MA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C178882,André Fufuca,Câmara,PP,MA,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C178882,André Fufuca,Câmara,PP,MA,Direita,saude,Saúde privada,núcleo,regra automática,não
+C178882,André Fufuca,Câmara,PP,MA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C178882,André Fufuca,Câmara,PP,MA,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C178882,André Fufuca,Câmara,PP,MA,Centro-direita,saude,Saúde privada,núcleo,regra automática,não
 C178884,Hildo Rocha,Câmara,MDB,MA,Centro-direita,seguranca,Segurança e armas,aliado,regra automática,não
 C178886,Juscelino Filho,Câmara,PSDB,MA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C178886,Juscelino Filho,Câmara,PSDB,MA,Centro-direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
-C178895,Misael Varella,Câmara,PSD,MG,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C178895,Misael Varella,Câmara,PSD,MG,Direita,midia,Mídia,aliado,conferido pela equipe,não
-C178895,Misael Varella,Câmara,PSD,MG,Direita,educacao,Educação privada,núcleo,conferido pela equipe,sim
-C178895,Misael Varella,Câmara,PSD,MG,Direita,bets,Bets e apostas,aliado,regra automática,não
+C178895,Misael Varella,Câmara,PSD,MG,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C178895,Misael Varella,Câmara,PSD,MG,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
+C178895,Misael Varella,Câmara,PSD,MG,Centro-direita,educacao,Educação privada,núcleo,conferido pela equipe,sim
+C178895,Misael Varella,Câmara,PSD,MG,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C178896,Newton Cardoso Jr,Câmara,MDB,MG,Direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C178896,Newton Cardoso Jr,Câmara,MDB,MG,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
 C178896,Newton Cardoso Jr,Câmara,MDB,MG,Direita,madeira_garimpo,Garimpo e madeira,núcleo,conferido pela equipe,não
@@ -250,9 +250,9 @@ C178933,Sergio Souza,Câmara,MDB,PR,Direita,midia,Mídia,aliado,conferido pela e
 C178933,Sergio Souza,Câmara,MDB,PR,Direita,educacao,Educação privada,aliado,conferido pela equipe,não
 C178933,Sergio Souza,Câmara,MDB,PR,Direita,bets,Bets e apostas,aliado,conferido pela equipe,não
 C178933,Sergio Souza,Câmara,MDB,PR,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
-C178934,Toninho Wandscheer,Câmara,PP,PR,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
-C178934,Toninho Wandscheer,Câmara,PP,PR,Direita,midia,Mídia,núcleo,conferido pela equipe,sim
-C178934,Toninho Wandscheer,Câmara,PP,PR,Direita,bets,Bets e apostas,aliado,regra automática,não
+C178934,Toninho Wandscheer,Câmara,PP,PR,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C178934,Toninho Wandscheer,Câmara,PP,PR,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,sim
+C178934,Toninho Wandscheer,Câmara,PP,PR,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C178937,Altineu Côrtes,Câmara,PL,RJ,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C178937,Altineu Côrtes,Câmara,PL,RJ,Extrema-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C178937,Altineu Côrtes,Câmara,PL,RJ,Extrema-direita,mineracao,Mineração,núcleo,conferido pela equipe,sim
@@ -296,7 +296,7 @@ C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Direita,agro,Agronegócio,núcl
 C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Direita,mineracao,Mineração,aliado,conferido pela equipe,não
 C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,não
 C178993,Carlos Henrique Gaguim,Câmara,UNIÃO,TO,Direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
-C178997,Moses Rodrigues,Câmara,UNIÃO,CE,Direita,educacao,Educação privada,aliado,conferido pela equipe,não
+C178997,Moses Rodrigues,Câmara,UNIÃO,CE,Centro-direita,educacao,Educação privada,aliado,conferido pela equipe,não
 C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,religiosa,Pauta religiosa,aliado,regra automática,não
 C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C179000,Marcelo Álvaro Antônio,Câmara,PL,MG,Extrema-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
@@ -399,7 +399,7 @@ C204406,Pedro Westphalen,Câmara,PP,RS,Direita,agro,Agronegócio,núcleo,conferi
 C204406,Pedro Westphalen,Câmara,PP,RS,Direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C204406,Pedro Westphalen,Câmara,PP,RS,Direita,saude,Saúde privada,núcleo,regra automática,não
 C204406,Pedro Westphalen,Câmara,PP,RS,Direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
-C204408,Gustinho Ribeiro,Câmara,PP,SE,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C204408,Gustinho Ribeiro,Câmara,PP,SE,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C204409,Daniel Trzeciak,Câmara,PSDB,RS,Direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 C204410,Luisa Canziani,Câmara,UNIÃO,PR,Direita,bets,Bets e apostas,aliado,regra automática,não
 C204410,Luisa Canziani,Câmara,UNIÃO,PR,Direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
@@ -436,19 +436,19 @@ C204444,Helio Lopes,Câmara,PL,RJ,Extrema-direita,financeiro,Setor financeiro,al
 C204444,Helio Lopes,Câmara,PL,RJ,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C204449,Nelson Barbudo,Câmara,PODE,MT,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,sim
 C204449,Nelson Barbudo,Câmara,PODE,MT,Extrema-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
-C204450,Doutor Luizinho,Câmara,PP,RJ,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
-C204450,Doutor Luizinho,Câmara,PP,RJ,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C204450,Doutor Luizinho,Câmara,PP,RJ,Direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
+C204450,Doutor Luizinho,Câmara,PP,RJ,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C204450,Doutor Luizinho,Câmara,PP,RJ,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C204450,Doutor Luizinho,Câmara,PP,RJ,Centro-direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
 C204455,Luiz Lima,Câmara,NOVO,RJ,Extrema-direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C204455,Luiz Lima,Câmara,NOVO,RJ,Extrema-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C204455,Luiz Lima,Câmara,NOVO,RJ,Extrema-direita,mineracao,Mineração,aliado,conferido pela equipe,não
 C204455,Luiz Lima,Câmara,NOVO,RJ,Extrema-direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C204455,Luiz Lima,Câmara,NOVO,RJ,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
-C204456,Gutemberg Reis,Câmara,MDB,RJ,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
-C204456,Gutemberg Reis,Câmara,MDB,RJ,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
-C204456,Gutemberg Reis,Câmara,MDB,RJ,Direita,madeira_garimpo,Garimpo e madeira,núcleo,conferido pela equipe,não
-C204456,Gutemberg Reis,Câmara,MDB,RJ,Direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
-C204456,Gutemberg Reis,Câmara,MDB,RJ,Direita,bets,Bets e apostas,aliado,regra automática,não
+C204456,Gutemberg Reis,Câmara,MDB,RJ,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C204456,Gutemberg Reis,Câmara,MDB,RJ,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
+C204456,Gutemberg Reis,Câmara,MDB,RJ,Centro-direita,madeira_garimpo,Garimpo e madeira,núcleo,conferido pela equipe,não
+C204456,Gutemberg Reis,Câmara,MDB,RJ,Centro-direita,saude,Saúde privada,núcleo,conferido pela equipe,sim
+C204456,Gutemberg Reis,Câmara,MDB,RJ,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C204457,Juninho do Pneu,Câmara,PSDB,RJ,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C204457,Juninho do Pneu,Câmara,PSDB,RJ,Direita,saude,Saúde privada,aliado,regra automática,não
 C204459,Daniela do Waguinho,Câmara,REPUBLICANOS,RJ,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
@@ -630,9 +630,9 @@ C220540,Duda Ramos,Câmara,PODE,RR,Direita,saude,Saúde privada,aliado,regra aut
 C220540,Duda Ramos,Câmara,PODE,RR,Direita,bets,Bets e apostas,aliado,regra automática,não
 C220542,Alexandre Guimarães,Câmara,MDB,TO,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C220542,Alexandre Guimarães,Câmara,MDB,TO,Direita,saude,Saúde privada,aliado,conferido pela equipe,não
-C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
+C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C220543,Ricardo Ayres,Câmara,REPUBLICANOS,TO,Centro-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C220545,Filipe Martins,Câmara,PL,TO,Extrema-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C220545,Filipe Martins,Câmara,PL,TO,Extrema-direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C220545,Filipe Martins,Câmara,PL,TO,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
@@ -726,7 +726,7 @@ C220590,Coronel Ulysses,Câmara,UNIÃO,AC,Extrema-direita,madeira_garimpo,Garimp
 C220590,Coronel Ulysses,Câmara,UNIÃO,AC,Extrema-direita,educacao,Educação privada,aliado,conferido pela equipe,não
 C220590,Coronel Ulysses,Câmara,UNIÃO,AC,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C220591,Meire Serafim,Câmara,UNIÃO,AC,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
-C220592,Zezinho Barbary,Câmara,PP,AC,Direita,bets,Bets e apostas,aliado,conferido pela equipe,não
+C220592,Zezinho Barbary,Câmara,PP,AC,Centro-direita,bets,Bets e apostas,aliado,conferido pela equipe,não
 C220594,Coronel Assis,Câmara,PL,MT,Extrema-direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C220594,Coronel Assis,Câmara,PL,MT,Extrema-direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C220594,Coronel Assis,Câmara,PL,MT,Extrema-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
@@ -774,8 +774,8 @@ C220614,Dr. Daniel Soranz,Câmara,PSD,RJ,Centro-direita,financeiro,Setor finance
 C220614,Dr. Daniel Soranz,Câmara,PSD,RJ,Centro-direita,saude,Saúde privada,núcleo,regra automática,não
 C220614,Dr. Daniel Soranz,Câmara,PSD,RJ,Centro-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C220616,Luciano Vieira,Câmara,PSDB,RJ,Direita,bets,Bets e apostas,aliado,conferido pela equipe,não
-C220617,Murillo Gouvea,Câmara,PSDB,RJ,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C220617,Murillo Gouvea,Câmara,PSDB,RJ,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
+C220617,Murillo Gouvea,Câmara,PSDB,RJ,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C220617,Murillo Gouvea,Câmara,PSDB,RJ,Centro-direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C220618,Sargento Portugal,Câmara,PODE,RJ,Direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C220618,Sargento Portugal,Câmara,PODE,RJ,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
 C220618,Sargento Portugal,Câmara,PODE,RJ,Direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
@@ -901,8 +901,8 @@ C220673,Delegado Caveira,Câmara,PL,PA,Extrema-direita,mineracao,Mineração,ali
 C220673,Delegado Caveira,Câmara,PL,PA,Extrema-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C220673,Delegado Caveira,Câmara,PL,PA,Extrema-direita,saude,Saúde privada,aliado,conferido pela equipe,não
 C220673,Delegado Caveira,Câmara,PL,PA,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
-C220674,Dra. Alessandra Haber,Câmara,PODE,PA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C220674,Dra. Alessandra Haber,Câmara,PODE,PA,Direita,saude,Saúde privada,núcleo,conferido pela equipe,não
+C220674,Dra. Alessandra Haber,Câmara,PODE,PA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C220674,Dra. Alessandra Haber,Câmara,PODE,PA,Centro-direita,saude,Saúde privada,núcleo,conferido pela equipe,não
 C220675,Antônio Doido,Câmara,MDB,PA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C220675,Antônio Doido,Câmara,MDB,PA,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C220677,Keniston Braga,Câmara,MDB,PA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
@@ -930,9 +930,9 @@ C220690,Capitão Alden,Câmara,PL,BA,Extrema-direita,financeiro,Setor financeiro
 C220691,Diego Coronel,Câmara,REPUBLICANOS,BA,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
 C220691,Diego Coronel,Câmara,REPUBLICANOS,BA,Centro-direita,educacao,Educação privada,núcleo,conferido pela equipe,não
 C220691,Diego Coronel,Câmara,REPUBLICANOS,BA,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
-C220692,Dal Barreto,Câmara,UNIÃO,BA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
-C220692,Dal Barreto,Câmara,UNIÃO,BA,Direita,midia,Mídia,aliado,conferido pela equipe,não
-C220692,Dal Barreto,Câmara,UNIÃO,BA,Direita,mineracao,Mineração,núcleo,conferido pela equipe,não
+C220692,Dal Barreto,Câmara,UNIÃO,BA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C220692,Dal Barreto,Câmara,UNIÃO,BA,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
+C220692,Dal Barreto,Câmara,UNIÃO,BA,Centro-direita,mineracao,Mineração,núcleo,conferido pela equipe,não
 C220693,Roberta Roma,Câmara,PL,BA,Extrema-direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C220693,Roberta Roma,Câmara,PL,BA,Extrema-direita,madeira_garimpo,Garimpo e madeira,aliado,conferido pela equipe,não
 C220693,Roberta Roma,Câmara,PL,BA,Extrema-direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
@@ -962,8 +962,8 @@ C220708,Gabriel Nunes,Câmara,PSD,BA,Centro-direita,saude,Saúde privada,aliado,
 C220708,Gabriel Nunes,Câmara,PSD,BA,Centro-direita,bets,Bets e apostas,aliado,regra automática,não
 C220712,Fausto Jr.,Câmara,UNIÃO,AM,Direita,religiosa,Pauta religiosa,aliado,conferido pela equipe,não
 C220712,Fausto Jr.,Câmara,UNIÃO,AM,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
-C220714,Adail Filho,Câmara,MDB,AM,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
-C220714,Adail Filho,Câmara,MDB,AM,Direita,financeiro,Setor financeiro,aliado,regra automática,não
+C220714,Adail Filho,Câmara,MDB,AM,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
+C220714,Adail Filho,Câmara,MDB,AM,Centro-direita,financeiro,Setor financeiro,aliado,regra automática,não
 C220715,Amom Mandel,Câmara,REPUBLICANOS,AM,Centro-direita,midia,Mídia,aliado,conferido pela equipe,não
 C220715,Amom Mandel,Câmara,REPUBLICANOS,AM,Centro-direita,saude,Saúde privada,aliado,conferido pela equipe,não
 C220715,Amom Mandel,Câmara,REPUBLICANOS,AM,Centro-direita,educacao,Educação privada,aliado,conferido pela equipe,não
@@ -1034,12 +1034,12 @@ C74158,Mário Heringer,Câmara,PDT,MG,Esquerda,agro,Agronegócio,núcleo,conferi
 C74158,Mário Heringer,Câmara,PDT,MG,Esquerda,financeiro,Setor financeiro,aliado,conferido pela equipe,não
 C74158,Mário Heringer,Câmara,PDT,MG,Esquerda,saude,Saúde privada,núcleo,conferido pela equipe,sim
 C74158,Mário Heringer,Câmara,PDT,MG,Esquerda,educacao,Educação privada,aliado,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,saude,Saúde privada,aliado,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,educacao,Educação privada,núcleo,conferido pela equipe,não
-C74253,Julio Lopes,Câmara,PP,RJ,Direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,agro,Agronegócio,aliado,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,seguranca,Segurança e armas,núcleo,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,financeiro,Setor financeiro,aliado,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,saude,Saúde privada,aliado,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,educacao,Educação privada,núcleo,conferido pela equipe,não
+C74253,Julio Lopes,Câmara,PP,RJ,Centro-direita,plataformas,Plataformas digitais,núcleo,conferido pela equipe,não
 C74262,Carlos Sampaio,Câmara,PSD,SP,Direita,agro,Agronegócio,aliado,conferido pela equipe,não
 C74262,Carlos Sampaio,Câmara,PSD,SP,Direita,seguranca,Segurança e armas,aliado,conferido pela equipe,não
 C74262,Carlos Sampaio,Câmara,PSD,SP,Direita,mineracao,Mineração,aliado,conferido pela equipe,não
@@ -1070,7 +1070,7 @@ C74428,Mendonça Filho,Câmara,PL,PE,Direita,saude,Saúde privada,aliado,conferi
 C74428,Mendonça Filho,Câmara,PL,PE,Direita,plataformas,Plataformas digitais,aliado,conferido pela equipe,não
 C74467,Damião Feliciano,Câmara,UNIÃO,PB,Centro-direita,midia,Mídia,núcleo,conferido pela equipe,não
 C74478,Luciano Bivar,Câmara,MDB,PE,Centro-direita,financeiro,Setor financeiro,núcleo,conferido pela equipe,sim
-C74537,Claudio Cajado,Câmara,PP,BA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
+C74537,Claudio Cajado,Câmara,PP,BA,Centro-direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C74550,João Leão,Câmara,PP,BA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C74554,José Rocha,Câmara,UNIÃO,BA,Direita,agro,Agronegócio,núcleo,conferido pela equipe,não
 C74554,José Rocha,Câmara,UNIÃO,BA,Direita,midia,Mídia,núcleo,conferido pela equipe,sim

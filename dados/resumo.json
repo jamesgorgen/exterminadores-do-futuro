@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-28T09:18:16.315Z",
+ "gerado": "2026-12-29T09:18:19.460Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -7637,11 +7637,11 @@
   "fontes": {
    "mpv": 255,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-27T18:20:38.087Z"
+   "gerado": "2026-12-28T12:25:51.749Z"
   }
  },
  "recentes": {
-  "proposicoes": 10,
-  "votacoes": 2
+  "proposicoes": 6,
+  "votacoes": 0
  }
 }
