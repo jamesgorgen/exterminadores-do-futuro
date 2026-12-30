@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-29T09:18:19.460Z",
+ "gerado": "2026-12-30T09:18:20.707Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -582,7 +582,7 @@
    "pautaExtrema": 1848,
    "vot": 1665,
    "comSit": 28123,
-   "aprovada": 1446,
+   "aprovada": 1448,
    "lei": 396,
    "arquivada": 1887,
    "fora": {
@@ -639,7 +639,7 @@
      "vot": 1569,
      "venceu": 1474,
      "comSit": 7255,
-     "aprovada": 293,
+     "aprovada": 295,
      "lei": 78,
      "arquivada": 418
     },
@@ -1465,7 +1465,7 @@
     },
     "integridade-corrupcao": {
      "n": 298,
-     "ap": 8,
+     "ap": 9,
      "g": {
       "direita": [
        84,
@@ -1474,7 +1474,7 @@
       ],
       "centro": [
        55,
-       0,
+       1,
        5
       ],
       "extrema": [
@@ -2589,7 +2589,7 @@
    "pautaExtrema": 1577,
    "vot": 1453,
    "comSit": 24786,
-   "aprovada": 1045,
+   "aprovada": 1047,
    "lei": 315,
    "arquivada": 1717,
    "fora": {
@@ -2646,7 +2646,7 @@
      "vot": 1360,
      "venceu": 1273,
      "comSit": 6796,
-     "aprovada": 241,
+     "aprovada": 243,
      "lei": 67,
      "arquivada": 407
     },
@@ -3446,7 +3446,7 @@
     },
     "integridade-corrupcao": {
      "n": 244,
-     "ap": 4,
+     "ap": 5,
      "g": {
       "direita": [
        56,
@@ -3460,7 +3460,7 @@
       ],
       "centro": [
        47,
-       0,
+       1,
        5
       ],
       "esquerda": [
@@ -6559,11 +6559,11 @@
   },
   "mpv": {
    "credito": {
-    "n": 102,
+    "n": 103,
     "caducou": 68,
     "lei": 27,
-    "aprovada": 1,
-    "vigor": 6
+    "vigor": 7,
+    "aprovada": 1
    },
    "outras": {
     "n": 153,
@@ -7635,13 +7635,13 @@
   ],
   "nDerrotas": 242,
   "fontes": {
-   "mpv": 255,
+   "mpv": 256,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-28T12:25:51.749Z"
+   "gerado": "2026-12-29T12:21:38.291Z"
   }
  },
  "recentes": {
-  "proposicoes": 6,
+  "proposicoes": 0,
   "votacoes": 0
  }
 }
