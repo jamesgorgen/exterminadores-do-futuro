@@ -733,7 +733,7 @@ S5376,Mara Gabrilli,Senado,PSD,SP,sim,Direita,,partido,,25,40.9,60,22,,76,0,0
 S5385,Irajá,Senado,PSD,TO,sim,Direita,,partido,,47.6,85.7,42,14,,25,5,5
 S5386,Professora Dorinha Seabra,Senado,UNIÃO,TO,sim,Direita,,partido,,31.7,76.3,101,38,,76,7,4
 S5411,Weverton,Senado,PDT,MA,sim,Esquerda,,partido,,19.6,54.8,97,31,,75,3,3
-S5422,Marcos Rogério,Senado,PL,RO,sim,Extrema-direita,,partido,,97.8,100,92,41,,92,25,21
+S5422,Marcos Rogério,Senado,PL,RO,não,Extrema-direita,,partido,,97.8,100,92,41,,92,25,21
 S5502,Plínio Valério,Senado,PSDB,AM,sim,Centro-direita,,partido,,77.9,97.9,113,47,vota com a direita,135,30,23
 S5523,Otto Alencar,Senado,PSD,BA,sim,Direita,,partido,,7.5,21.1,107,38,,36,5,3
 S5525,Omar Aziz,Senado,PSD,AM,sim,Direita,,partido,,14.3,40.6,98,32,,23,2,2
@@ -775,7 +775,7 @@ S6009,Astronauta Marcos Pontes,Senado,PL,SP,sim,Extrema-direita,,partido,,97.3,9
 S6010,Ivete da Silveira,Senado,MDB,SC,sim,Centro-direita,,partido,,38,90,71,20,vota com a direita,44,9,8
 S6011,Beto Martins,Senado,PL,SC,não,Extrema-direita,,partido,,,,8,5,,9,3,3
 S6015,Ireneu Orth,Senado,PP,RS,não,Direita,,partido,,,,8,0,,11,1,1
-S6021,Dr. Samuel Araújo,Senado,PSD,RO,não,Direita,,partido,,,,1,0,,9,0,0
+S6021,Dr. Samuel Araújo,Senado,PSD,RO,sim,Direita,,partido,,,,1,0,,9,0,0
 S6025,Roberta Acioly,Senado,REPUBLICANOS,RR,sim,Direita,,partido,,69.2,,13,2,,19,1,1
 S6027,Mecias de Jesus,Senado,REPUBLICANOS,RR,não,Direita,,partido,,72,97.1,82,34,,201,34,23
 S6295,Carlos Fávaro,Senado,PSD,MT,sim,Direita,,partido,,3.8,,26,5,,8,2,1

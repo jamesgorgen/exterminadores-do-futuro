@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-31T09:18:18.146Z",
+ "gerado": "2027-01-01T09:18:16.512Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -21,8 +21,8 @@
   "vitoriasD": 353,
   "derrotasD": 30,
   "grupos": {
-   "extrema": 124,
-   "direita": 189,
+   "extrema": 123,
+   "direita": 190,
    "centro": 140,
    "esquerda": 140,
    "sp": 1
@@ -46,7 +46,7 @@
   "punitivismo": {
    "prop": 1335,
    "extrema": 891,
-   "prop30": 25,
+   "prop30": 24,
    "vot": 83,
    "vitorias": 65,
    "derrotas": 5
@@ -62,7 +62,7 @@
   "costumes": {
    "prop": 305,
    "extrema": 288,
-   "prop30": 5,
+   "prop30": 3,
    "vot": 37,
    "vitorias": 13,
    "derrotas": 16
@@ -70,7 +70,7 @@
   "religiao": {
    "prop": 132,
    "extrema": 90,
-   "prop30": 2,
+   "prop30": 1,
    "vot": 10,
    "vitorias": 5,
    "derrotas": 0
@@ -118,7 +118,7 @@
   "estado": {
    "prop": 131,
    "extrema": 63,
-   "prop30": 5,
+   "prop30": 4,
    "vot": 35,
    "vitorias": 10,
    "derrotas": 17
@@ -126,7 +126,7 @@
   "privilegios": {
    "prop": 332,
    "extrema": 63,
-   "prop30": 8,
+   "prop30": 7,
    "vot": 42,
    "vitorias": 23,
    "derrotas": 8
@@ -611,7 +611,7 @@
      "prop": 6555,
      "pauta": 1518,
      "membros": 157,
-     "emExercicio": 124,
+     "emExercicio": 123,
      "vot": 1630,
      "venceu": 874,
      "comSit": 6551,
@@ -623,7 +623,7 @@
      "prop": 8380,
      "pauta": 716,
      "membros": 254,
-     "emExercicio": 189,
+     "emExercicio": 190,
      "vot": 1613,
      "venceu": 1520,
      "comSit": 8374,
@@ -4621,7 +4621,7 @@
      "prop": 688,
      "pauta": 151,
      "membros": 21,
-     "emExercicio": 16,
+     "emExercicio": 15,
      "vot": 212,
      "venceu": 148,
      "comSit": 684,
@@ -4633,7 +4633,7 @@
      "prop": 1276,
      "pauta": 143,
      "membros": 49,
-     "emExercicio": 34,
+     "emExercicio": 35,
      "vot": 211,
      "venceu": 200,
      "comSit": 1270,
@@ -6562,8 +6562,8 @@
     "n": 103,
     "caducou": 68,
     "lei": 27,
-    "aprovada": 1,
-    "vigor": 7
+    "vigor": 7,
+    "aprovada": 1
    },
    "outras": {
     "n": 153,
@@ -7199,8 +7199,8 @@
    },
    "S": {
     "total": 81,
-    "extrema": 16,
-    "direita": 34
+    "extrema": 15,
+    "direita": 35
    }
   },
   "nDerrotasJuntos": 225,
@@ -7637,7 +7637,7 @@
   "fontes": {
    "mpv": 256,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-30T12:20:53.914Z"
+   "gerado": "2026-12-31T12:20:43.881Z"
   }
  },
  "recentes": {
