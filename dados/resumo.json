@@ -1,5 +1,5 @@
 {
- "gerado": "2027-01-01T09:18:16.512Z",
+ "gerado": "2027-01-02T09:18:14.377Z",
  "inicio": "2023-02-01",
  "legislatura": {
   "n": 57,
@@ -38,7 +38,7 @@
   "armas": {
    "prop": 314,
    "extrema": 273,
-   "prop30": 5,
+   "prop30": 4,
    "vot": 15,
    "vitorias": 11,
    "derrotas": 3
@@ -54,7 +54,7 @@
   "instituicoes": {
    "prop": 250,
    "extrema": 222,
-   "prop30": 2,
+   "prop30": 1,
    "vot": 45,
    "vitorias": 38,
    "derrotas": 4
@@ -134,7 +134,7 @@
   "plataformas": {
    "prop": 96,
    "extrema": 80,
-   "prop30": 1,
+   "prop30": 0,
    "vot": 19,
    "vitorias": 8,
    "derrotas": 11
@@ -6559,20 +6559,20 @@
   },
   "mpv": {
    "credito": {
-    "n": 103,
+    "n": 105,
     "caducou": 68,
     "lei": 27,
-    "vigor": 7,
-    "aprovada": 1
+    "aprovada": 1,
+    "vigor": 9
    },
    "outras": {
-    "n": 153,
+    "n": 154,
     "lei": 33,
     "caducou": 84,
     "reapLei": 18,
     "reapTram": 6,
     "aprovada": 2,
-    "vigor": 10
+    "vigor": 11
    }
   },
   "reapresentadas": {
@@ -7635,9 +7635,9 @@
   ],
   "nDerrotas": 242,
   "fontes": {
-   "mpv": 256,
+   "mpv": 259,
    "orientacaoSenado": 154,
-   "gerado": "2026-12-31T12:20:43.881Z"
+   "gerado": "2027-01-01T12:21:13.042Z"
   }
  },
  "recentes": {
